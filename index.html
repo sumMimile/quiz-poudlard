@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le grand quiz de Poudlard</title>
-<meta name="claude:search" content="Un quiz QCM sans fin sur l'univers de Harry Potter : romans, films, Animaux fantastiques, L'Enfant maudit, coulisses de l'édition et traduction française. On répond à des questions pointues tirées au hasard, classées Difficile, Expert ou Légendaire, avec explication et source après chaque réponse, filtres par thème, mode chrono, vies, parties en 10 à 50 questions, révision des erreurs, filtres par tome et par film, records, parties à plusieurs sur le même écran ou en duel en ligne avec équipes, jokers et élimination, classement partagé et correspondances des noms français et anglais. Fond bordeaux, château illustré au clair de lune, lettrage à l'antique. Quiz de culture générale, trivia, test pour fans.">
+<meta name="claude:search" content="Un quiz QCM sans fin sur l'univers de Harry Potter : romans, films, Animaux fantastiques, L'Enfant maudit, coulisses de l'édition et traduction française. On répond à des questions pointues tirées au hasard, classées Difficile, Expert ou Légendaire, avec explication et source après chaque réponse, filtres par thème, mode chrono, vies, parties de 5 à 100 questions, révision des erreurs, filtres par tome et par film, musique de fond et bruitages réglables, records, parties à plusieurs sur le même écran ou en duel en ligne avec équipes, jokers et élimination, classement partagé et correspondances des noms français et anglais. Fond bordeaux, château illustré au clair de lune, lettrage à l'antique. Quiz de culture générale, trivia, test pour fans.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -142,6 +142,11 @@ aside{display:grid;gap:16px}
 .pls div.h1{background:#1a472a;border-color:#1a472a}.pls div.h2{background:#0e1a40;border-color:#0e1a40}.pls div.h3{background:#ecb939;border-color:#ecb939}.pls div.h3 span,.pls div.h3 strong{color:#1f1608}
 .wait{color:var(--mute);margin:14px 0 0}
 .rules .sw:first-child{border-top:0}
+.sw.sl{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0 8px}
+input[type=range]{width:100%;accent-color:var(--wine);min-height:36px;background:transparent}
+.setup input[type=range]{padding:0;border:0;min-height:36px}
+.rv,#oNv{color:var(--wine2)}
+.mute{position:fixed;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--wine2);display:grid;place-items:center;box-shadow:0 6px 18px -8px #0006;z-index:5}
 .reset{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;padding:8px 0;min-height:44px}
 </style>
 </head>
@@ -198,13 +203,22 @@ aside{display:grid;gap:16px}
   <h3>Thèmes <span class="hint">(aucun = tous)</span></h3><div class="chips" id="fCat"></div>
   <h3>Règles</h3>
   <div class="sw"><label for="oFmt">Format de partie<small>Le classement partagé compte les parties en trois vies</small></label>
-   <select id="oFmt"><option value="lives">Trois vies</option><option value="free">Sans fin</option><option value="n10">10 questions</option><option value="n20">20 questions</option><option value="n50">50 questions</option></select></div>
+   <select id="oFmt"><option value="lives">Trois vies</option><option value="free">Sans fin</option><option value="count">Nombre de questions fixé</option></select></div>
+  <div class="sw sl" id="nRow"><label for="oN">Nombre de questions : <b id="oNv">20</b></label><input type="range" id="oN" min="5" max="100" step="1" value="20"></div>
   <div class="sw"><label for="oChrono">Chrono<small>Temps par question, bonus de rapidité</small></label>
    <select id="oChrono"><option value="0">Désactivé</option><option value="10">10 secondes</option><option value="20">20 secondes</option><option value="30">30 secondes</option><option value="60">60 secondes</option></select></div>
   <div class="sw"><label for="oRev">Réviser mes erreurs<small id="revN">Repose les questions ratées jusqu'à la bonne réponse</small></label><input type="checkbox" id="oRev"></div>
   <div class="sw" id="aiRow"><label for="oAi">Questions IA<small>Générées par Claude, signalées</small></label>
    <select id="oAi"><option value="after">Après la banque</option><option value="mix">Mêlées (1 sur 5)</option><option value="off">Jamais</option></select></div>
   <p class="pool" id="pool"></p>
+ </div>
+ <div class="panel">
+  <h2>Son</h2>
+  <div class="sw"><label for="sMus">Musique de fond<small>Valse originale au célesta, en boucle</small></label><input type="checkbox" id="sMus"></div>
+  <div class="sw sl"><label for="sMusV">Volume de la musique</label><input type="range" id="sMusV" min="0" max="100" step="1"></div>
+  <div class="sw"><label for="sSfx">Bruitages<small>Bonne et mauvaise réponse, chrono, jokers, fin de partie</small></label><input type="checkbox" id="sSfx"></div>
+  <div class="sw sl"><label for="sSfxV">Volume des bruitages</label><input type="range" id="sSfxV" min="0" max="100" step="1"></div>
+  <p class="hint" style="margin:8px 0 0">Le son démarre au premier geste sur la page (contrainte des navigateurs).</p>
  </div>
  <div class="panel">
   <h2>Records</h2>
@@ -217,6 +231,7 @@ aside{display:grid;gap:16px}
 </main>
 <p class="foot">Raccourcis : touches 1 à 4 pour répondre, Entrée pour continuer. Les questions IA peuvent contenir des erreurs ; celles de la banque sont rédigées avec leur source.</p>
 <div class="toast" id="toast" role="status"></div>
+<button class="mute" id="mute" type="button" aria-label="Couper le son" title="Couper ou remettre le son"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="muteW" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="muteX" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden/></svg></button>
 
 <script>
 {
@@ -231,7 +246,7 @@ const HOUSES = ['Gryffondor', 'Serpentard', 'Serdaigle', 'Poufsouffle'];
 const LIVES = 3, KEY = 'hpquiz-v1';
 
 let BANK = [], CATS = [], GLO = [];
-let S = {orig:Object.keys(ORIG), lvl:[1,2,3], cat:[], tome:[], film:[], chrono:0, fmt:'lives', rev:false, ai:'after'};
+let S = {orig:Object.keys(ORIG), lvl:[1,2,3], cat:[], tome:[], film:[], chrono:0, fmt:'lives', n:20, rev:false, ai:'after', snd:{mus:true, musV:35, sfx:true, sfxV:70}};
 let ST = {seen:[], miss:[], best:0, bestScore:0, total:0, ok:0, cat:{}, t:0};
 let MC = {mode:'meme', rounds:10, speed:true, neg:false, jok:true, elim:false, team:false, pl:[{n:'', tm:0}, {n:'', tm:1}]};
 let NICK = {n:'', tm:0};
@@ -241,14 +256,14 @@ let cur = null, opts = [], picked = -1, hide = [], timer = null, tLeft = 0, tDur
 let sample = null, aiQ = [], aiAsked = [], aiBusy = null;
 let db = null, docRef = null, saving = false, dirty = false;
 let USER = null, myId = null, myBest = 0, LB = [], ROOM = null;
-let M = null, O = null;
+let M = null, O = null, FB = null;
 const STANDALONE = !window.claude?.use;
 
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-{ const s = load(KEY + '-s', null); if (s) { if (typeof s.chrono === 'boolean') s.chrono = s.chrono ? 30 : 0; if ('lives' in s && !s.fmt) s.fmt = s.lives ? 'lives' : 'free'; delete s.lives; S = {...S, ...s}; } }
+{ const s = load(KEY + '-s', null); if (s) { if (typeof s.chrono === 'boolean') s.chrono = s.chrono ? 30 : 0; if ('lives' in s && !s.fmt) s.fmt = s.lives ? 'lives' : 'free'; delete s.lives; if (/^n\d+$/.test(s.fmt || '')) { s.n = +s.fmt.slice(1); s.fmt = 'count'; } S = {...S, ...s, snd:{...S.snd, ...(s.snd || {})}}; } }
 ST = {...ST, ...load(KEY, {})};
-MC = {...MC, ...load(KEY + '-m', {})};
+MC = {...MC, ...load(KEY + '-m', {})}; MC.rounds = Math.min(100, Math.max(5, MC.rounds));
 NICK = {...NICK, ...load(KEY + '-nick', {})};
 let seen = new Set(ST.seen), miss = new Set(ST.miss || []);
 
@@ -270,7 +285,7 @@ function drawFilters() {
   const avail = CATS.filter(c => BANK.some(q => q.cat === c && S.orig.includes(q.orig)));
   S.cat = S.cat.filter(c => avail.includes(c));
   chips($('#fCat'), avail.map(c => [c, c]), S.cat, 'cat');
-  $('#oChrono').value = String(S.chrono); $('#oFmt').value = S.fmt; $('#oAi').value = S.ai; $('#oRev').checked = S.rev;
+  $('#oChrono').value = String(S.chrono); $('#oFmt').value = S.fmt; $('#nRow').hidden = S.fmt !== 'count'; $('#oN').value = S.n; $('#oNv').textContent = S.n; $('#oAi').value = S.ai; $('#oRev').checked = S.rev;
   $('#revN').textContent = miss.size ? `${miss.size} question${miss.size > 1 ? 's' : ''} ratée${miss.size > 1 ? 's' : ''} à revoir` : 'Aucune erreur à revoir pour l\u2019instant';
   const pool = BANK.filter(match), un = pool.filter(q => !seen.has(q.id)).length;
   $('#pool').textContent = S.rev ? `Mode révision : ${miss.size} question${miss.size > 1 ? 's' : ''} ratée${miss.size > 1 ? 's' : ''}, tous filtres confondus.`
@@ -287,7 +302,9 @@ document.addEventListener('click', e => {
   if (!match(cur) && !cur.ai && !S.rev) next();
 });
 $('#oChrono').onchange = e => { S.chrono = +e.target.value; saveS(); if (mode === 'solo' && cur && picked === -1 && !G.over) { tStart = Date.now(); startTimer(S.chrono, () => answer(-2)); render(); } };
-$('#oFmt').onchange = e => { S.fmt = e.target.value; saveS(); if (mode === 'solo') { newGame(); next(); } };
+$('#oFmt').onchange = e => { S.fmt = e.target.value; saveS(); drawFilters(); if (mode === 'solo') { newGame(); next(); } };
+$('#oN').oninput = e => { $('#oNv').textContent = e.target.value; };
+$('#oN').onchange = e => { S.n = +e.target.value; saveS(); if (mode === 'solo') { newGame(); next(); } };
 $('#oRev').onchange = e => {
   if (e.target.checked && !miss.size) { e.target.checked = false; return toast('Aucune erreur à réviser pour l\u2019instant.'); }
   S.rev = e.target.checked; saveS(); drawFilters(); if (mode === 'solo' && (picked !== -1 || !cur)) return; if (mode === 'solo') next();
@@ -299,7 +316,7 @@ function drawHud() {
   if (mode === 'local') return L.hud();
   if (mode === 'online') return OL.hud();
   const lv = S.fmt === 'lives' ? `<div><span>Vies</span><span class="lives">${Array.from({length:LIVES}, (_, i) => `<i class="${i < G.lives ? '' : 'off'}"></i>`).join('')}</span></div>` : '';
-  const n = S.fmt[0] === 'n' ? `${G.n}/${S.fmt.slice(1)}` : G.n;
+  const n = S.fmt === 'count' ? `${G.n}/${S.n}` : G.n;
   $('#hud').innerHTML = `<div><span>Score</span><strong>${G.score}</strong></div><div><span>Série</span><strong>${G.streak}</strong></div><div><span>Question</span><strong>${n}</strong></div>${lv}${S.rev ? '<div><span>Révision</span></div>' : ''}`;
 }
 function drawStats() {
@@ -425,12 +442,112 @@ function drawQuestion(lvl, extraFilter) {
 const roundLevel = () => { const ls = [...new Set(BANK.filter(match).map(q => q.lvl))]; return ls.length ? pick(ls) : 0; };
 const noQ = () => { $('#card').innerHTML = '<p class="empty">Aucune question ne correspond à ces filtres. Élargissez la sélection à droite.</p>'; };
 
+/* ---------- sound (original music, synthesised) ---------- */
+const SND = {
+  ctx:null, on:false, tm:null, nx:0, i:0, seed:1,
+  init() {
+    if (this.ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    try { this.ctx = new AC(); } catch (e) { return false; }
+    const c = this.ctx, comp = c.createDynamicsCompressor();
+    this.mg = c.createGain(); this.sg = c.createGain(); this.bus = c.createGain();
+    this.mg.connect(comp); this.sg.connect(comp); comp.connect(c.destination);
+    const d = c.createDelay(1), fb = c.createGain(), wet = c.createGain(), lp = c.createBiquadFilter();
+    d.delayTime.value = .36; fb.gain.value = .3; wet.gain.value = .3; lp.type = 'lowpass'; lp.frequency.value = 2400;
+    this.bus.connect(this.mg); this.bus.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(this.mg);
+    this.gains(0);
+    return true;
+  },
+  gains(t = .2) {
+    if (!this.ctx) return; const s = S.snd, n = this.ctx.currentTime;
+    this.mg.gain.setTargetAtTime(s.mus ? (s.musV / 100) ** 1.5 * .55 : 0, n, t || .01);
+    this.sg.gain.setTargetAtTime(s.sfx ? (s.sfxV / 100) ** 1.5 * .9 : 0, n, .02);
+  },
+  unlock() {
+    if (!this.init()) return;
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    this.gains(); S.snd.mus ? this.start() : this.stop();
+  },
+  hz: m => 440 * 2 ** ((m - 69) / 12),
+  tone(f, t, dur, type, g, dest, att = .005, f2) {
+    const c = this.ctx, o = c.createOscillator(), a = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + att); a.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(a); a.connect(dest); o.start(t); o.stop(t + dur + .05);
+  },
+  bell(m, t, g, dest) { const f = this.hz(m); this.tone(f, t, 1.8, 'sine', g, dest); this.tone(f * 2, t, .7, 'sine', g * .3, dest); this.tone(f * 3.01, t, .25, 'sine', g * .1, dest); },
+  rnd() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; },
+  /* A minor waltz, 3/4 at 84 bpm: Am F Dm E | Am C Dm E — arpeggiated celesta over a soft pad */
+  CH: [[57,60,64],[53,57,60],[50,53,57],[52,56,59],[57,60,64],[48,52,55],[50,53,57],[52,56,59]],
+  start() {
+    if (this.on || !this.ctx) return; this.on = true; this.nx = this.ctx.currentTime + .15; this.i = 0;
+    this.tm = setInterval(() => this.sched(), 120);
+  },
+  stop() { this.on = false; clearInterval(this.tm); },
+  sched() {
+    if (!this.on || this.ctx.state !== 'running') return;
+    const beat = 60 / 84, e8 = beat / 2;
+    while (this.nx < this.ctx.currentTime + .5) {
+      const bar = Math.floor(this.i / 6) % 8, pos = this.i % 6, ch = this.CH[bar], t = this.nx;
+      if (bar === 0 && pos === 0 && this.i % 48 === 0) this.seed = 1 + Math.floor(this.i / 48) % 7 * 977;
+      if (pos === 0) {
+        this.tone(this.hz(ch[0] - 12), t, beat * 2.6, 'triangle', .16, this.bus, .02);
+        for (const m of ch) this.tone(this.hz(m), t, beat * 3.1, 'triangle', .035, this.bus, .5);
+      }
+      if (pos === 2 || pos === 4) this.tone(this.hz(ch[1]), t, beat * .9, 'triangle', .04, this.bus, .01);
+      const r = this.rnd();
+      if (!(pos % 2 === 1 && r < .35)) {
+        const pool = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24, ch[1] + 24];
+        let m = pool[Math.floor(this.rnd() * pool.length)];
+        if (pos === 5 && bar % 4 === 3) m = ch[2] + 24;
+        this.bell(m, t, pos === 0 ? .13 : .085, this.bus);
+      }
+      this.nx += e8; this.i++;
+    }
+  },
+  fx(k) {
+    if (!S.snd.sfx || !this.init() || this.ctx.state !== 'running') return;
+    const t = this.ctx.currentTime + .01, g = this.sg;
+    if (k === 'ok') [72, 76, 79, 84].forEach((m, i) => this.bell(m + 12, t + i * .07, .22, g));
+    if (k === 'ko') { this.tone(196, t, .35, 'sawtooth', .12, this.lp(g, 900), .01, 147); this.tone(147, t + .18, .5, 'sawtooth', .12, this.lp(g, 700), .01, 104); }
+    if (k === 'tick') this.tone(1760, t, .05, 'square', .05, g, .001);
+    if (k === 'tap') this.bell(81, t, .12, g);
+    if (k === 'joker') { this.tone(300, t, .35, 'sine', .14, g, .02, 1400); this.bell(88, t + .25, .1, g); }
+    if (k === 'win') [[60,64,67],[65,69,72],[67,71,74],[72,76,79,84]].forEach((c, i) => c.forEach(m => this.bell(m + 12, t + i * .22, .14, g)));
+    if (k === 'end') [76, 72, 69, 64].forEach((m, i) => this.bell(m + 12, t + i * .16, .14, g));
+  },
+  lp(dest, f) { const b = this.ctx.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = f; b.connect(dest); return b; }
+};
+function drawSnd() {
+  const s = S.snd; $('#sMus').checked = s.mus; $('#sSfx').checked = s.sfx; $('#sMusV').value = s.musV; $('#sSfxV').value = s.sfxV;
+  const off = !s.mus && !s.sfx; $('#muteX').hidden = !off; $('#muteW').style.display = off ? 'none' : '';
+  $('#mute').setAttribute('aria-label', off ? 'Remettre le son' : 'Couper le son');
+}
+const sndSet = p => { S.snd = {...S.snd, ...p}; saveS(); drawSnd(); SND.unlock(); };
+$('#sMus').onchange = e => sndSet({mus:e.target.checked});
+$('#sSfx').onchange = e => { sndSet({sfx:e.target.checked}); SND.fx('tap'); };
+$('#sMusV').oninput = e => { S.snd.musV = +e.target.value; SND.gains(.05); };
+$('#sMusV').onchange = () => sndSet({});
+$('#sSfxV').oninput = e => { S.snd.sfxV = +e.target.value; SND.gains(); };
+$('#sSfxV').onchange = () => { sndSet({}); SND.fx('tap'); };
+$('#mute').onclick = () => {
+  const s = S.snd;
+  if (s.mus || s.sfx) { S.snd._was = {mus:s.mus, sfx:s.sfx}; sndSet({mus:false, sfx:false}); }
+  else sndSet(s._was && (s._was.mus || s._was.sfx) ? s._was : {mus:true, sfx:true});
+};
+addEventListener('pointerdown', () => SND.unlock(), {once:true, capture:true});
+addEventListener('keydown', () => SND.unlock(), {once:true, capture:true});
+document.addEventListener('visibilitychange', () => { if (!SND.ctx) return; document.hidden ? SND.ctx.suspend().catch(() => {}) : SND.ctx.resume().catch(() => {}); });
+drawSnd();
+
 /* ---------- timer ---------- */
 function startTimer(dur, onEnd) {
   stopTimer(); tDur = dur; if (!dur) return;
   tLeft = dur;
   timer = setInterval(() => {
+    const was = Math.ceil(tLeft);
     tLeft = Math.max(0, tLeft - .25);
+    if (Math.ceil(tLeft) < was && was <= 5 && tLeft > 0) SND.fx('tick');
     const t = $('#tm'); if (t) { t.firstChild.style.width = tLeft / dur * 100 + '%'; t.classList.toggle('low', tLeft < dur / 4); }
     if (tLeft <= 0) { stopTimer(); onEnd(); }
   }, 250);
@@ -474,7 +591,7 @@ function render() {
   if (done) {
     h += fbHTML(q, opts[picked] === q.a, picked === -2);
     if (G.over) {
-      const n = S.fmt[0] === 'n';
+      const n = S.fmt === 'count';
       h += `<div class="over"><h2>Partie terminée</h2><div class="big">${G.score}</div><p>${n ? `${G.ok}/${G.n} bonnes réponses · ` : `${G.n} questions · `}meilleure série ${G.bestRun || 0}${G.score >= ST.bestScore && G.score ? ' · nouveau record !' : ''}</p><div class="row" style="justify-content:center"><button class="btn" id="nx" type="button">Nouvelle partie</button></div></div>`;
     } else h += `<div class="row"><button class="btn" id="nx" type="button">Question suivante</button><span class="hint">ou touche Entrée</span></div>`;
   }
@@ -494,8 +611,9 @@ function answer(i) {
   ST.best = Math.max(ST.best, G.streak);
   if (!q.ai) { seen.add(q.id); if (ok) { if (S.rev) miss.delete(q.id); } else miss.add(q.id); }
   if (S.fmt === 'lives' && G.lives <= 0) { G.over = true; ST.bestScore = Math.max(ST.bestScore, G.score); pushScore(G.score); }
-  else if (S.fmt[0] === 'n' && G.n >= +S.fmt.slice(1)) { G.over = true; ST.bestScore = Math.max(ST.bestScore, G.score); }
+  else if (S.fmt === 'count' && G.n >= S.n) { G.over = true; ST.bestScore = Math.max(ST.bestScore, G.score); }
   else if (S.fmt === 'free') ST.bestScore = Math.max(ST.bestScore, G.score);
+  SND.fx(G.over ? (G.score && G.score >= ST.bestScore ? 'win' : 'end') : ok ? 'ok' : 'ko');
   persist(); render(); drawHud(); drawStats(); drawFilters();
   $('#nx')?.focus({preventScroll:true});
   if (sample && S.ai !== 'off' && aiQ.length < 2 && !aiBusy && !S.rev) {
@@ -516,7 +634,7 @@ const L = {
     <label for="mMode">Déroulement</label><select id="mMode"><option value="meme" ${MC.mode === 'meme' ? 'selected' : ''}>Même question pour tous (réponses cachées)</option><option value="tour" ${MC.mode === 'tour' ? 'selected' : ''}>Chacun sa question, à tour de rôle</option></select>
     <label>Joueurs (2 à 8)</label><div class="pi">${p.map((x, i) => `<div class="pr"><input id="mp${i}" value="${esc(x.n)}" placeholder="Joueur ${i + 1}" maxlength="24" autocomplete="off" aria-label="Nom du joueur ${i + 1}">${MC.team ? `<select id="mt${i}" aria-label="Maison du joueur ${i + 1}">${HOUSES.map((h, k) => `<option value="${k}" ${k === x.tm ? 'selected' : ''}>${h}</option>`).join('')}</select>` : ''}</div>`).join('')}</div>
     <div class="row" style="margin-top:10px">${p.length < 8 ? '<button class="btn alt" type="button" id="mAdd">Ajouter un joueur</button>' : ''}${p.length > 2 ? '<button class="btn alt" type="button" id="mDel">Retirer le dernier</button>' : ''}</div>
-    <label for="mRounds">Nombre de manches</label><select id="mRounds">${[3, 5, 10, 15, 20].map(n => `<option ${n === MC.rounds ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <label for="mRounds">Nombre de manches : <b class="rv">${MC.rounds}</b></label><input type="range" id="mRounds" min="5" max="100" step="1" value="${MC.rounds}">
     <label>Règles</label><div class="rules">
     ${ck('r_team', 'Équipes par maison', 'Les points de chaque maison s\u2019additionnent')}
     ${ck('r_speed', 'Bonus de rapidité', 'Jusqu\u2019à 10 points selon le temps de réponse, +5 au plus rapide')}
@@ -574,7 +692,7 @@ const L = {
   },
   joker(k) {
     const p = L.who; if (!p.jk[k] || M.ph !== 'q') return;
-    p.jk[k] = 0;
+    p.jk[k] = 0; SND.fx('joker');
     if (k === 'ff') { const wrong = M.opts.map((t, i) => t === M.q.a ? -1 : i).filter(i => i >= 0); hide = shuffle(wrong).slice(0, 2); L.drawQ(); }
     if (k === 'dbl') { L.armed = true; L.drawQ(); }
     if (k === 'skip') L.answer(-3);
@@ -587,7 +705,7 @@ const L = {
     p.cnt++; if (a.ok) p.ok++;
     M.ans[pi] = a;
     if (M.mode === 'tour') {
-      a.pts = scoreOne(M.q, a, M.R, S.chrono); p.s += a.pts;
+      a.pts = scoreOne(M.q, a, M.R, S.chrono); p.s += a.pts; SND.fx(a.skip ? 'joker' : a.ok ? 'ok' : 'ko');
       M.ph = 'fb'; L.drawQ(true, i);
       const last = M.k === M.act.length - 1;
       const nx = last ? (L.willEnd() ? 'Voir le classement' : 'Manche suivante') : 'Au tour de ' + esc(M.p[M.act[M.k + 1]].n);
@@ -595,7 +713,7 @@ const L = {
       L.hud(); $('#nx').focus({preventScroll:true});
       return;
     }
-    M.k++;
+    M.k++; SND.fx('tap');
     if (M.k < M.act.length) { M.ph = 'hand'; return L.step(); }
     L.reveal();
   },
@@ -605,6 +723,7 @@ const L = {
     for (const pi of M.act) { const a = M.ans[pi]; a.pts = scoreOne(q, a, R, S.chrono); if (R.speed && a.ok && (!fast || a.ms < M.ans[fast].ms)) fast = pi; }
     if (fast !== null && M.act.filter(pi => M.ans[pi].ok).length > 1) M.ans[fast].pts += 5, M.ans[fast].fast = true;
     for (const pi of M.act) M.p[pi].s += M.ans[pi].pts;
+    { const k = M.act.some(pi => M.ans[pi].ok) ? 'ok' : 'ko'; setTimeout(() => SND.fx(k), 250); }
     M.ph = 'fb'; M.k = M.act.length - 1;
     const rows = M.act.map(pi => { const a = M.ans[pi], p = M.p[pi]; const what = a.skip ? 'a passé' : a.i === -2 ? 'temps écoulé' : 'a répondu ' + 'ABCD'[a.i]; return `<li class="${a.ok ? 'good' : 'bad'}"><b>${esc(p.n)}</b><span>${what}${a.dbl ? ' · double' : ''}${a.fast ? ' · le plus rapide' : ''}</span><strong>${a.pts > 0 ? '+' : ''}${a.pts}</strong></li>`; }).join('');
     $('#card').innerHTML = qHTML(q, {opts:M.opts, done:true, pick:-1, correct:M.opts.indexOf(q.a), head:`<p class="turn">Manche ${M.round}/${M.rounds} · résultats</p>`}) + revealHTML(q) + `<ul class="res">${rows}</ul><div class="row"><button class="btn" id="nx" type="button">${L.willEnd() ? 'Voir le classement' : 'Manche suivante'}</button><span class="hint">ou touche Entrée</span></div>`;
@@ -630,7 +749,7 @@ const L = {
     M.round++; L.roundStart();
   },
   results() {
-    stopTimer(); M.ph = 'end'; L.hud();
+    stopTimer(); M.ph = 'end'; L.hud(); SND.fx('win');
     let h = '<div class="over">';
     if (M.R.team) {
       const t = HOUSES.map((n, k) => ({n, s:M.p.filter(p => p.tm === k).reduce((a, p) => a + p.s, 0), c:M.p.filter(p => p.tm === k).length})).filter(x => x.c).sort((a, b) => b.s - a.s);
@@ -682,7 +801,7 @@ $('#card').addEventListener('change', e => {
   if (e.target.closest('#oCfg')) OL.cfgChange();
   if (e.target.id === 'oTm') { NICK.tm = +e.target.value; keep(KEY + '-nick', NICK); OL.me(); }
 });
-$('#card').addEventListener('input', e => { if (e.target.id === 'oNm' && O) { NICK.n = e.target.value.trim().slice(0, 24); keep(KEY + '-nick', NICK); OL.me(); } });
+$('#card').addEventListener('input', e => { if (e.target.type === 'range') { const b = e.target.previousElementSibling?.querySelector('.rv'); if (b) b.textContent = e.target.value; } if (e.target.id === 'oNm' && O) { NICK.n = e.target.value.trim().slice(0, 24); keep(KEY + '-nick', NICK); OL.me(); } });
 $('#card').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'mForm') { L.read(); L.start(); } if (e.target.id === 'oForm') OL.join(); });
 $('#hud').addEventListener('click', e => { if (e.target.id === 'mQuit') toSolo(); if (e.target.id === 'oQuit') OL.leave(); });
 $('#mStart').onclick = () => { if (O) OL.leave(true); L.setup(); $('#card').scrollIntoView({behavior:'smooth', block:'start'}); };
@@ -805,12 +924,12 @@ const OL = {
     const hs = OL.hostSt(); if (!hs || hs.ph !== 'q' || O.my) return;
     stopTimer();
     O.my = {r:hs.r, i, ms:Date.now() - O.t0, dbl:O.armed, skip:i === -3};
-    O.R.presence({ans:O.my}).catch(() => {});
+    O.R.presence({ans:O.my}).catch(() => {}); SND.fx('tap');
     O.key = ''; OL.tick();
   },
   joker(k) {
     const hs = OL.hostSt(); if (!hs || hs.ph !== 'q' || O.my || !O.jk[k]) return;
-    O.jk[k] = 0;
+    O.jk[k] = 0; SND.fx('joker');
     if (k === 'ff') O.hide = hs.q.ff || [];
     if (k === 'dbl') O.armed = true;
     if (k === 'skip') return OL.answer(-3);
@@ -843,7 +962,7 @@ const OL = {
     if (hs.ph === 'lobby') {
       const list = Object.entries(sc).map(([k, p]) => `<li class="${k === me ? 'me' : ''}"><em>\u2022</em><b>${esc(p.n)}${k === me ? ' (vous)' : ''}</b><span class="hint">${C.team ? esc(HOUSES[p.tm] || '') : ''}</span></li>`).join('');
       const ck = (id, l) => `<label class="ck"><input type="checkbox" id="o_${id}" ${C[id] ? 'checked' : ''}> ${l}</label>`;
-      const cfg = O.host ? `<div id="oCfg"><label for="oRounds">Nombre de questions</label><select id="oRounds">${[5, 10, 15, 20].map(n => `<option ${n === C.rounds ? 'selected' : ''}>${n}</option>`).join('')}</select><div class="cks">${ck('team', 'Équipes par maison')}${ck('speed', 'Bonus de rapidité')}${ck('neg', 'Points négatifs')}${ck('jok', 'Jokers')}${ck('elim', 'Élimination à chaque question')}</div><p class="hint">Les filtres, la difficulté et le chrono (30 s par défaut) de votre panneau de droite s'appliquent.</p></div>` : `<p class="hint">Règles : ${esc(rules)} · ${C.rounds} questions. L'organisateur lance la partie.</p>`;
+      const cfg = O.host ? `<div id="oCfg"><label for="oRounds">Nombre de questions : <b class="rv">${C.rounds}</b></label><input type="range" id="oRounds" min="5" max="100" step="1" value="${C.rounds}"><div class="cks">${ck('team', 'Équipes par maison')}${ck('speed', 'Bonus de rapidité')}${ck('neg', 'Points négatifs')}${ck('jok', 'Jokers')}${ck('elim', 'Élimination à chaque question')}</div><p class="hint">Les filtres, la difficulté et le chrono (30 s par défaut) de votre panneau de droite s'appliquent.</p></div>` : `<p class="hint">Règles : ${esc(rules)} · ${C.rounds} questions. L'organisateur lance la partie.</p>`;
       el.innerHTML = `<div class="setup"><h2>Salon</h2><p class="code">${esc(O.code.toUpperCase())}</p><p class="hint" style="margin-top:0">Donnez ce code à vos adversaires : bouton « Duel en ligne », puis « Rejoindre ».</p><label>Joueurs présents</label><ol class="lb">${list || '<li class="empty" style="display:block">Personne pour l\u2019instant.</li>'}</ol>${cfg}<div class="row">${O.host ? '<button class="btn" type="button" id="oGo">Lancer la partie</button>' : ''}${leave}</div></div>`;
       return;
     }
@@ -864,6 +983,8 @@ const OL = {
     }
     stopTimer();
     const board = OL.board(hs, me);
+    if (hs.ph === 'rev' && O.sndR !== 'r' + hs.r) { O.sndR = 'r' + hs.r; const mr = hs.rev?.res?.[me]; SND.fx(mr ? (mr.ok ? 'ok' : 'ko') : 'tap'); }
+    if (hs.ph === 'end' && O.sndR !== 'end' + hs.r) { O.sndR = 'end' + hs.r; SND.fx('win'); }
     if (hs.ph === 'rev') {
       const rv = hs.rev, q = {...hs.q, a:rv.ans, x:rv.x, src:rv.src};
       const mine = rv.res[me];
@@ -900,6 +1021,7 @@ async function drawLb() {
   el.innerHTML = LB.map((r, i) => `<li class="${r.u === myId ? 'me' : ''}"><em>${i + 1}</em><b>${esc(ps[r.u]?.name || 'Sorcier anonyme')}${r.u === myId ? ' (vous)' : ''}</b><strong>${esc(r.best)}</strong></li>`).join('');
 }
 async function pushScore(sc) {
+  if (FB) return FB.push(sc);
   if (!db || !myId || sc <= myBest) return;
   myBest = sc;
   try { await db.doc('scores/' + myId).set({u:myId, best:sc, t:Date.now()}); toast('Nouveau record personnel ajouté au classement partagé.'); }
@@ -937,6 +1059,35 @@ async function boot(h) {
   else next();
 }
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
+
+/* ---------- standalone: worldwide leaderboard on Firebase ---------- */
+function fbStart(cfg) {
+  const V = '10.12.2', base = `https://www.gstatic.com/firebasejs/${V}/`;
+  const ld = f => new Promise((ok, ko) => { const x = document.createElement('script'); x.src = base + f; x.onload = ok; x.onerror = ko; document.head.appendChild(x); });
+  ld('firebase-app-compat.js').then(() => Promise.all([ld('firebase-auth-compat.js'), ld('firebase-firestore-compat.js')])).then(async () => {
+    const app = firebase.initializeApp(cfg), auth = firebase.auth(app), fs = firebase.firestore(app);
+    const cred = await auth.signInAnonymously(); const uid = cred.user.uid;
+    let mine = 0;
+    $('#lbBox').innerHTML = `<h3>Classement mondial</h3><p class="hint" style="margin:0 0 8px">Meilleure partie en mode trois vies de chaque joueur de ce site. Votre pseudo et votre score y sont visibles par tous.</p>
+      <div class="row" style="margin:0 0 10px"><input id="fbNm" maxlength="24" placeholder="Votre pseudo" value="${esc(NICK.n)}" autocomplete="off" aria-label="Pseudo pour le classement" style="flex:1;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px"></div>
+      <ol class="lb" id="lb"><li class="empty" style="display:block">Chargement du classement…</li></ol>`;
+    $('#fbNm').onchange = e => { NICK.n = e.target.value.trim().slice(0, 24); keep(KEY + '-nick', NICK); if (mine) FB.write(mine); };
+    FB = {
+      write(best) { return fs.collection('scores').doc(uid).set({name:NICK.n || 'Sorcier anonyme', best, t:Date.now()}); },
+      async push(sc) {
+        if (sc <= mine) return;
+        mine = sc;
+        try { await FB.write(sc); toast('Nouveau record personnel ajouté au classement mondial.'); } catch (e) { toast('Score gardé sur ce téléphone, classement mondial injoignable.'); }
+      }
+    };
+    fs.collection('scores').doc(uid).get().then(d => { if (d.exists) mine = d.data().best || 0; }).catch(() => {});
+    fs.collection('scores').orderBy('best', 'desc').limit(20).onSnapshot(sn => {
+      const rows = sn.docs.map(d => ({id:d.id, ...d.data()})).filter(r => typeof r.best === 'number');
+      $('#lb').innerHTML = rows.length ? rows.map((r, i) => `<li class="${r.id === uid ? 'me' : ''}"><em>${i + 1}</em><b>${esc(String(r.name || 'Sorcier anonyme').slice(0, 24))}${r.id === uid ? ' (vous)' : ''}</b><strong>${esc(r.best)}</strong></li>`).join('')
+        : '<li class="empty" style="display:block">Aucun score pour l\u2019instant : terminez une partie en mode trois vies pour ouvrir le classement.</li>';
+    }, () => { $('#lb').innerHTML = '<li class="empty" style="display:block">Classement injoignable pour l\u2019instant.</li>'; });
+  }).catch(() => {});
+}
 
 /* ---------- standalone: peer-to-peer rooms, offline app ---------- */
 const ICE = [{urls:'stun:stun.l.google.com:19302'}, {urls:'stun:global.stun.twilio.com:3478'},
@@ -984,6 +1135,9 @@ const PeerRoom = {
 if (STANDALONE) {
   $('#aiRow').hidden = true;
   $('#lbBox').innerHTML = '<h3>Records</h3><p class="hint" style="margin:0">Vos records restent sur ce téléphone (panneau « Records »). En duel, le classement final s\u2019affiche pour tous les joueurs du salon.</p>';
+  const cf = document.createElement('script'); cf.src = 'firebase-config.js';
+  cf.onload = () => { if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.projectId && window.FIREBASE_CONFIG.apiKey) fbStart(window.FIREBASE_CONFIG); };
+  document.head.appendChild(cf);
   const sc = document.createElement('script');
   sc.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
   sc.onload = () => { ROOM = PeerRoom; };

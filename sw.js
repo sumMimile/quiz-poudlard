@@ -1,6 +1,6 @@
 // Mise en cache pour jouer hors ligne (solo et même écran).
-const CACHE = 'hpquiz-v1';
-const CORE = ['./', 'index.html', 'questions.json', 'glossary.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'hpquiz-v3';
+const CORE = ['./', 'index.html', 'questions.json', 'glossary.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'firebase-config.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
