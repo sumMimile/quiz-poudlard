@@ -1,33 +1,91 @@
 # Le grand quiz de Poudlard
 
-Quiz QCM sans fin sur l'univers de Harry Potter : environ 1 050 questions pointues sur les romans (traduction de Jean-François Ménard), les films, l'univers étendu, les coulisses de l'édition et les noms VF / VO.
+Quiz QCM sur l'univers de Harry Potter : plus de 6 000 questions pointues sur les romans (traduction de Jean-François Ménard), les films, l'univers étendu, les coulisses et les noms VF / VO.
 
-- **Solo** : formats sans fin, trois vies ou 10 / 20 / 50 questions, chrono réglable, révision des erreurs, filtres par source, tome, film, difficulté et thème.
-- **Même écran** : 2 à 8 joueurs, « même question pour tous » ou « chacun sa question ».
-- **Duel entre téléphones** : une personne crée un salon (code de 4 lettres), les autres le rejoignent depuis ce même site. Connexion directe entre appareils (WebRTC via PeerJS), sans compte.
-- **Règles** : équipes par maison, bonus de rapidité, points négatifs, jokers (50/50, Passer, Double), élimination.
-- **Appli installable** : sur le téléphone, menu du navigateur puis « Ajouter à l'écran d'accueil ». Le solo et le même écran marchent ensuite hors ligne.
+Site : https://summimile.github.io/quiz-poudlard/ (installable comme application depuis le navigateur du téléphone).
 
-## Mettre le site en ligne (GitHub Pages)
+## Fonctionnalités
 
-1. Dans **Settings → General → Danger Zone**, passer le dépôt en **Public** (GitHub Pages gratuit exige un dépôt public).
-2. Dans **Settings → Pages**, choisir **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis **Save**.
-3. Après une minute, le site est disponible à l'adresse `https://summimile.github.io/quiz-poudlard/`.
+| Domaine | Contenu |
+| --- | --- |
+| Modes | Classique (5 à 100 questions), Survie (3 vies, classée), Sans fin, Apprentissage (sans chrono), Expert (Légendaires, 20 s), Révision, Défi du jour |
+| Configuration | Sources, tomes, films, thèmes, difficulté, nombre de questions, chrono, validation manuelle ; tout / rien, réinitialiser, tirage aléatoire, résumé en direct |
+| Jeu | Progression, chrono circulaire, grandes cartes de réponse, retour immédiat non fondé sur la seule couleur (icône et libellé), explication, noms VO, source et lien, signalement |
+| Résultats | Score, réussite, temps moyen, XP, niveau, succès, records battus, bilan par thème, erreurs commentées, rejouer, revoir les erreurs, partager |
+| Progression | XP, niveaux titrés (de Première année à l'Ordre de Merlin), 20 succès vérifiables, maisons (choix ou questionnaire du Choixpeau), avatars |
+| Statistiques | Totaux, courbe des scores, réussite par difficulté, source et thème, historique, classements |
+| Révision | Carnet des erreurs avec réponse donnée, bonne réponse, tentatives ; répétition espacée (1, 3, 7, 16, 35 jours) ; par thème, difficiles, report |
+| Défi du jour | 10 questions identiques pour tous (jour UTC), première tentative classée, série de jours, partage |
+| Multijoueur | Même écran (même question pour tous ou chacun son tour) et duel en ligne (code d'invitation, pseudo, avatar, classement en direct, résultats par manche, revanche, équipes, jokers, élimination, historique) |
+| Confort | Musique et bruitages réglables, plein écran, hors ligne, clavier (1–4, Entrée), `prefers-reduced-motion` |
 
-## Fichiers
+## Architecture
+
+Aucune étape de compilation : des modules ES servis tels quels, compatibles avec GitHub Pages et avec l'artefact Claude.
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | L'application complète (HTML, CSS, JavaScript) |
-| `questions.json` | La banque de questions |
-| `glossary.json` | Les correspondances de noms français / anglais affichées après chaque réponse |
-| `manifest.webmanifest`, `icon-*.png` | Installation comme appli |
-| `sw.js` | Mise en cache pour le jeu hors ligne |
+| `index.html` | Coquille, navigation, icônes SVG |
+| `css/app.css` | Système visuel (jetons de couleur, composants) |
+| `js/engine.js` | Logique pure et testée : validation, scoring, XP, niveaux, succès, statistiques, répétition espacée, défi du jour, Choixpeau |
+| `js/store.js` | État versionné (`hpquiz-v2`), migration depuis la version 1, nettoyage des données lues |
+| `js/app.js` | Interface : routeur, vues, partie solo |
+| `js/multi.js` | Multijoueur (même écran et duel en ligne) |
+| `js/net.js` | Services : salons (Claude ou PeerJS), Firebase (classements, défi, signalements), IA dans Claude |
+| `js/sound.js` | Musique synthétisée et bruitages |
+| `questions.json`, `glossary.json` | Banque de questions et correspondances VF / VO |
+| `sw.js`, `manifest.webmanifest` | Application installable et hors ligne |
+| `tests/engine.test.mjs` | Tests (scoring, validation, XP, succès, statistiques, révision, défi, sauvegarde, migration) |
+
+Tests : `node --test tests/engine.test.mjs` (Node 20 ou plus).
+
+### Format d'une question
+
+```json
+{"id":"bt3-12","q":"…","a":"bonne réponse","w":["leurre","leurre","leurre"],"x":"explication","src":"Tome 3, ch. 5 « Le Détraqueur »","cat":"Personnages","lvl":2,"orig":"livres","url":"https://…"}
+```
+
+`T` (tome), `F` (film) et `ch` (chapitre) sont déduits de `src` au chargement. Toute question invalide (réponse parmi les leurres, propositions en double, difficulté hors 1–3) est écartée.
+
+## Données et migration
+
+- L'état est enregistré dans `localStorage` sous `hpquiz-v2`. Les anciennes clés `hpquiz-v1*` sont lues une fois pour la migration (statistiques, erreurs, réglages, son, pseudo) et ne sont jamais effacées.
+- Dans l'artefact Claude, l'état est aussi synchronisé dans le compte Claude du joueur ; les statistiques de la version 1 qui y étaient stockées sont reprises.
+- Profil → « Copier mes données » exporte l'état complet en JSON, en prévision de comptes utilisateurs.
+
+## Services en ligne
+
+| Fonction | Site GitHub Pages | Artefact Claude |
+| --- | --- | --- |
+| Duel en ligne | PeerJS (pair à pair, relais public de secours) | Salons Claude |
+| Classement général, Coupe des maisons | Firebase Firestore | Base Claude |
+| Classement du défi du jour | Firebase (règles à jour requises) | Base Claude |
+| Signalements | Firebase (`reports`) | Base Claude |
+| Questions IA | Non disponible (nécessiterait une clé API côté serveur) | Oui, marquées « non vérifiée » |
+
+Sans connexion, ces fonctions s'affichent comme indisponibles : aucune donnée n'est simulée.
+
+### Règles Firestore
+
+Le fichier `firestore.rules` doit être publié dans la console Firebase (Firestore → Règles). Il autorise :
+- `scores/{uid}` : une ligne par appareil, record qui ne peut que monter, maison et avatar ;
+- `daily/{jour}/scores/{uid}` : une seule tentative classée par jour et par appareil ;
+- `reports/{id}` : création seule (lecture dans la console).
+
+`firebase-config.js` contient la configuration publique du projet (ce n'est pas un secret : la sécurité repose sur les règles).
 
 ## Limites connues
 
-- Le duel passe par le service gratuit de mise en relation PeerJS et, si besoin, par un relais public (Open Relay). Sur certains réseaux très filtrés, la connexion peut échouer : le jeu sur le même écran reste possible.
-- Les records restent sur chaque téléphone ; il n'y a pas de classement commun en ligne (il faudrait une base de données, par exemple Firebase).
-- Les questions ont été rédigées puis vérifiées à partir de sources en ligne (Encyclopédie Harry Potter, HP-Lexicon, wiki Harry Potter, table des matières Gallimard) ; quelques erreurs peuvent subsister.
+- Défi du jour : il change si la banque de questions change (tirage déterministe sur la banque triée).
+- Coupe des maisons : calculée à partir des 500 meilleurs scores en Survie, sans serveur d'agrégation.
+- Duel sur le site : certains réseaux très filtrés bloquent la connexion pair à pair ; le jeu sur le même écran reste possible.
+- Questions illustrées et reconnaissance d'objets : non disponibles, faute d'images libres de droits.
+- Quelques noms VF rares viennent de sources de fans ; le bouton de signalement sert à les corriger.
 
-Harry Potter est une marque de Warner Bros. Entertainment et J.K. Rowling. Ce quiz est un projet de fans, sans lien avec les ayants droit.
+## Déploiement
+
+1. Pousser sur la branche `main` (GitHub Pages, dossier racine).
+2. Publier `firestore.rules` dans la console Firebase après chaque modification des règles.
+3. Le service worker récupère les nouveaux fichiers au lancement suivant (réseau d'abord, cache hors ligne).
+
+Projet de fans, sans lien avec Warner Bros. Entertainment ni J.K. Rowling.

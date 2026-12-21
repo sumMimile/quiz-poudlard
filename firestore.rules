@@ -1,21 +1,46 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Classement mondial : tout le monde lit ; chaque appareil (connexion anonyme) n'écrit que sa propre ligne,
-    // et un record ne peut que monter.
+    function signedAs(uid) { return request.auth != null && request.auth.uid == uid; }
+    function name(d) { return d.name is string && d.name.size() <= 24; }
+
+    // Classement général (mode Survie) : chaque appareil n'écrit que sa propre ligne, et un record ne peut que monter.
     match /scores/{uid} {
       allow read: if true;
-      allow create, update: if request.auth != null
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'best', 't'])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 24
-        && request.resource.data.best is int
-        && request.resource.data.best >= 0
-        && request.resource.data.best <= 100000
+      allow create, update: if signedAs(uid)
+        && request.resource.data.keys().hasOnly(['name', 'best', 't', 'house', 'avatar'])
+        && name(request.resource.data)
+        && request.resource.data.best is int && request.resource.data.best >= 0 && request.resource.data.best <= 100000
         && request.resource.data.t is int
+        && (!('house' in request.resource.data) || request.resource.data.house in ['', 'gryffondor', 'serpentard', 'serdaigle', 'poufsouffle'])
+        && (!('avatar' in request.resource.data) || (request.resource.data.avatar is int && request.resource.data.avatar >= 0 && request.resource.data.avatar < 8))
         && (resource == null || request.resource.data.best >= resource.data.best);
       allow delete: if false;
+    }
+
+    // Défi du jour : une seule tentative classée par appareil et par jour (création uniquement, jamais de modification).
+    match /daily/{day}/scores/{uid} {
+      allow read: if true;
+      allow create: if signedAs(uid)
+        && day.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$')
+        && request.resource.data.keys().hasOnly(['name', 'score', 'ok', 't', 'house', 'avatar'])
+        && name(request.resource.data)
+        && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 1000
+        && request.resource.data.ok is int && request.resource.data.ok >= 0 && request.resource.data.ok <= 10
+        && request.resource.data.t is int
+        && (!('avatar' in request.resource.data) || (request.resource.data.avatar is int && request.resource.data.avatar >= 0 && request.resource.data.avatar < 8));
+      allow update, delete: if false;
+    }
+
+    // Signalements de questions : écriture seule, lecture réservée à la console Firebase.
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['qid', 'reason', 'note', 't', 'uid'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.qid is string && request.resource.data.qid.size() <= 40
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 500;
+      allow read, update, delete: if false;
     }
   }
 }
