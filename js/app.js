@@ -235,10 +235,10 @@ function answer(i) {
   $('#nx')?.focus({preventScroll: true});
   if (sample && !g.ids && g.D.ai !== 'off' && aiQ.length < 2 && !aiBusy) fetchAI(g.D);
 }
-function finishGame(completed) {
+function finishGame(completed, silent) {
   const g = GS; if (!g || g.done) return;
   stopTimer(); g.done = true;
-  if (!g.answers.length) { GS = null; return go('accueil'); }
+  if (!g.answers.length) { GS = null; return silent ? undefined : go('accueil'); }
   const s = E.summarize(g.answers, {mode: g.mode, completed, score: g.score});
   s.fastLegend = g.answers.filter(a => a.ok && a.lvl === 3 && a.ms > 0 && a.ms < 3000).length;
   const before = {...S().T}, lvlBefore = E.levelInfo(S().xp).level;
@@ -259,8 +259,9 @@ function finishGame(completed) {
   LAST = {g, s, xp, unlocked, records, levelUp: E.levelInfo(S().xp).level > lvlBefore ? E.levelInfo(S().xp) : null};
   if (cloud && g.mode === 'survival' && completed) cloud.pushBest && pushBest(g.score);
   if (cloud && g.daily && g.ranked) cloud.submitDaily(g.daily, {score: g.score, ok: s.ok}, S().profile).catch(() => toast('Score gardé sur cet appareil : classement du jour injoignable.'));
-  snd.fx(unlocked.length || records.length ? 'win' : 'end');
   GS = null;
+  if (silent) return;
+  snd.fx(unlocked.length || records.length ? 'win' : 'end');
   go('resultats');
 }
 let myBest = 0;
@@ -700,8 +701,8 @@ document.addEventListener('click', e => {
   if (a === 'rev-all') return startReview(Object.entries(S().qs).filter(([id, x]) => E.isToReview(x) && BYID.has(id)).map(([id]) => id));
   if (a === 'rev-hard') return startReview(Object.entries(S().qs).filter(([id, x]) => E.isToReview(x) && BYID.get(id)?.lvl === 3).map(([id]) => id));
   if (a === 'rev-cat') return startReview(Object.entries(S().qs).filter(([id, x]) => E.isToReview(x) && BYID.get(id)?.cat === revFilter.cat).map(([id]) => id));
-  if (a === 'multi-local') { if (GS && !GS.done) finishGame(false); multi.setupLocal(); return go('partie'); }
-  if (a === 'multi-online') { if (GS && !GS.done) finishGame(false); multi.setupOnline(); return go('partie'); }
+  if (a === 'multi-local') { if (GS && !GS.done) finishGame(false, true); multi.setupLocal(); return go('partie'); }
+  if (a === 'multi-online') { if (GS && !GS.done) finishGame(false, true); multi.setupOnline(); return go('partie'); }
   if (a === 'report') { const slot = t.nextElementSibling; if (slot) reportForm(slot, t.dataset.id); return; }
   if (a === 'report-cancel') { t.closest('form').remove(); return; }
   if (a === 'report-copy') return copy(t.dataset.txt).then(ok => toast(ok ? 'Signalement copié.' : 'Copie impossible.'));
@@ -762,7 +763,7 @@ function route() {
   if (v === 'partie' && !inGame() && !multi.open()) v = 'accueil';
   if (v === 'resultats' && !LAST) v = 'accueil';
   if (current === 'partie' && v !== 'partie') {
-    if (GS && !GS.done) { toast('Partie interrompue : elle est enregistrée comme telle.'); finishGame(false); if (location.hash.slice(1) === 'resultats') return; }
+    if (GS && !GS.done) { toast('Partie interrompue : elle est enregistrée comme telle.'); finishGame(false, true); }
     if (multi.open()) multi.quit(true);
   }
   current = v;
