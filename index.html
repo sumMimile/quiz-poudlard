@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le grand quiz de Poudlard</title>
+<meta name="claude:search" content="Un quiz QCM sans fin sur l'univers de Harry Potter : romans, films, Animaux fantastiques, L'Enfant maudit, coulisses de l'édition et traduction française. On répond à des questions pointues tirées au hasard, classées Difficile, Expert ou Légendaire, avec explication et source après chaque réponse, filtres par thème, mode chrono, vies, parties en 10 à 50 questions, révision des erreurs, filtres par tome et par film, records, parties à plusieurs sur le même écran ou en duel en ligne avec équipes, jokers et élimination, classement partagé et correspondances des noms français et anglais. Fond bordeaux, château illustré au clair de lune, lettrage à l'antique. Quiz de culture générale, trivia, test pour fans.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#6d1422">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f4,#160a0c);--ink:light-dark(#1f1012,#f3e9e4);--mute:light-dark(#6b5256,#b9a3a6);
+--card:light-dark(#ffffff,#24121a);--line:light-dark(#e6d9d4,#3d2329);
+--wine:#6d1422;--wine2:light-dark(#6d1422,#c0485c);--gold:#d6a33a;--gold2:light-dark(#9a6b10,#e6bb5c);
+--ok:light-dark(#1f7a48,#5cc98b);--okbg:light-dark(#e4f4ea,#143222);--ko:light-dark(#b3261e,#ff8a80);--kobg:light-dark(#fbe7e5,#3c1414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,"Trajan Pro",Georgia,serif;line-height:1.05;margin:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+header{position:relative;background:linear-gradient(#2a060d,#6d1422 85%);color:#fbeee6;overflow:hidden}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%;display:block}
+.hin{position:relative;max-width:1240px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,16px) clamp(70px,9vw,120px)}
+header h1{font-size:clamp(30px,5vw,50px);font-weight:800;letter-spacing:.01em}
+header p{margin:.5em 0 0;max-width:40em;color:#f0d9cf}
+header b{color:var(--gold)}
+
+main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+
+.hud{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-bottom:12px}
+.hud div{display:flex;gap:6px;align-items:baseline}
+.hud span{color:var(--mute);font-size:15px}
+.hud strong{font-family:Cinzel,Georgia,serif;font-size:26px;color:var(--wine2)}
+.lives{display:inline-flex;gap:5px}
+.lives i{width:13px;height:13px;border-radius:50%;background:var(--wine2);display:inline-block}
+.lives i.off{background:var(--line)}
+
+#card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px -18px #6d142266}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:light-dark(#f4ebe8,#33191f);color:var(--mute)}
+.tag.l1{color:var(--ink)}.tag.l2{background:light-dark(#f6e8c8,#3d2e10);color:var(--gold2)}.tag.l3{background:var(--wine);color:#fff}
+.tag.ai{background:light-dark(#e7e2f5,#2a2440);color:light-dark(#4a3a8a,#c5b8ff)}
+#q{font-size:clamp(20px,2.4vw,25px);font-weight:600;line-height:1.3;margin:0 0 20px}
+.ans{display:grid;gap:10px}
+.ans button{display:flex;gap:12px;align-items:center;text-align:left;min-height:54px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);transition:border-color .15s,background .15s}
+.ans button:hover:not(:disabled){border-color:var(--wine2)}
+.ans button b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Cinzel,serif;background:light-dark(#f1e6e2,#3a1d24);color:var(--wine2)}
+.ans button:disabled{cursor:default}
+.ans button.ok{border-color:var(--ok);background:var(--okbg)}.ans button.ok b{background:var(--ok);color:#fff}
+.ans button.ko{border-color:var(--ko);background:var(--kobg)}.ans button.ko b{background:var(--ko);color:#fff}
+.ans button.dim{opacity:.55}
+.timer{height:6px;border-radius:9px;background:var(--line);margin:-6px 0 18px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
+.timer.low i{background:var(--ko)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:light-dark(#f7f0ee,#2c161c);border-left:4px solid var(--wine2)}
+.fb.good{border-color:var(--ok)}
+.fb h3{font-size:19px;margin-bottom:6px}
+.fb.good h3{color:var(--ok)}.fb.bad h3{color:var(--ko)}
+.fb p{margin:0 0 6px}.vo{font-size:15px;color:var(--mute)}.vo b{color:var(--ink);font-weight:600}.fb small{color:var(--mute);font-size:14px}.fb small a{color:var(--wine2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{min-height:46px;padding:10px 22px;border-radius:12px;border:0;background:var(--wine);color:#fff;font-weight:700}
+.btn:hover{filter:brightness(1.15)}
+.btn.alt{background:transparent;color:var(--wine2);border:1.5px solid var(--wine2)}
+.hint{color:var(--mute);font-size:14px}
+.over{text-align:center;padding:10px 0}
+.over h2{font-size:clamp(26px,4vw,38px);color:var(--wine2)}
+.over .big{font:800 clamp(44px,8vw,72px)/1 Cinzel,serif;color:var(--gold2);margin:12px 0}
+.load{display:flex;gap:12px;align-items:center;color:var(--mute);padding:30px 0}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--gold);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.2;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.timer i,.ans button{transition:none}}
+
+aside{display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:19px;color:var(--wine2);margin-bottom:12px}
+.panel h3{font:600 15px "Source Serif 4",Georgia,serif;color:var(--mute);margin:14px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;font-size:15px}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.sw{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}
+.sw label{flex:1}
+.sw small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.sw input{width:22px;height:22px;accent-color:var(--wine)}
+.sw select{font-size:16px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);max-width:12em}
+.pool{font-size:14px;color:var(--mute);margin:10px 0 0}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recs div{padding:10px 12px;border-radius:10px;background:light-dark(#f7f0ee,#2c161c)}
+.recs strong{display:block;font:800 26px/1.1 Cinzel,serif;color:var(--wine2)}
+.recs span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:14px}
+.bar em{grid-column:1/-1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar em i{display:block;height:100%;background:var(--wine2)}
+.bar span{color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,520px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--mute);font-size:14px}
+.pls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:stretch}
+.pls div{padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);display:flex;gap:8px;align-items:baseline}
+.pls div.on{border-color:var(--gold);background:light-dark(#fbf1dc,#33260c)}
+.pls span{font-size:15px}.pls strong{font:800 22px Cinzel,serif;color:var(--wine2)}
+.pls .q{background:none;border:0;padding:6px 0;color:var(--mute);font-size:14px;text-decoration:underline;min-height:44px}
+.turn{margin:0 0 12px;font-size:17px}.turn b{color:var(--wine2)}
+.setup h2{font-size:clamp(24px,3vw,32px);color:var(--wine2);margin-bottom:8px}
+.setup label{display:block;font-size:15px;color:var(--mute);margin:14px 0 6px}
+.setup .pi{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.setup input,.setup select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.setup select{width:auto}
+.rank{list-style:none;padding:0;margin:16px auto 0;max-width:460px;display:grid;gap:8px;text-align:left}
+.rank li,.lb li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 12px;border-radius:10px;background:light-dark(#f7f0ee,#2c161c)}
+.rank li:first-child{background:var(--wine);color:#fff}.rank li:first-child em{color:#f0d9cf}.rank li:first-child strong{color:var(--gold)}
+.rank em,.lb em{font:800 18px Cinzel,serif;font-style:normal;color:var(--mute)}
+.rank strong,.lb strong{font:800 20px Cinzel,serif;color:var(--wine2)}
+.rank small{display:block;font-size:13px;opacity:.8}
+.lb{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.lb li.me{outline:2px solid var(--gold)}
+.jks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.jk{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font-weight:600;font-size:15px}
+.jk:disabled{opacity:.4;cursor:default}
+.ans button.gone{visibility:hidden}
+.ans button.mine{border-color:var(--gold);background:light-dark(#fbf1dc,#33260c)}
+.res{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--ko);background:light-dark(#f7f0ee,#2c161c)}
+.res li.good{border-color:var(--ok)}.res li span{grid-column:1;color:var(--mute);font-size:14px}.res li strong{grid-row:1/3;grid-column:2;align-self:center;font:800 20px Cinzel,serif;color:var(--wine2)}
+.hand{text-align:center;padding:24px 0}.hand h2{font-size:clamp(26px,4vw,38px);color:var(--wine2);margin:8px 0 12px}
+.code{font:800 clamp(40px,8vw,64px)/1 Cinzel,serif;letter-spacing:.12em;color:var(--gold2);margin:8px 0}
+.cks{display:grid;gap:4px;margin-top:10px}.ck{display:flex!important;gap:10px;align-items:center;color:var(--ink)!important;min-height:40px;margin:0!important}.ck input{width:20px!important;min-height:0!important;accent-color:var(--wine)}
+.pr{display:grid;gap:6px}
+.pls div.out{opacity:.5;text-decoration:line-through}
+.pls div.team{background:var(--wine);border-color:var(--wine)}.pls div.team span,.pls div.team strong{color:#fff}
+.pls div.h1{background:#1a472a;border-color:#1a472a}.pls div.h2{background:#0e1a40;border-color:#0e1a40}.pls div.h3{background:#ecb939;border-color:#ecb939}.pls div.h3 span,.pls div.h3 strong{color:#1f1608}
+.wait{color:var(--mute);margin:14px 0 0}
+.rules .sw:first-child{border-top:0}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;padding:8px 0;min-height:44px}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><radialGradient id="mg"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="1110" cy="60" r="100" fill="url(#mg)" opacity=".35"/>
+ <circle cx="1110" cy="60" r="30" fill="#fbedd0"/>
+ <circle cx="1121" cy="53" r="26" fill="#e9d6b4" opacity=".35"/>
+ <g fill="#fbe9d0" opacity=".8"><circle cx="120" cy="40" r="1.6"/><circle cx="260" cy="90" r="1.2"/><circle cx="420" cy="30" r="1.8"/><circle cx="560" cy="70" r="1.1"/><circle cx="700" cy="25" r="1.5"/><circle cx="860" cy="60" r="1.2"/><circle cx="930" cy="140" r="1"/><circle cx="340" cy="150" r="1.1"/><circle cx="60" cy="120" r="1.3"/><circle cx="1160" cy="150" r="1.4"/></g>
+ <path d="M0 260 C200 220 380 250 560 232 S900 210 1200 240 V300 H0Z" fill="#4a0d18"/>
+<g fill="#2a060d"><g transform="translate(250 0)">
+  <path d="M520 300V170h30v-20l15-40 15 40v20h26V120l20-60 20 60v70h30v-50l16-45 16 45v50h40V150l14-38 14 38v70h40v80z"/>
+  <path d="M760 300V200h20v-30l12-34 12 34v30h40v100z"/>
+  <path d="M430 300V215h26v-25l13-36 13 36v25h50v85z"/>
+  <path d="M600 190h70v12h-70z"/>
+ </g>
+  <path d="M0 300 C160 262 330 270 470 286 L1200 278 V300Z"/>
+ </g>
+ <g fill="#f2c25b" transform="translate(250 0)"><rect x="637" y="140" width="6" height="12" rx="3"/><rect x="637" y="168" width="6" height="12" rx="3"/><rect x="703" y="170" width="5" height="10" rx="2.5"/><rect x="566" y="185" width="5" height="10" rx="2.5"/><rect x="789" y="215" width="5" height="9" rx="2.5"/><rect x="466" y="225" width="5" height="9" rx="2.5"/><rect x="745" y="210" width="5" height="9" rx="2.5"/><rect x="590" y="222" width="5" height="9" rx="2.5"/><rect x="668" y="226" width="5" height="9" rx="2.5"/></g>
+ <path d="M720 300 C760 286 860 284 960 300Z" fill="#f2c25b" opacity=".08"/>
+</svg>
+<div class="hin">
+ <h1>Le grand quiz de Poudlard</h1>
+ <p>Questions pointues sur les romans, les films, l'univers étendu et les coulisses. Tirage aléatoire sans répétition : <b id="bankN">…</b> questions vérifiées, puis des questions inédites générées par IA.</p>
+</div>
+</header>
+
+<main>
+<section aria-label="Quiz">
+ <div class="hud" id="hud"></div>
+ <div id="card"><div class="load"><span class="dot"></span>Chargement de la bibliothèque…</div></div>
+</section>
+
+<aside>
+ <div class="panel">
+  <h2>À plusieurs</h2>
+  <div class="row" style="margin-top:0">
+   <button class="btn" id="mStart" type="button">Sur le même écran</button>
+   <button class="btn alt" id="oStart" type="button">Duel en ligne</button>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Même écran : l'appareil passe de main en main. En ligne : chacun répond sur son appareil, dans un salon ouvert avec un code.</p>
+  <div id="lbBox"><h3>Classement partagé</h3>
+  <p class="hint" style="margin:0 0 10px">Meilleure partie en mode trois vies de chaque personne qui ouvre cette page. Votre nom et votre score y sont visibles par les autres.</p>
+  <ol class="lb" id="lb"><li class="empty" style="display:block">Classement indisponible pour l'instant.</li></ol></div>
+ </div>
+ <div class="panel">
+  <h2>Sélection</h2>
+  <h3>Sources</h3><div class="chips" id="fOrig"></div>
+  <h3>Tomes <span class="hint">(aucun = tous)</span></h3><div class="chips" id="fTome"></div>
+  <h3>Films <span class="hint">(aucun = tous)</span></h3><div class="chips" id="fFilm"></div>
+  <h3>Difficulté</h3><div class="chips" id="fLvl"></div>
+  <h3>Thèmes <span class="hint">(aucun = tous)</span></h3><div class="chips" id="fCat"></div>
+  <h3>Règles</h3>
+  <div class="sw"><label for="oFmt">Format de partie<small>Le classement partagé compte les parties en trois vies</small></label>
+   <select id="oFmt"><option value="lives">Trois vies</option><option value="free">Sans fin</option><option value="n10">10 questions</option><option value="n20">20 questions</option><option value="n50">50 questions</option></select></div>
+  <div class="sw"><label for="oChrono">Chrono<small>Temps par question, bonus de rapidité</small></label>
+   <select id="oChrono"><option value="0">Désactivé</option><option value="10">10 secondes</option><option value="20">20 secondes</option><option value="30">30 secondes</option><option value="60">60 secondes</option></select></div>
+  <div class="sw"><label for="oRev">Réviser mes erreurs<small id="revN">Repose les questions ratées jusqu'à la bonne réponse</small></label><input type="checkbox" id="oRev"></div>
+  <div class="sw" id="aiRow"><label for="oAi">Questions IA<small>Générées par Claude, signalées</small></label>
+   <select id="oAi"><option value="after">Après la banque</option><option value="mix">Mêlées (1 sur 5)</option><option value="off">Jamais</option></select></div>
+  <p class="pool" id="pool"></p>
+ </div>
+ <div class="panel">
+  <h2>Records</h2>
+  <div class="recs" id="recs"></div>
+  <h3>Réussite par thème</h3>
+  <div class="bars" id="bars"></div>
+  <button class="reset" id="reset" type="button">Remettre les statistiques à zéro</button>
+ </div>
+</aside>
+</main>
+<p class="foot">Raccourcis : touches 1 à 4 pour répondre, Entrée pour continuer. Les questions IA peuvent contenir des erreurs ; celles de la banque sont rédigées avec leur source.</p>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+const ORIG = {livres:'Romans', films:'Films', etendu:'Univers étendu', coulisses:'Coulisses & édition'};
+const LVL = {1:'Difficile', 2:'Expert', 3:'Légendaire'};
+const HOUSES = ['Gryffondor', 'Serpentard', 'Serdaigle', 'Poufsouffle'];
+const LIVES = 3, KEY = 'hpquiz-v1';
+
+let BANK = [], CATS = [], GLO = [];
+let S = {orig:Object.keys(ORIG), lvl:[1,2,3], cat:[], tome:[], film:[], chrono:0, fmt:'lives', rev:false, ai:'after'};
+let ST = {seen:[], miss:[], best:0, bestScore:0, total:0, ok:0, cat:{}, t:0};
+let MC = {mode:'meme', rounds:10, speed:true, neg:false, jok:true, elim:false, team:false, pl:[{n:'', tm:0}, {n:'', tm:1}]};
+let NICK = {n:'', tm:0};
+let mode = 'solo';
+let G = {score:0, streak:0, lives:LIVES, n:0, ok:0, over:false, bestRun:0};
+let cur = null, opts = [], picked = -1, hide = [], timer = null, tLeft = 0, tDur = 0, tStart = 0;
+let sample = null, aiQ = [], aiAsked = [], aiBusy = null;
+let db = null, docRef = null, saving = false, dirty = false;
+let USER = null, myId = null, myBest = 0, LB = [], ROOM = null;
+let M = null, O = null;
+const STANDALONE = !window.claude?.use;
+
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+{ const s = load(KEY + '-s', null); if (s) { if (typeof s.chrono === 'boolean') s.chrono = s.chrono ? 30 : 0; if ('lives' in s && !s.fmt) s.fmt = s.lives ? 'lives' : 'free'; delete s.lives; S = {...S, ...s}; } }
+ST = {...ST, ...load(KEY, {})};
+MC = {...MC, ...load(KEY + '-m', {})};
+NICK = {...NICK, ...load(KEY + '-nick', {})};
+let seen = new Set(ST.seen), miss = new Set(ST.miss || []);
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 3500); }
+
+/* ---------- filters ---------- */
+const match = q => S.orig.includes(q.orig) && S.lvl.includes(q.lvl) && (!S.cat.length || S.cat.includes(q.cat))
+  && (!(S.tome.length || S.film.length) || (q.T && S.tome.includes(q.T)) || (q.F && S.film.includes(q.F)));
+function chips(el, items, sel, key) {
+  el.innerHTML = items.map(([v, l, t]) => `<button type="button" class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${sel.includes(v)}"${t ? ` title="${esc(t)}"` : ''}>${esc(l)}</button>`).join('');
+}
+const TOMES = ["L'École des sorciers", 'La Chambre des secrets', "Le Prisonnier d'Azkaban", 'La Coupe de feu', "L'Ordre du Phénix", 'Le Prince de sang-mêlé', 'Les Reliques de la Mort'];
+const FILMS = [...TOMES.slice(0, 6), 'Les Reliques de la Mort, 1re partie', 'Les Reliques de la Mort, 2e partie'];
+function drawFilters() {
+  chips($('#fOrig'), Object.entries(ORIG), S.orig, 'orig');
+  chips($('#fTome'), TOMES.map((t, i) => [i + 1, String(i + 1), t]), S.tome, 'tome');
+  chips($('#fFilm'), FILMS.map((t, i) => [i + 1, String(i + 1), t]), S.film, 'film');
+  chips($('#fLvl'), Object.entries(LVL).map(([k, l]) => [+k, l]), S.lvl, 'lvl');
+  const avail = CATS.filter(c => BANK.some(q => q.cat === c && S.orig.includes(q.orig)));
+  S.cat = S.cat.filter(c => avail.includes(c));
+  chips($('#fCat'), avail.map(c => [c, c]), S.cat, 'cat');
+  $('#oChrono').value = String(S.chrono); $('#oFmt').value = S.fmt; $('#oAi').value = S.ai; $('#oRev').checked = S.rev;
+  $('#revN').textContent = miss.size ? `${miss.size} question${miss.size > 1 ? 's' : ''} ratée${miss.size > 1 ? 's' : ''} à revoir` : 'Aucune erreur à revoir pour l\u2019instant';
+  const pool = BANK.filter(match), un = pool.filter(q => !seen.has(q.id)).length;
+  $('#pool').textContent = S.rev ? `Mode révision : ${miss.size} question${miss.size > 1 ? 's' : ''} ratée${miss.size > 1 ? 's' : ''}, tous filtres confondus.`
+    : pool.length ? `${pool.length} questions dans cette sélection, dont ${un} encore jamais posées.` : 'Aucune question de la banque pour cette sélection' + (S.ai !== 'off' ? ' : l\u2019IA prendra le relais.' : '.');
+}
+const saveS = () => keep(KEY + '-s', S);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k, v = ['lvl', 'tome', 'film'].includes(k) ? +b.dataset.v : b.dataset.v;
+  const a = S[k], i = a.indexOf(v);
+  if (i >= 0) { if ((k === 'orig' || k === 'lvl') && a.length === 1) return toast('Gardez au moins une option.'); a.splice(i, 1); } else a.push(v);
+  saveS(); drawFilters();
+  if (mode !== 'solo' || !cur || picked !== -1 || G.over) return;
+  if (!match(cur) && !cur.ai && !S.rev) next();
+});
+$('#oChrono').onchange = e => { S.chrono = +e.target.value; saveS(); if (mode === 'solo' && cur && picked === -1 && !G.over) { tStart = Date.now(); startTimer(S.chrono, () => answer(-2)); render(); } };
+$('#oFmt').onchange = e => { S.fmt = e.target.value; saveS(); if (mode === 'solo') { newGame(); next(); } };
+$('#oRev').onchange = e => {
+  if (e.target.checked && !miss.size) { e.target.checked = false; return toast('Aucune erreur à réviser pour l\u2019instant.'); }
+  S.rev = e.target.checked; saveS(); drawFilters(); if (mode === 'solo' && (picked !== -1 || !cur)) return; if (mode === 'solo') next();
+};
+$('#oAi').onchange = e => { S.ai = e.target.value; saveS(); drawFilters(); };
+
+/* ---------- stats ---------- */
+function drawHud() {
+  if (mode === 'local') return L.hud();
+  if (mode === 'online') return OL.hud();
+  const lv = S.fmt === 'lives' ? `<div><span>Vies</span><span class="lives">${Array.from({length:LIVES}, (_, i) => `<i class="${i < G.lives ? '' : 'off'}"></i>`).join('')}</span></div>` : '';
+  const n = S.fmt[0] === 'n' ? `${G.n}/${S.fmt.slice(1)}` : G.n;
+  $('#hud').innerHTML = `<div><span>Score</span><strong>${G.score}</strong></div><div><span>Série</span><strong>${G.streak}</strong></div><div><span>Question</span><strong>${n}</strong></div>${lv}${S.rev ? '<div><span>Révision</span></div>' : ''}`;
+}
+function drawStats() {
+  const pct = ST.total ? Math.round(ST.ok / ST.total * 100) + ' %' : '–';
+  $('#recs').innerHTML = [[ST.best, 'meilleure série'], [ST.bestScore, 'meilleur score de partie'], [ST.total, 'questions répondues'], [pct, 'de bonnes réponses']]
+    .map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${l}</span></div>`).join('');
+  const rows = Object.entries(ST.cat).filter(([, v]) => v[1]).sort((a, b) => b[1][1] - a[1][1]);
+  $('#bars').innerHTML = rows.length ? rows.map(([c, [o, n]]) => { const p = Math.round(o / n * 100); return `<div class="bar"><b>${esc(c)}</b><span>${p} % · ${o}/${n}</span><em><i style="width:${p}%"></i></em></div>`; }).join('')
+    : '<p class="empty">Répondez à quelques questions pour voir vos points forts.</p>';
+}
+function persist() {
+  ST.seen = [...seen]; ST.miss = [...miss]; ST.t = Date.now();
+  keep(KEY, ST); dirty = true; pushDb();
+}
+async function pushDb() {
+  if (!docRef || saving || !dirty) return;
+  saving = true; dirty = false;
+  try { await docRef.set(JSON.parse(JSON.stringify(ST))); } catch (e) {}
+  saving = false; if (dirty) setTimeout(pushDb, 800);
+}
+$('#reset').onclick = () => {
+  const r = $('#reset');
+  if (r.dataset.c !== '1') { r.dataset.c = '1'; r.textContent = 'Cliquer à nouveau pour confirmer'; setTimeout(() => { r.dataset.c = ''; r.textContent = 'Remettre les statistiques à zéro'; }, 4000); return; }
+  ST = {seen:[], miss:[], best:0, bestScore:0, total:0, ok:0, cat:{}, t:0}; seen = new Set(); miss = new Set(); S.rev = false; saveS();
+  r.dataset.c = ''; r.textContent = 'Remettre les statistiques à zéro';
+  persist(); drawStats(); drawFilters(); toast('Statistiques effacées.');
+};
+
+/* ---------- AI ---------- */
+async function fetchAI() {
+  if (!sample) return null;
+  if (aiBusy) return aiBusy;
+  const lv = S.lvl.map(l => LVL[l]).join(', ');
+  const src = S.orig.map(o => ORIG[o]).join(', ');
+  const th = S.cat.length ? S.cat.join(', ') : 'tous thèmes';
+  const tf = [S.tome.length ? 'tomes ' + S.tome.join(', ') : '', S.film.length ? 'films ' + S.film.join(', ') : ''].filter(Boolean).join(' et ');
+  const avoid = aiAsked.slice(-40).join(' | ');
+  const prompt = `Tu es un spécialiste absolu de l'univers Harry Potter (7 romans dans la traduction française de Jean-François Ménard chez Gallimard, 8 films, Les Animaux fantastiques livres et films, L'Enfant maudit, Les Contes de Beedle le Barde, Le Quidditch à travers les âges, écrits Wizarding World, biographie de J.K. Rowling et histoire de l'édition).
+Rédige 5 questions de QCM en français, très pointues, jamais évidentes.
+Sources à couvrir : ${src}${tf ? ' (uniquement ' + tf + ')' : ''}. Niveaux : ${lv} (Difficile = fan attentif, Expert, Légendaire = détail infime). Thèmes : ${th}.
+Règles : uniquement des faits dont tu es absolument certain, une seule bonne réponse indiscutable, trois mauvaises réponses plausibles de même nature et de longueur comparable, noms français des romans (donne le nom anglais entre parenthèses dans l'explication s'il diffère). Varie les tomes, les films et les personnages.
+N'utilise aucun de ces sujets déjà posés : ${avoid || 'aucun'}.
+Réponds uniquement avec un tableau JSON de 5 objets : {"q":"énoncé","a":"bonne réponse","w":["leurre","leurre","leurre"],"x":"explication en une ou deux phrases","src":"tome, chapitre, film ou ouvrage","cat":"thème court","lvl":1|2|3,"orig":"livres"|"films"|"etendu"|"coulisses"}.`;
+  aiBusy = (async () => {
+    try {
+      const r = await sample.json(prompt, {modelTier:'complex'});
+      const arr = (Array.isArray(r) ? r : r?.questions || []).filter(o => o && typeof o.q === 'string' && typeof o.a === 'string' && Array.isArray(o.w) && o.w.length >= 3 && !o.w.slice(0, 3).includes(o.a))
+        .map((o, i) => ({id:'ai' + Date.now() + i, ai:true, q:o.q, a:o.a, w:o.w.slice(0, 3).map(String), x:String(o.x || ''), src:String(o.src || ''), cat:String(o.cat || 'Divers'), lvl:[1,2,3].includes(+o.lvl) ? +o.lvl : 2, orig:ORIG[o.orig] ? o.orig : 'livres'}));
+      arr.forEach(o => aiAsked.push(o.q));
+      aiQ.push(...arr);
+      return arr.length;
+    } catch (e) {
+      if (e?.code === 'not_granted') { sample = null; toast('Questions IA indisponibles ici : retour à la banque.'); }
+      else if (e?.code === 'rate_limited') toast('L\u2019IA est très sollicitée : retour à la banque pour l\u2019instant.');
+      return 0;
+    } finally { aiBusy = null; }
+  })();
+  return aiBusy;
+}
+async function takeAI() {
+  if (!aiQ.length) {
+    $('#card').innerHTML = '<div class="load"><span class="dot"></span>Le Choixpeau compose de nouvelles questions…</div>';
+    await fetchAI();
+  }
+  const q = aiQ.shift();
+  if (q && aiQ.length < 2) fetchAI();
+  return q || null;
+}
+
+/* ---------- shared rendering ---------- */
+function voNames(q) {
+  if (!GLO.length) return '';
+  let txt = [q.q, q.a, q.x].join(' \u2016 ');
+  const hits = [];
+  for (const g of GLO) {
+    if (hits.length >= 6) break;
+    if (!g.re.test(txt)) continue;
+    hits.push(g); txt = txt.replace(g.re, ' \u2016 ');
+  }
+  return hits.length ? `<p class="vo">En VO : ${hits.map(g => `<b>${esc(g.fr)}</b> \u2192 ${esc(g.en)}`).join(' \u00b7 ')}</p>` : '';
+}
+function tagsHTML(q) {
+  return `<div class="tags"><span class="tag l${q.lvl}">${LVL[q.lvl] || ''}</span><span class="tag">${esc(ORIG[q.orig] || '')}</span><span class="tag">${esc(q.cat)}</span>${q.ai ? '<span class="tag ai">Générée par IA</span>' : ''}</div>`;
+}
+/* o: {opts, done, pick, correct (index), hide, dur, head, jok} */
+function qHTML(q, o) {
+  const tm = o.dur && !o.done ? `<div class="timer" id="tm"><i style="width:${tLeft / o.dur * 100}%"></i></div>` : '';
+  const ans = o.opts.map((t, i) => {
+    let c = '';
+    if (o.done) c = i === o.correct ? 'ok' : i === o.pick ? 'ko' : 'dim';
+    const hid = !o.done && o.hide?.includes(i);
+    return `<button type="button" data-i="${i}" class="${c}${hid ? ' gone' : ''}" ${o.done || hid ? 'disabled' : ''}><b>${'ABCD'[i]}</b><span>${esc(t)}</span></button>`;
+  }).join('');
+  return (o.head || '') + tagsHTML(q) + `<p id="q">${esc(q.q)}</p>` + tm + `<div class="ans">${ans}</div>` + (o.jok || '');
+}
+function fbHTML(q, good, timeout, extra) {
+  const head = good ? 'Exact !' : timeout ? 'Temps écoulé' : 'Raté';
+  return `<div class="fb ${good ? 'good' : 'bad'}"><h3>${head}${extra ? ' ' + extra : ''}</h3>${good ? '' : `<p>La réponse était : <strong>${esc(q.a)}</strong></p>`}<p>${esc(q.x)}</p>${voNames(q)}${q.src ? `<small>Source : ${esc(q.src)}${/^https:\/\//.test(q.url || '') ? ` · <a href="${esc(q.url)}" target="_blank" rel="noopener">voir la page</a>` : ''}</small>` : ''}</div>`;
+}
+function revealHTML(q) {
+  return `<div class="fb good"><h3>Réponse : ${esc(q.a)}</h3><p>${esc(q.x)}</p>${voNames(q)}${q.src ? `<small>Source : ${esc(q.src)}${/^https:\/\//.test(q.url || '') ? ` · <a href="${esc(q.url)}" target="_blank" rel="noopener">voir la page</a>` : ''}</small>` : ''}</div>`;
+}
+function jokHTML(jk, on) {
+  if (!on) return '';
+  const b = (k, l) => `<button type="button" class="jk" data-jk="${k}" ${jk[k] ? '' : 'disabled'}>${l}</button>`;
+  return `<div class="jks"><span class="hint">Jokers</span>${b('ff', '50/50')}${b('skip', 'Passer')}${b('dbl', jk.armed ? 'Double activé' : 'Double \u00d72')}</div>`;
+}
+const speedBonus = (ms, dur) => { const d = (dur || 30) * 1000; return Math.max(0, Math.round(10 * (1 - Math.min(ms, d) / d))); };
+function scoreOne(q, a, R, dur) {
+  if (!a || a.skip) return 0;
+  const m = a.dbl ? 2 : 1;
+  if (a.ok) return (q.lvl * 10 + (R.speed ? speedBonus(a.ms, dur) : 0)) * m;
+  return R.neg ? -q.lvl * 5 * m : 0;
+}
+function drawQuestion(lvl, extraFilter) {
+  const base = BANK.filter(q => match(q) && (!extraFilter || extraFilter(q)));
+  if (!base.length) return null;
+  let pool = lvl ? base.filter(q => q.lvl === lvl) : base; if (!pool.length) pool = base;
+  let un = pool.filter(q => !seen.has(q.id));
+  if (!un.length) { pool.forEach(p => seen.delete(p.id)); un = pool; }
+  return pick(un);
+}
+const roundLevel = () => { const ls = [...new Set(BANK.filter(match).map(q => q.lvl))]; return ls.length ? pick(ls) : 0; };
+const noQ = () => { $('#card').innerHTML = '<p class="empty">Aucune question ne correspond à ces filtres. Élargissez la sélection à droite.</p>'; };
+
+/* ---------- timer ---------- */
+function startTimer(dur, onEnd) {
+  stopTimer(); tDur = dur; if (!dur) return;
+  tLeft = dur;
+  timer = setInterval(() => {
+    tLeft = Math.max(0, tLeft - .25);
+    const t = $('#tm'); if (t) { t.firstChild.style.width = tLeft / dur * 100 + '%'; t.classList.toggle('low', tLeft < dur / 4); }
+    if (tLeft <= 0) { stopTimer(); onEnd(); }
+  }, 250);
+}
+function stopTimer() { clearInterval(timer); timer = null; }
+
+/* ---------- solo ---------- */
+async function next() {
+  stopTimer();
+  if (mode === 'local') return L.next();
+  if (mode === 'online') return;
+  if (G.over) newGame();
+  if (S.rev) {
+    const pool = BANK.filter(q => miss.has(q.id));
+    if (pool.length) { const c = pool.filter(q => q.id !== cur?.id); return show(pick(c.length ? c : pool)); }
+    S.rev = false; saveS(); drawFilters(); toast('Plus aucune erreur à réviser : retour au tirage normal.');
+  }
+  const pool = BANK.filter(match);
+  let un = pool.filter(q => !seen.has(q.id));
+  let q = null;
+  if (sample && S.ai !== 'off' && (S.ai === 'mix' && Math.random() < .2 || !un.length)) q = await takeAI();
+  if (!q) {
+    if (!un.length && pool.length) { pool.forEach(p => seen.delete(p.id)); un = pool; toast('Toute cette sélection a été vue : nouveau tirage de la banque.'); }
+    if (!un.length) { cur = null; return noQ(); }
+    q = pick(un);
+  }
+  show(q);
+}
+function show(q, keepOpts) {
+  cur = q; picked = -1; hide = []; G.n++;
+  opts = keepOpts || shuffle([q.a, ...q.w.slice(0, 3)]);
+  tStart = Date.now(); tLeft = S.chrono;
+  startTimer(S.chrono, () => answer(-2));
+  render(); drawHud();
+  $('#card .ans button')?.focus({preventScroll:true});
+}
+function render() {
+  const q = cur; if (!q || mode !== 'solo') return;
+  const done = picked !== -1;
+  let h = qHTML(q, {opts, done, pick:picked, correct:opts.indexOf(q.a), dur:S.chrono});
+  if (done) {
+    h += fbHTML(q, opts[picked] === q.a, picked === -2);
+    if (G.over) {
+      const n = S.fmt[0] === 'n';
+      h += `<div class="over"><h2>Partie terminée</h2><div class="big">${G.score}</div><p>${n ? `${G.ok}/${G.n} bonnes réponses · ` : `${G.n} questions · `}meilleure série ${G.bestRun || 0}${G.score >= ST.bestScore && G.score ? ' · nouveau record !' : ''}</p><div class="row" style="justify-content:center"><button class="btn" id="nx" type="button">Nouvelle partie</button></div></div>`;
+    } else h += `<div class="row"><button class="btn" id="nx" type="button">Question suivante</button><span class="hint">ou touche Entrée</span></div>`;
+  }
+  $('#card').innerHTML = h;
+}
+function answer(i) {
+  if (!cur || picked !== -1) return;
+  const ms = Date.now() - tStart;
+  stopTimer(); picked = i;
+  const q = cur, ok = i >= 0 && opts[i] === q.a;
+  if (ok) {
+    G.streak++; G.ok++; G.bestRun = Math.max(G.bestRun, G.streak);
+    G.score += q.lvl * 10 + (S.chrono ? speedBonus(ms, S.chrono) : 0) + Math.min(G.streak - 1, 10);
+  } else { G.streak = 0; if (S.fmt === 'lives') G.lives--; }
+  ST.total++; if (ok) ST.ok++;
+  const c = ST.cat[q.cat] || [0, 0]; c[1]++; if (ok) c[0]++; ST.cat[q.cat] = c;
+  ST.best = Math.max(ST.best, G.streak);
+  if (!q.ai) { seen.add(q.id); if (ok) { if (S.rev) miss.delete(q.id); } else miss.add(q.id); }
+  if (S.fmt === 'lives' && G.lives <= 0) { G.over = true; ST.bestScore = Math.max(ST.bestScore, G.score); pushScore(G.score); }
+  else if (S.fmt[0] === 'n' && G.n >= +S.fmt.slice(1)) { G.over = true; ST.bestScore = Math.max(ST.bestScore, G.score); }
+  else if (S.fmt === 'free') ST.bestScore = Math.max(ST.bestScore, G.score);
+  persist(); render(); drawHud(); drawStats(); drawFilters();
+  $('#nx')?.focus({preventScroll:true});
+  if (sample && S.ai !== 'off' && aiQ.length < 2 && !aiBusy && !S.rev) {
+    const un = BANK.filter(match).filter(x => !seen.has(x.id)).length;
+    if (S.ai === 'mix' || un < 3) fetchAI();
+  }
+}
+function newGame() { G = {score:0, streak:0, lives:LIVES, n:0, ok:0, over:false, bestRun:0}; drawHud(); }
+function toSolo() { stopTimer(); mode = 'solo'; M = null; newGame(); next(); }
+
+/* ---------- local multiplayer ---------- */
+const L = {
+  setup() {
+    stopTimer(); mode = 'setup'; cur = null; $('#hud').innerHTML = '';
+    const p = MC.pl;
+    const ck = (id, l, s) => `<div class="sw"><label for="${id}">${l}<small>${s}</small></label><input type="checkbox" id="${id}" ${MC[id.slice(2)] ? 'checked' : ''}></div>`;
+    $('#card').innerHTML = `<form class="setup" id="mForm"><h2>Partie sur le même écran</h2>
+    <label for="mMode">Déroulement</label><select id="mMode"><option value="meme" ${MC.mode === 'meme' ? 'selected' : ''}>Même question pour tous (réponses cachées)</option><option value="tour" ${MC.mode === 'tour' ? 'selected' : ''}>Chacun sa question, à tour de rôle</option></select>
+    <label>Joueurs (2 à 8)</label><div class="pi">${p.map((x, i) => `<div class="pr"><input id="mp${i}" value="${esc(x.n)}" placeholder="Joueur ${i + 1}" maxlength="24" autocomplete="off" aria-label="Nom du joueur ${i + 1}">${MC.team ? `<select id="mt${i}" aria-label="Maison du joueur ${i + 1}">${HOUSES.map((h, k) => `<option value="${k}" ${k === x.tm ? 'selected' : ''}>${h}</option>`).join('')}</select>` : ''}</div>`).join('')}</div>
+    <div class="row" style="margin-top:10px">${p.length < 8 ? '<button class="btn alt" type="button" id="mAdd">Ajouter un joueur</button>' : ''}${p.length > 2 ? '<button class="btn alt" type="button" id="mDel">Retirer le dernier</button>' : ''}</div>
+    <label for="mRounds">Nombre de manches</label><select id="mRounds">${[3, 5, 10, 15, 20].map(n => `<option ${n === MC.rounds ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <label>Règles</label><div class="rules">
+    ${ck('r_team', 'Équipes par maison', 'Les points de chaque maison s\u2019additionnent')}
+    ${ck('r_speed', 'Bonus de rapidité', 'Jusqu\u2019à 10 points selon le temps de réponse, +5 au plus rapide')}
+    ${ck('r_neg', 'Points négatifs', 'Une erreur coûte la moitié des points de la question')}
+    ${ck('r_jok', 'Jokers', '50/50, Passer et Double, une fois chacun par partie')}
+    ${ck('r_elim', 'Élimination', 'Le dernier au score est éliminé à la fin de chaque manche')}
+    </div>
+    <p class="hint">Les filtres, la difficulté et le chrono du panneau de droite s'appliquent.</p>
+    <div class="row"><button class="btn" type="submit">Commencer</button><button class="btn alt" type="button" id="mCancel">Retour au solo</button></div></form>`;
+  },
+  read() {
+    if (!$('#mForm')) return;
+    MC.mode = $('#mMode').value; MC.rounds = +$('#mRounds').value;
+    for (const k of ['team', 'speed', 'neg', 'jok', 'elim']) MC[k] = $('#r_' + k).checked;
+    MC.pl = MC.pl.map((x, i) => ({n:($('#mp' + i)?.value || '').trim(), tm:$('#mt' + i) ? +$('#mt' + i).value : x.tm}));
+    keep(KEY + '-m', MC);
+  },
+  start() {
+    M = {mode:MC.mode, R:{speed:MC.speed, neg:MC.neg, jok:MC.jok, elim:MC.elim, team:MC.team}, rounds:MC.rounds, round:1,
+      p:MC.pl.map((x, i) => ({n:x.n || 'Joueur ' + (i + 1), tm:x.tm, s:0, ok:0, cnt:0, out:false, jk:{ff:1, skip:1, dbl:1}})),
+      act:[], k:0, ph:'', q:null, opts:[], ans:{}, lvl:0};
+    mode = 'local'; L.roundStart();
+  },
+  roundStart() {
+    M.act = M.p.map((p, i) => p.out ? -1 : i).filter(i => i >= 0);
+    M.k = 0; M.ans = {}; M.lvl = roundLevel();
+    if (M.mode === 'meme') {
+      M.q = drawQuestion(M.lvl); if (!M.q) return noQ();
+      seen.add(M.q.id); M.opts = shuffle([M.q.a, ...M.q.w.slice(0, 3)]);
+      M.ph = 'hand';
+    } else M.ph = 'turn';
+    L.step();
+  },
+  get who() { return M.p[M.act[M.k]]; },
+  step() {
+    stopTimer(); hide = []; L.armed = false; L.hud();
+    if (M.ph === 'hand') {
+      $('#card').innerHTML = `<div class="hand"><p class="turn">Manche ${M.round}/${M.rounds}</p><h2>Au tour de ${esc(L.who.n)}</h2><p class="hint">Les autres joueurs détournent les yeux. La question est la même pour tous ; les réponses restent cachées jusqu'à la fin de la manche.</p><div class="row" style="justify-content:center"><button class="btn" id="mShow" type="button">Je suis ${esc(L.who.n)}, afficher la question</button></div></div>`;
+      $('#mShow').focus({preventScroll:true});
+      return;
+    }
+    if (M.ph === 'turn') {
+      M.q = drawQuestion(M.lvl); if (!M.q) return noQ();
+      seen.add(M.q.id); M.opts = shuffle([M.q.a, ...M.q.w.slice(0, 3)]);
+    }
+    M.ph = 'q'; M.t0 = Date.now(); tLeft = S.chrono;
+    startTimer(S.chrono, () => L.answer(-2));
+    L.drawQ();
+    $('#card .ans button:not(:disabled)')?.focus({preventScroll:true});
+  },
+  drawQ(done, i) {
+    const head = `<p class="turn">Au tour de <b>${esc(L.who.n)}</b>${M.R.team ? ' · ' + HOUSES[L.who.tm] : ''} · manche ${M.round}/${M.rounds}</p>`;
+    let h = qHTML(M.q, {opts:M.opts, done, pick:i, correct:M.opts.indexOf(M.q.a), hide, dur:S.chrono, head, jok:done ? '' : jokHTML({...L.who.jk, armed:L.armed}, M.R.jok)});
+    $('#card').innerHTML = h;
+  },
+  joker(k) {
+    const p = L.who; if (!p.jk[k] || M.ph !== 'q') return;
+    p.jk[k] = 0;
+    if (k === 'ff') { const wrong = M.opts.map((t, i) => t === M.q.a ? -1 : i).filter(i => i >= 0); hide = shuffle(wrong).slice(0, 2); L.drawQ(); }
+    if (k === 'dbl') { L.armed = true; L.drawQ(); }
+    if (k === 'skip') L.answer(-3);
+  },
+  answer(i) {
+    if (M.ph !== 'q') return;
+    stopTimer();
+    const pi = M.act[M.k], p = M.p[pi];
+    const a = {i, ms:Date.now() - M.t0, ok:i >= 0 && M.opts[i] === M.q.a, dbl:L.armed, skip:i === -3};
+    p.cnt++; if (a.ok) p.ok++;
+    M.ans[pi] = a;
+    if (M.mode === 'tour') {
+      a.pts = scoreOne(M.q, a, M.R, S.chrono); p.s += a.pts;
+      M.ph = 'fb'; L.drawQ(true, i);
+      const last = M.k === M.act.length - 1;
+      const nx = last ? (L.willEnd() ? 'Voir le classement' : 'Manche suivante') : 'Au tour de ' + esc(M.p[M.act[M.k + 1]].n);
+      $('#card').insertAdjacentHTML('beforeend', fbHTML(M.q, a.ok, i === -2, a.skip ? '(question passée)' : `(${a.pts > 0 ? '+' : ''}${a.pts} points)`) + `<div class="row"><button class="btn" id="nx" type="button">${nx}</button><span class="hint">ou touche Entrée</span></div>`);
+      L.hud(); $('#nx').focus({preventScroll:true});
+      return;
+    }
+    M.k++;
+    if (M.k < M.act.length) { M.ph = 'hand'; return L.step(); }
+    L.reveal();
+  },
+  reveal() {
+    const R = M.R, q = M.q;
+    let fast = null;
+    for (const pi of M.act) { const a = M.ans[pi]; a.pts = scoreOne(q, a, R, S.chrono); if (R.speed && a.ok && (!fast || a.ms < M.ans[fast].ms)) fast = pi; }
+    if (fast !== null && M.act.filter(pi => M.ans[pi].ok).length > 1) M.ans[fast].pts += 5, M.ans[fast].fast = true;
+    for (const pi of M.act) M.p[pi].s += M.ans[pi].pts;
+    M.ph = 'fb'; M.k = M.act.length - 1;
+    const rows = M.act.map(pi => { const a = M.ans[pi], p = M.p[pi]; const what = a.skip ? 'a passé' : a.i === -2 ? 'temps écoulé' : 'a répondu ' + 'ABCD'[a.i]; return `<li class="${a.ok ? 'good' : 'bad'}"><b>${esc(p.n)}</b><span>${what}${a.dbl ? ' · double' : ''}${a.fast ? ' · le plus rapide' : ''}</span><strong>${a.pts > 0 ? '+' : ''}${a.pts}</strong></li>`; }).join('');
+    $('#card').innerHTML = qHTML(q, {opts:M.opts, done:true, pick:-1, correct:M.opts.indexOf(q.a), head:`<p class="turn">Manche ${M.round}/${M.rounds} · résultats</p>`}) + revealHTML(q) + `<ul class="res">${rows}</ul><div class="row"><button class="btn" id="nx" type="button">${L.willEnd() ? 'Voir le classement' : 'Manche suivante'}</button><span class="hint">ou touche Entrée</span></div>`;
+    L.hud(); $('#nx').focus({preventScroll:true});
+  },
+  willEnd() { return M.round >= M.rounds || (M.R.elim && M.p.filter(p => !p.out).length - (L.loser() ? 1 : 0) <= 1); },
+  loser() {
+    if (!M.R.elim) return null;
+    const act = M.p.filter(p => !p.out); if (act.length < 2) return null;
+    const min = Math.min(...act.map(p => p.s)), low = act.filter(p => p.s === min);
+    return low.length === 1 ? low[0] : null;
+  },
+  next() {
+    if (M.ph === 'end') return;
+    if (M.ph === 'hand') return;
+    if (M.mode === 'tour' && M.k < M.act.length - 1) { M.k++; M.ph = 'turn'; return L.step(); }
+    if (M.R.elim) {
+      const lo = L.loser();
+      if (lo) { lo.out = true; toast(`${lo.n} est éliminé·e.`); }
+      else if (M.p.filter(p => !p.out).length > 1) toast('Égalité en dernière place : personne n\u2019est éliminé.');
+    }
+    if (M.round >= M.rounds || M.p.filter(p => !p.out).length <= 1) return L.results();
+    M.round++; L.roundStart();
+  },
+  results() {
+    stopTimer(); M.ph = 'end'; L.hud();
+    let h = '<div class="over">';
+    if (M.R.team) {
+      const t = HOUSES.map((n, k) => ({n, s:M.p.filter(p => p.tm === k).reduce((a, p) => a + p.s, 0), c:M.p.filter(p => p.tm === k).length})).filter(x => x.c).sort((a, b) => b.s - a.s);
+      h += `<h2>${t.length > 1 && t[0].s === t[1].s ? 'Égalité entre les maisons !' : esc(t[0].n) + ' remporte la coupe'}</h2>${rankHTML(t.map(x => ({n:x.n, s:x.s, sub:x.c + ' joueur' + (x.c > 1 ? 's' : '')})))}<h3 style="margin-top:20px">Joueurs</h3>`;
+    }
+    const r = M.p.map(p => ({n:p.n, s:p.s, sub:`${p.ok}/${p.cnt} bonnes réponses${p.out ? ' · éliminé·e' : ''}${M.R.team ? ' · ' + HOUSES[p.tm] : ''}`})).sort((a, b) => b.s - a.s);
+    if (!M.R.team) h += `<h2>${r.length > 1 && r[0].s === r[1].s ? 'Égalité !' : esc(r[0].n) + ' l\u2019emporte'}</h2>`;
+    h += rankHTML(r) + '<div class="row" style="justify-content:center"><button class="btn" id="mAgain" type="button">Revanche</button><button class="btn alt" id="mEdit" type="button">Changer les joueurs</button><button class="btn alt" id="mSolo" type="button">Retour au solo</button></div></div>';
+    $('#card').innerHTML = h;
+  },
+  hud() {
+    if (!M) return;
+    const teams = M.R.team ? HOUSES.map((n, k) => ({k, n, s:M.p.filter(p => p.tm === k).reduce((a, p) => a + p.s, 0), c:M.p.some(p => p.tm === k)})).filter(x => x.c) : [];
+    const cw = M.ph !== 'end' && M.act[M.k];
+    $('#hud').innerHTML = `<div class="pls">${teams.map(t => `<div class="team h${t.k}"><span>${esc(t.n)}</span><strong>${t.s}</strong></div>`).join('')}${M.p.map((p, i) => `<div class="${i === cw ? 'on' : ''}${p.out ? ' out' : ''}"><span>${esc(p.n)}</span><strong>${p.s}</strong></div>`).join('')}<div style="border:0;background:none"><span>Manche ${M.round}/${M.rounds}</span></div><button class="q" id="mQuit" type="button">Quitter la partie</button></div>`;
+  }
+};
+function rankHTML(r) {
+  let rank = 0;
+  return `<ol class="rank">${r.map((p, i) => { if (i === 0 || p.s < r[i - 1].s) rank = i + 1; return `<li><em>${rank}</em><span><b>${esc(p.n)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ''}</span><strong>${p.s}</strong></li>`; }).join('')}</ol>`;
+}
+
+$('#card').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.closest('.ans') && !t.disabled) {
+    const i = +t.dataset.i;
+    if (mode === 'solo') return answer(i);
+    if (mode === 'local') return L.answer(i);
+    if (mode === 'online') return OL.answer(i);
+  }
+  if (t.dataset.jk) return mode === 'local' ? L.joker(t.dataset.jk) : OL.joker(t.dataset.jk);
+  switch (t.id) {
+    case 'nx': return mode === 'online' ? OL.hostNext() : next();
+    case 'mShow': M.ph = 'show'; return L.step();
+    case 'mAdd': L.read(); MC.pl.push({n:'', tm:MC.pl.length % 2}); L.setup(); return $('#mp' + (MC.pl.length - 1))?.focus();
+    case 'mDel': L.read(); MC.pl.pop(); return L.setup();
+    case 'mCancel': case 'mSolo': return toSolo();
+    case 'mAgain': return L.start();
+    case 'mEdit': return L.setup();
+    case 'oCreate': return OL.create();
+    case 'oJoin': return OL.join();
+    case 'oGo': return OL.hostStart();
+    case 'oLeave': return OL.leave();
+    case 'oAgain': return OL.hostLobby();
+  }
+});
+$('#card').addEventListener('change', e => {
+  if (e.target.id === 'r_team') { L.read(); L.setup(); }
+  if (e.target.closest('#oCfg')) OL.cfgChange();
+  if (e.target.id === 'oTm') { NICK.tm = +e.target.value; keep(KEY + '-nick', NICK); OL.me(); }
+});
+$('#card').addEventListener('input', e => { if (e.target.id === 'oNm' && O) { NICK.n = e.target.value.trim().slice(0, 24); keep(KEY + '-nick', NICK); OL.me(); } });
+$('#card').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'mForm') { L.read(); L.start(); } if (e.target.id === 'oForm') OL.join(); });
+$('#hud').addEventListener('click', e => { if (e.target.id === 'mQuit') toSolo(); if (e.target.id === 'oQuit') OL.leave(); });
+$('#mStart').onclick = () => { if (O) OL.leave(true); L.setup(); $('#card').scrollIntoView({behavior:'smooth', block:'start'}); };
+$('#oStart').onclick = () => { if (mode === 'local') M = null; OL.setup(); $('#card').scrollIntoView({behavior:'smooth', block:'start'}); };
+
+/* ---------- online duel ---------- */
+const OL = {
+  setup() {
+    stopTimer(); mode = 'online'; cur = null; $('#hud').innerHTML = '';
+    if (O) return OL.draw();
+    if (!ROOM) { $('#card').innerHTML = `<div class="setup"><h2>Duel en ligne</h2><p>Le duel en ligne n'est pas disponible pour l\u2019instant (connexion au service de salons impossible : vérifiez le réseau). Vous pouvez jouer sur le même écran.</p><div class="row"><button class="btn alt" type="button" id="mSolo">Retour au solo</button></div></div>`; return; }
+    $('#card').innerHTML = `<form class="setup" id="oForm"><h2>Duel en ligne</h2><p class="hint" style="margin:0">Chacun ouvre cette page sur son appareil. Une personne crée le salon et donne le code aux autres. ${STANDALONE ? 'Ils ouvrent ce même site sur leur téléphone.' : 'Ils doivent avoir accès à cette page sur claude.ai.'}</p>
+    <label for="oNm">Votre pseudo</label><input id="oNm" maxlength="24" value="${esc(NICK.n)}" placeholder="Ex. Hermione" autocomplete="off">
+    <label for="oTm">Votre maison (pour le mode équipes)</label><select id="oTm">${HOUSES.map((h, k) => `<option value="${k}" ${k === NICK.tm ? 'selected' : ''}>${h}</option>`).join('')}</select>
+    <div class="row"><button class="btn" type="button" id="oCreate">Créer un salon</button></div>
+    <label for="oCode">Ou rejoindre un salon avec son code</label><div class="row" style="margin-top:0"><input id="oCode" maxlength="8" placeholder="Code à 4 lettres" autocomplete="off" style="max-width:12em;text-transform:lowercase"><button class="btn alt" type="submit">Rejoindre</button></div>
+    <div class="row"><button class="btn alt" type="button" id="mSolo">Retour au solo</button></div></form>`;
+  },
+  async enter(code, host) {
+    NICK.n = ($('#oNm')?.value || NICK.n).trim().slice(0, 24); NICK.tm = $('#oTm') ? +$('#oTm').value : NICK.tm; keep(KEY + '-nick', NICK);
+    if (!NICK.n) { toast('Choisissez d\u2019abord un pseudo.'); $('#oNm')?.focus(); return; }
+    if (!/^[a-z]{4}$/.test(code)) { toast('Le code est fait de 4 lettres.'); return; }
+    $('#card').innerHTML = '<div class="load"><span class="dot"></span>Connexion au salon…</div>';
+    let R;
+    try { R = await ROOM.join('duel-' + code, host); } catch (e) { toast({not_permitted:'Les salons ne sont pas ouverts pour vous sur cette page.', nohost:'Salon introuvable : vérifiez le code, ou que l\u2019organisateur a bien l\u2019écran du salon ouvert.', taken:'Ce code est déjà pris, recréez un salon.'}[e?.code] || 'Connexion impossible, réessayez.'); O = null; return OL.setup(); }
+    O = {R, code, host, st:null, sec:null, lastR:0, t0:0, my:null, jk:{ff:1, skip:1, dbl:1}, armed:false, hide:[], key:'', tmo:null};
+    R.onPeers(() => OL.tick(), () => {});
+    if (host) { O.st = {ph:'lobby', code, cfg:{rounds:MC.rounds, speed:MC.speed, neg:MC.neg, jok:MC.jok, elim:MC.elim, team:MC.team}, sc:{}, r:0}; }
+    await OL.me();
+    OL.tick();
+  },
+  create() { const a = 'abcdefghjkmnpqrstuvwxyz'; OL.enter(Array.from({length:4}, () => pick([...a])).join(''), true); },
+  join() { OL.enter(($('#oCode')?.value || '').trim().toLowerCase(), false); },
+  me() { if (!O) return; const p = {nm:NICK.n || 'Sorcier', tm:NICK.tm}; if (O.host) { p.host = O.code; p.st = O.st; } return O.R.presence(p).catch(() => {}); },
+  pub() { if (O?.host) { O.R.presence({st:O.st}).catch(() => {}); OL.tick(); } },
+  myPeer() { return O.R.peers().find(p => p.sameTab)?.peer; },
+  hostSt() {
+    if (O.host) return O.st;
+    const h = O.R.peers().find(p => p.presence?.host === O.code && p.presence?.st && !p.sameTab);
+    return h ? h.presence.st : null;
+  },
+  async leave(quiet) {
+    stopTimer(); clearTimeout(O?.tmo);
+    try { await O?.R.leave(); } catch (e) {}
+    O = null; if (!quiet) toSolo();
+  },
+  players() { return O.R.peers().filter(p => p.presence && typeof p.presence.nm === 'string'); },
+  /* host */
+  cfgChange() {
+    if (!O?.host || O.st.ph !== 'lobby') return;
+    const c = O.st.cfg; c.rounds = +$('#oRounds').value;
+    for (const k of ['team', 'speed', 'neg', 'jok', 'elim']) c[k] = $('#o_' + k).checked;
+    OL.pub();
+  },
+  hostSync() {
+    const st = O.st, ps = OL.players();
+    if (st.ph === 'lobby') {
+      const sc = {};
+      for (const p of ps) sc[p.peer] = {n:String(p.presence.nm).slice(0, 24), tm:HOUSES[+p.presence.tm] ? +p.presence.tm : 0, s:0, ok:0, cnt:0, out:false};
+      if (JSON.stringify(sc) !== JSON.stringify(st.sc)) { st.sc = sc; O.R.presence({st}).catch(() => {}); }
+    }
+    if (st.ph === 'q') {
+      const act = Object.keys(st.sc).filter(k => !st.sc[k].out && ps.some(p => p.peer === k));
+      const done = act.filter(k => ps.find(p => p.peer === k)?.presence?.ans?.r === st.r);
+      if (act.length && done.length === act.length) OL.hostReveal();
+    }
+  },
+  hostStart() {
+    if (!O?.host) return;
+    if (Object.keys(O.st.sc).length < 2) return toast('Il faut au moins deux joueurs dans le salon.');
+    for (const k in O.st.sc) Object.assign(O.st.sc[k], {s:0, ok:0, cnt:0, out:false});
+    O.st.r = 0; OL.hostQ();
+  },
+  hostQ() {
+    const st = O.st;
+    st.r++;
+    const q = drawQuestion(roundLevel()); if (!q) return toast('Aucune question pour ces filtres.');
+    seen.add(q.id);
+    const o = shuffle([q.a, ...q.w.slice(0, 3)]), a = o.indexOf(q.a);
+    const ff = shuffle([0, 1, 2, 3].filter(i => i !== a)).slice(0, 2);
+    O.sec = {q, a};
+    st.ph = 'q'; st.dur = S.chrono || 30; st.rev = null;
+    st.q = {q:q.q, o, lvl:q.lvl, cat:q.cat, orig:q.orig, ff};
+    O.R.presence({st}).catch(() => {});
+    clearTimeout(O.tmo); O.tmo = setTimeout(OL.hostReveal, (st.dur + 2) * 1000);
+    OL.tick();
+  },
+  hostReveal() {
+    const st = O.st; if (st.ph !== 'q') return;
+    clearTimeout(O.tmo);
+    const ps = OL.players(), {q, a} = O.sec, C = st.cfg, res = {};
+    let fast = null, nOk = 0;
+    for (const k of Object.keys(st.sc)) {
+      const sc = st.sc[k]; if (sc.out) continue;
+      const pa = ps.find(p => p.peer === k)?.presence?.ans;
+      const an = pa && pa.r === st.r ? {i:+pa.i, ms:Math.max(0, +pa.ms || 0), dbl:!!pa.dbl, skip:!!pa.skip} : {i:-2, ms:st.dur * 1000};
+      an.ok = an.i === a && !an.skip;
+      an.pts = scoreOne(q, an, C, st.dur);
+      if (an.ok) { nOk++; if (C.speed && (!fast || an.ms < res[fast].ms)) fast = k; }
+      res[k] = an; sc.cnt++; if (an.ok) sc.ok++;
+    }
+    if (fast && nOk > 1) { res[fast].pts += 5; res[fast].fast = 1; }
+    for (const k in res) st.sc[k].s += res[k].pts;
+    let elim = null;
+    if (C.elim) {
+      const act = Object.keys(st.sc).filter(k => !st.sc[k].out);
+      if (act.length > 1) { const min = Math.min(...act.map(k => st.sc[k].s)), low = act.filter(k => st.sc[k].s === min); if (low.length === 1) { st.sc[low[0]].out = true; elim = low[0]; } }
+    }
+    const left = Object.keys(st.sc).filter(k => !st.sc[k].out).length;
+    st.end = st.r >= C.rounds || (C.elim && left <= 1);
+    st.ph = 'rev';
+    st.rev = {a, x:String(q.x).slice(0, 500), src:String(q.src).slice(0, 120), ans:q.a, res:Object.fromEntries(Object.entries(res).map(([k, v]) => [k, {i:v.i, ok:v.ok ? 1 : 0, pts:v.pts, f:v.fast ? 1 : 0, d:v.dbl ? 1 : 0, sk:v.skip ? 1 : 0}])), elim};
+    O.R.presence({st}).catch(() => {});
+    OL.tick();
+  },
+  hostNext() { if (!O?.host) return; if (O.st.ph === 'rev') { if (O.st.end) { O.st.ph = 'end'; O.R.presence({st:O.st}).catch(() => {}); OL.tick(); } else OL.hostQ(); } },
+  hostLobby() { if (!O?.host) return; O.st.ph = 'lobby'; O.st.r = 0; O.st.sc = {}; O.st.end = false; OL.hostSync(); OL.pub(); },
+  /* everyone */
+  answer(i) {
+    const hs = OL.hostSt(); if (!hs || hs.ph !== 'q' || O.my) return;
+    stopTimer();
+    O.my = {r:hs.r, i, ms:Date.now() - O.t0, dbl:O.armed, skip:i === -3};
+    O.R.presence({ans:O.my}).catch(() => {});
+    O.key = ''; OL.tick();
+  },
+  joker(k) {
+    const hs = OL.hostSt(); if (!hs || hs.ph !== 'q' || O.my || !O.jk[k]) return;
+    O.jk[k] = 0;
+    if (k === 'ff') O.hide = hs.q.ff || [];
+    if (k === 'dbl') O.armed = true;
+    if (k === 'skip') return OL.answer(-3);
+    O.key = ''; OL.tick();
+  },
+  tick() {
+    if (!O || mode !== 'online') return;
+    if (O.host) OL.hostSync();
+    const hs = OL.hostSt();
+    if (hs && hs.ph === 'q' && hs.r !== O.lastR) {
+      O.lastR = hs.r; O.t0 = Date.now(); O.my = null; O.armed = false; O.hide = []; tLeft = hs.dur;
+      if (hs.r === 1) O.jk = {ff:1, skip:1, dbl:1};
+      startTimer(hs.dur, () => OL.answer(-2));
+    }
+    const ps = OL.players();
+    const answered = hs?.ph === 'q' ? ps.filter(p => p.presence?.ans?.r === hs.r).length : 0;
+    const key = JSON.stringify([hs?.ph, hs?.r, hs?.ph === 'lobby' ? [hs.sc, hs.cfg] : 0, answered, O.my, O.jk, O.armed, O.hide, hs?.ph === 'rev' || hs?.ph === 'end' ? hs.sc : 0]);
+    OL.hud();
+    if (key === O.key) return;
+    O.key = key; OL.draw(hs, ps, answered);
+  },
+  draw(hs, ps, answered) {
+    if (!O) return OL.setup();
+    hs = hs ?? OL.hostSt(); ps = ps ?? OL.players();
+    const me = OL.myPeer(), el = $('#card');
+    const leave = '<button class="btn alt" type="button" id="oLeave">Quitter le salon</button>';
+    if (!hs) { el.innerHTML = `<div class="setup"><h2>Salon ${esc(O.code.toUpperCase())}</h2><p>En attente de l'organisateur… Vérifiez le code s'il n'apparaît pas dans quelques secondes, ou s'il a quitté le salon.</p><div class="row">${leave}</div></div>`; return; }
+    const sc = hs.sc || {}, C = hs.cfg || {};
+    const rules = [C.team && 'équipes', C.speed && 'rapidité', C.neg && 'points négatifs', C.jok && 'jokers', C.elim && 'élimination'].filter(Boolean).join(', ') || 'classiques';
+    if (hs.ph === 'lobby') {
+      const list = Object.entries(sc).map(([k, p]) => `<li class="${k === me ? 'me' : ''}"><em>\u2022</em><b>${esc(p.n)}${k === me ? ' (vous)' : ''}</b><span class="hint">${C.team ? esc(HOUSES[p.tm] || '') : ''}</span></li>`).join('');
+      const ck = (id, l) => `<label class="ck"><input type="checkbox" id="o_${id}" ${C[id] ? 'checked' : ''}> ${l}</label>`;
+      const cfg = O.host ? `<div id="oCfg"><label for="oRounds">Nombre de questions</label><select id="oRounds">${[5, 10, 15, 20].map(n => `<option ${n === C.rounds ? 'selected' : ''}>${n}</option>`).join('')}</select><div class="cks">${ck('team', 'Équipes par maison')}${ck('speed', 'Bonus de rapidité')}${ck('neg', 'Points négatifs')}${ck('jok', 'Jokers')}${ck('elim', 'Élimination à chaque question')}</div><p class="hint">Les filtres, la difficulté et le chrono (30 s par défaut) de votre panneau de droite s'appliquent.</p></div>` : `<p class="hint">Règles : ${esc(rules)} · ${C.rounds} questions. L'organisateur lance la partie.</p>`;
+      el.innerHTML = `<div class="setup"><h2>Salon</h2><p class="code">${esc(O.code.toUpperCase())}</p><p class="hint" style="margin-top:0">Donnez ce code à vos adversaires : bouton « Duel en ligne », puis « Rejoindre ».</p><label>Joueurs présents</label><ol class="lb">${list || '<li class="empty" style="display:block">Personne pour l\u2019instant.</li>'}</ol>${cfg}<div class="row">${O.host ? '<button class="btn" type="button" id="oGo">Lancer la partie</button>' : ''}${leave}</div></div>`;
+      return;
+    }
+    const head = `<p class="turn">Question ${hs.r}/${C.rounds} · salon ${esc(O.code.toUpperCase())}</p>`;
+    const meOut = sc[me]?.out, inGame = !!sc[me];
+    if (hs.ph === 'q') {
+      const q = {...hs.q, ai:false};
+      const n = Object.keys(sc).filter(k => !sc[k].out).length;
+      if (!inGame || meOut) { el.innerHTML = head + tagsHTML(q) + `<p id="q">${esc(q.q)}</p><p class="hint">${meOut ? 'Vous êtes éliminé·e : vous suivez la partie.' : 'Partie en cours : vous la suivez en spectateur.'} ${answered}/${n} ont répondu.</p>`; return; }
+      if (O.my) {
+        el.innerHTML = qHTML(q, {opts:q.o, done:false, hide:[0, 1, 2, 3], head}) + `<p class="wait">${O.my.skip ? 'Question passée.' : O.my.i === -2 ? 'Temps écoulé.' : 'Réponse ' + 'ABCD'[O.my.i] + ' envoyée.'} En attente des autres : ${answered}/${n} ont répondu.</p>`;
+        el.querySelectorAll('.ans button').forEach((b, i) => { b.classList.toggle('mine', i === O.my.i); b.classList.remove('gone'); });
+        return;
+      }
+      el.innerHTML = qHTML(q, {opts:q.o, done:false, hide:O.hide, dur:hs.dur, head, jok:jokHTML({...O.jk, armed:O.armed}, C.jok)}) + `<p class="hint">${answered}/${n} ont répondu.</p>`;
+      el.querySelector('.ans button:not(:disabled)')?.focus({preventScroll:true});
+      return;
+    }
+    stopTimer();
+    const board = OL.board(hs, me);
+    if (hs.ph === 'rev') {
+      const rv = hs.rev, q = {...hs.q, a:rv.ans, x:rv.x, src:rv.src};
+      const mine = rv.res[me];
+      const rows = Object.entries(rv.res).map(([k, a]) => `<li class="${a.ok ? 'good' : 'bad'}"><b>${esc(sc[k]?.n || '?')}${k === me ? ' (vous)' : ''}</b><span>${a.sk ? 'a passé' : a.i === -2 ? 'pas de réponse' : 'a répondu ' + 'ABCD'[a.i]}${a.d ? ' · double' : ''}${a.f ? ' · le plus rapide' : ''}</span><strong>${a.pts > 0 ? '+' : ''}${a.pts}</strong></li>`).join('');
+      el.innerHTML = qHTML(q, {opts:hs.q.o, done:true, pick:mine ? mine.i : -1, correct:rv.a, head}) + revealHTML(q) + `<ul class="res">${rows}</ul>${rv.elim ? `<p class="hint">${esc(sc[rv.elim]?.n)} est éliminé·e.</p>` : ''}<div class="row">${O.host ? `<button class="btn" id="nx" type="button">${hs.end ? 'Voir le classement' : 'Question suivante'}</button>` : '<span class="hint">L\u2019organisateur passe à la suite.</span>'}${leave}</div>`;
+      return;
+    }
+    el.innerHTML = `<div class="over">${board}<div class="row" style="justify-content:center">${O.host ? '<button class="btn" type="button" id="oAgain">Nouvelle partie dans ce salon</button>' : '<span class="hint">L\u2019organisateur peut relancer une partie.</span>'}${leave}</div></div>`;
+  },
+  board(hs, me) {
+    const sc = hs.sc || {}, C = hs.cfg || {};
+    let h = '';
+    if (C.team) {
+      const t = HOUSES.map((n, k) => ({n, s:Object.values(sc).filter(p => p.tm === k).reduce((a, p) => a + p.s, 0), c:Object.values(sc).filter(p => p.tm === k).length})).filter(x => x.c).sort((a, b) => b.s - a.s);
+      h += `<h2>${t.length > 1 && t[0].s === t[1].s ? 'Égalité entre les maisons !' : esc(t[0]?.n) + ' remporte la coupe'}</h2>${rankHTML(t.map(x => ({n:x.n, s:x.s, sub:x.c + ' joueur' + (x.c > 1 ? 's' : '')})))}`;
+    }
+    const r = Object.entries(sc).map(([k, p]) => ({n:p.n + (k === me ? ' (vous)' : ''), s:p.s, sub:`${p.ok}/${p.cnt} bonnes réponses${p.out ? ' · éliminé·e' : ''}${C.team ? ' · ' + (HOUSES[p.tm] || '') : ''}`})).sort((a, b) => b.s - a.s);
+    if (!C.team) h += `<h2>${r.length > 1 && r[0].s === r[1].s ? 'Égalité !' : esc(r[0]?.n) + ' l\u2019emporte'}</h2>`;
+    return h + rankHTML(r);
+  },
+  hud() {
+    if (!O) { $('#hud').innerHTML = ''; return; }
+    const hs = OL.hostSt(), sc = hs?.sc || {}, me = OL.myPeer();
+    $('#hud').innerHTML = `<div class="pls">${Object.entries(sc).map(([k, p]) => `<div class="${k === me ? 'on' : ''}${p.out ? ' out' : ''}"><span>${esc(p.n)}</span><strong>${hs.ph === 'lobby' ? '' : p.s}</strong></div>`).join('')}<div style="border:0;background:none"><span>Salon ${esc(O.code.toUpperCase())}${O.host ? ' · vous organisez' : ''}</span></div><button class="q" id="oQuit" type="button">Quitter</button></div>`;
+  }
+};
+
+/* ---------- shared leaderboard ---------- */
+async function drawLb() {
+  const el = $('#lb');
+  if (!LB.length) { el.innerHTML = '<li class="empty" style="display:block">Aucun score pour l\u2019instant : terminez une partie en mode trois vies pour ouvrir le classement.</li>'; return; }
+  let ps = {};
+  try { ps = await USER.profiles(LB.map(r => r.u)) || {}; } catch (e) {}
+  el.innerHTML = LB.map((r, i) => `<li class="${r.u === myId ? 'me' : ''}"><em>${i + 1}</em><b>${esc(ps[r.u]?.name || 'Sorcier anonyme')}${r.u === myId ? ' (vous)' : ''}</b><strong>${esc(r.best)}</strong></li>`).join('');
+}
+async function pushScore(sc) {
+  if (!db || !myId || sc <= myBest) return;
+  myBest = sc;
+  try { await db.doc('scores/' + myId).set({u:myId, best:sc, t:Date.now()}); toast('Nouveau record personnel ajouté au classement partagé.'); }
+  catch (e) { toast('Score gardé ici, mais pas ajouté au classement partagé (droits insuffisants).'); }
+}
+
+/* ---------- keyboard ---------- */
+addEventListener('keydown', e => {
+  if (e.target.closest('select,input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(), m = {'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[k];
+  if (m !== undefined) { const b = $(`#card .ans button[data-i="${m}"]`); if (b && !b.disabled) { e.preventDefault(); b.click(); } return; }
+  if (k === 'enter' && !e.target.closest('button')) { const b = $('#nx') || $('#mShow'); if (b) { e.preventDefault(); b.click(); } }
+});
+
+/* ---------- reload safety ---------- */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({G, cur: mode === 'solo' && cur && !cur.ai ? cur.id : null, opts, picked}));
+
+/* ---------- boot ---------- */
+async function boot(h) {
+  drawHud(); drawStats();
+  try { const r = await fetch('questions.json'); BANK = await r.json(); }
+  catch (e) { $('#card').innerHTML = '<p class="empty">Impossible de charger les questions. Rechargez la page.</p>'; return; }
+  for (const q of BANK) { const t = /Tome\s*(\d)/.exec(q.src || ''), f = /Film\s*(\d)/.exec(q.src || ''); q.T = t ? +t[1] : 0; q.F = f ? +f[1] : 0; }
+  CATS = [...new Set(BANK.map(q => q.cat))];
+  fetch('glossary.json').then(r => r.json()).then(g => {
+    const rx = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    GLO = g.filter(e => e && e.fr && e.en && e.fr !== e.en).sort((a, b) => b.fr.length - a.fr.length)
+      .map(e => ({fr:e.fr, en:e.en, re:new RegExp('(?<![\\p{L}\\p{N}])' + rx(e.fr) + '(?![\\p{L}\\p{N}])', 'u')}));
+  }).catch(() => {});
+  $('#bankN').textContent = BANK.length;
+  drawFilters();
+  const prev = h && h.cur && BANK.find(q => q.id === h.cur);
+  if (prev) { G = {...G, ...h.G}; G.n--; show(prev, h.opts); if (h.picked !== -1) { stopTimer(); picked = h.picked; render(); } drawHud(); }
+  else next();
+}
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+
+/* ---------- standalone: peer-to-peer rooms, offline app ---------- */
+const ICE = [{urls:'stun:stun.l.google.com:19302'}, {urls:'stun:global.stun.twilio.com:3478'},
+  {urls:'turn:openrelay.metered.ca:80', username:'openrelayproject', credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443', username:'openrelayproject', credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443?transport=tcp', username:'openrelayproject', credential:'openrelayproject'}];
+const PeerRoom = {
+  join(name, host) {
+    return new Promise((res, rej) => {
+      if (!window.Peer) return rej({code:'unavailable'});
+      const hid = 'hpquiz-' + name, opts = {config:{iceServers:ICE}};
+      const peer = host ? new Peer(hid, opts) : new Peer(opts);
+      const pres = {}, conns = new Map();
+      let me = null, hs = [], snap = [], hc = null, done = false;
+      const ok = v => { done = true; res(v); }, ko = e => { if (!done) { done = true; try { peer.destroy(); } catch (x) {} rej(e); } };
+      const fire = () => { snap = Object.entries(pres).map(([p, presence]) => ({peer:p, presence, sameTab:p === me, isMe:p === me, kind:'viewer', by:null, guest:false})); hs.forEach(h => setTimeout(() => h({peers:snap}))); };
+      const cast = () => { const m = {t:'all', all:pres}; for (const c of conns.values()) if (c.open) try { c.send(m); } catch (x) {} };
+      const api = {
+        presence(p) { const c = {...(pres[me] || {}), ...p}; for (const k in p) if (p[k] === null) delete c[k]; pres[me] = JSON.parse(JSON.stringify(c)); if (host) cast(); else if (hc?.open) hc.send({t:'p', p:pres[me]}); fire(); return Promise.resolve(); },
+        peers: () => snap,
+        onPeers(h) { hs.push(h); setTimeout(() => h({peers:snap})); return () => { hs = hs.filter(x => x !== h); }; },
+        leave() { hs = []; try { peer.destroy(); } catch (x) {} return Promise.resolve(); }
+      };
+      peer.on('error', e => ko({code:e.type === 'unavailable-id' ? 'taken' : e.type === 'peer-unavailable' ? 'nohost' : e.type}));
+      peer.on('open', id => {
+        me = id; pres[id] = {};
+        if (host) {
+          peer.on('connection', c => {
+            c.on('open', () => { conns.set(c.peer, c); cast(); });
+            c.on('data', d => { if (d && d.t === 'p' && d.p && typeof d.p === 'object' && JSON.stringify(d.p).length < 6000) { pres[c.peer] = d.p; cast(); fire(); } });
+            c.on('close', () => { conns.delete(c.peer); delete pres[c.peer]; cast(); fire(); });
+          });
+          ok(api);
+        } else {
+          hc = peer.connect(hid, {reliable:true});
+          const to = setTimeout(() => ko({code:'nohost'}), 15000);
+          hc.on('open', () => { clearTimeout(to); hc.send({t:'p', p:pres[id]}); ok(api); });
+          hc.on('data', d => { if (d && d.t === 'all' && d.all && typeof d.all === 'object') { const mine = pres[id]; for (const k in pres) delete pres[k]; Object.assign(pres, d.all); pres[id] = mine; fire(); } });
+          hc.on('close', () => { for (const k in pres) if (k !== id) delete pres[k]; fire(); });
+        }
+      });
+    });
+  }
+};
+if (STANDALONE) {
+  $('#aiRow').hidden = true;
+  $('#lbBox').innerHTML = '<h3>Records</h3><p class="hint" style="margin:0">Vos records restent sur ce téléphone (panneau « Records »). En duel, le classement final s\u2019affiche pour tous les joueurs du salon.</p>';
+  const sc = document.createElement('script');
+  sc.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+  sc.onload = () => { ROOM = PeerRoom; };
+  document.head.appendChild(sc);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+(async () => {
+  const C = window.claude; if (!C?.use) return;
+  C.use('sample').then(s => { sample = s; }).catch(() => {});
+  C.use('room').then(r => { ROOM = r; }).catch(() => {});
+  try {
+    const [d, u] = await Promise.all([C.use('db'), C.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; USER = u; myId = id;
+    db.doc('scores/' + id).get().then(x => { if (x.exists) myBest = x.data().best || 0; }).catch(() => {});
+    db.collection('scores').orderBy('best', 'desc').limit(10).onSnapshot(sn => { LB = sn.docs.map(x => x.data()).filter(r => r && r.u && typeof r.best === 'number'); drawLb(); }, () => {});
+    const ref = db.doc('data/users/' + id + '/hpquiz');
+    const snap = await ref.get();
+    if (snap.exists) {
+      const r = snap.data();
+      if ((r.total || 0) > ST.total) { ST = {...ST, ...JSON.parse(JSON.stringify(r))}; seen = new Set(ST.seen || []); miss = new Set(ST.miss || []); drawStats(); drawFilters(); }
+    }
+    if (snap.exists || !snap.metadata?.fromCache) { docRef = ref; if ((snap.exists ? snap.data().total || 0 : 0) < ST.total) { dirty = true; pushDb(); } }
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2677 @@
+[
+ {
+  "fr": "Rogue",
+  "en": "Snape",
+  "t": "personnage"
+ },
+ {
+  "fr": "Severus Rogue",
+  "en": "Severus Snape",
+  "t": "personnage"
+ },
+ {
+  "fr": "Londubat",
+  "en": "Longbottom",
+  "t": "personnage"
+ },
+ {
+  "fr": "Neville Londubat",
+  "en": "Neville Longbottom",
+  "t": "personnage"
+ },
+ {
+  "fr": "Augusta Londubat",
+  "en": "Augusta Longbottom",
+  "t": "personnage"
+ },
+ {
+  "fr": "Frank Londubat",
+  "en": "Frank Longbottom",
+  "t": "personnage"
+ },
+ {
+  "fr": "Alice Londubat",
+  "en": "Alice Longbottom",
+  "t": "personnage"
+ },
+ {
+  "fr": "Malefoy",
+  "en": "Malfoy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Drago Malefoy",
+  "en": "Draco Malfoy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Drago",
+  "en": "Draco",
+  "t": "personnage"
+ },
+ {
+  "fr": "Lucius Malefoy",
+  "en": "Lucius Malfoy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Narcissa Malefoy",
+  "en": "Narcissa Malfoy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Scorpius Malefoy",
+  "en": "Scorpius Malfoy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Abraxas Malefoy",
+  "en": "Abraxas Malfoy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Rusard",
+  "en": "Filch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Argus Rusard",
+  "en": "Argus Filch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Chourave",
+  "en": "Sprout",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pomona Chourave",
+  "en": "Pomona Sprout",
+  "t": "personnage"
+ },
+ {
+  "fr": "Bibine",
+  "en": "Hooch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Renée Bibine",
+  "en": "Rolanda Hooch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pomfresh",
+  "en": "Pomfrey",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pompom Pomfresh",
+  "en": "Poppy Pomfrey",
+  "t": "personnage"
+ },
+ {
+  "fr": "Maugrey",
+  "en": "Moody",
+  "t": "personnage"
+ },
+ {
+  "fr": "Alastor Maugrey",
+  "en": "Alastor Moody",
+  "t": "personnage"
+ },
+ {
+  "fr": "Fol Œil",
+  "en": "Mad-Eye",
+  "t": "personnage"
+ },
+ {
+  "fr": "Ombrage",
+  "en": "Umbridge",
+  "t": "personnage"
+ },
+ {
+  "fr": "Dolores Ombrage",
+  "en": "Dolores Umbridge",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pettigrow",
+  "en": "Pettigrew",
+  "t": "personnage"
+ },
+ {
+  "fr": "Peter Pettigrow",
+  "en": "Peter Pettigrew",
+  "t": "personnage"
+ },
+ {
+  "fr": "Queudver",
+  "en": "Wormtail",
+  "t": "personnage"
+ },
+ {
+  "fr": "Patmol",
+  "en": "Padfoot",
+  "t": "personnage"
+ },
+ {
+  "fr": "Lunard",
+  "en": "Moony",
+  "t": "personnage"
+ },
+ {
+  "fr": "Cornedrue",
+  "en": "Prongs",
+  "t": "personnage"
+ },
+ {
+  "fr": "Sniffle",
+  "en": "Snuffles",
+  "t": "personnage"
+ },
+ {
+  "fr": "Jedusor",
+  "en": "Riddle",
+  "t": "personnage"
+ },
+ {
+  "fr": "Tom Jedusor",
+  "en": "Tom Riddle",
+  "t": "personnage"
+ },
+ {
+  "fr": "Tom Elvis Jedusor",
+  "en": "Tom Marvolo Riddle",
+  "t": "personnage"
+ },
+ {
+  "fr": "Elvis Gaunt",
+  "en": "Marvolo Gaunt",
+  "t": "personnage"
+ },
+ {
+  "fr": "Vous-Savez-Qui",
+  "en": "You-Know-Who",
+  "t": "personnage"
+ },
+ {
+  "fr": "Celui-Dont-On-Ne-Doit-Pas-Prononcer-Le-Nom",
+  "en": "He-Who-Must-Not-Be-Named",
+  "t": "personnage"
+ },
+ {
+  "fr": "Seigneur des Ténèbres",
+  "en": "Dark Lord",
+  "t": "personnage"
+ },
+ {
+  "fr": "Indésirable n° 1",
+  "en": "Undesirable Number One",
+  "t": "personnage"
+ },
+ {
+  "fr": "Dubois",
+  "en": "Wood",
+  "t": "personnage"
+ },
+ {
+  "fr": "Olivier Dubois",
+  "en": "Oliver Wood",
+  "t": "personnage"
+ },
+ {
+  "fr": "Verpey",
+  "en": "Bagman",
+  "t": "personnage"
+ },
+ {
+  "fr": "Ludo Verpey",
+  "en": "Ludo Bagman",
+  "t": "personnage"
+ },
+ {
+  "fr": "Croupton",
+  "en": "Crouch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Barty Croupton",
+  "en": "Barty Crouch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mondingus Fletcher",
+  "en": "Mundungus Fletcher",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mondingus",
+  "en": "Mundungus",
+  "t": "personnage"
+ },
+ {
+  "fr": "Tourdesac",
+  "en": "Bagshot",
+  "t": "personnage"
+ },
+ {
+  "fr": "Bathilda Tourdesac",
+  "en": "Bathilda Bagshot",
+  "t": "personnage"
+ },
+ {
+  "fr": "Abelforth",
+  "en": "Aberforth",
+  "t": "personnage"
+ },
+ {
+  "fr": "Abelforth Dumbledore",
+  "en": "Aberforth Dumbledore",
+  "t": "personnage"
+ },
+ {
+  "fr": "Perceval Dumbledore",
+  "en": "Percival Dumbledore",
+  "t": "personnage"
+ },
+ {
+  "fr": "Stan Rocade",
+  "en": "Stan Shunpike",
+  "t": "personnage"
+ },
+ {
+  "fr": "Ernie Danlmur",
+  "en": "Ernie Prang",
+  "t": "personnage"
+ },
+ {
+  "fr": "Danlmur",
+  "en": "Prang",
+  "t": "personnage"
+ },
+ {
+  "fr": "Madame Guipure",
+  "en": "Madam Malkin",
+  "t": "personnage"
+ },
+ {
+  "fr": "Madame Pieddodu",
+  "en": "Madam Puddifoot",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pieddodu",
+  "en": "Puddifoot",
+  "t": "personnage"
+ },
+ {
+  "fr": "Gobe-Planche",
+  "en": "Grubbly-Plank",
+  "t": "personnage"
+ },
+ {
+  "fr": "Wilhelmina Gobe-Planche",
+  "en": "Wilhelmina Grubbly-Plank",
+  "t": "personnage"
+ },
+ {
+  "fr": "Brûlopot",
+  "en": "Kettleburn",
+  "t": "personnage"
+ },
+ {
+  "fr": "Silvanus Brûlopot",
+  "en": "Silvanus Kettleburn",
+  "t": "personnage"
+ },
+ {
+  "fr": "Têtenjoy",
+  "en": "Merrythought",
+  "t": "personnage"
+ },
+ {
+  "fr": "Galatea Têtenjoy",
+  "en": "Galatea Merrythought",
+  "t": "personnage"
+ },
+ {
+  "fr": "Deauclaire",
+  "en": "Clearwater",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pénélope Deauclaire",
+  "en": "Penelope Clearwater",
+  "t": "personnage"
+ },
+ {
+  "fr": "Crivey",
+  "en": "Creevey",
+  "t": "personnage"
+ },
+ {
+  "fr": "Colin Crivey",
+  "en": "Colin Creevey",
+  "t": "personnage"
+ },
+ {
+  "fr": "Dennis Crivey",
+  "en": "Dennis Creevey",
+  "t": "personnage"
+ },
+ {
+  "fr": "Fortarôme",
+  "en": "Fortescue",
+  "t": "personnage"
+ },
+ {
+  "fr": "Florian Fortarôme",
+  "en": "Florean Fortescue",
+  "t": "personnage"
+ },
+ {
+  "fr": "Marchebank",
+  "en": "Marchbanks",
+  "t": "personnage"
+ },
+ {
+  "fr": "Griselda Marchebank",
+  "en": "Griselda Marchbanks",
+  "t": "personnage"
+ },
+ {
+  "fr": "Dragonneau",
+  "en": "Scamander",
+  "t": "personnage"
+ },
+ {
+  "fr": "Norbert Dragonneau",
+  "en": "Newt Scamander",
+  "t": "personnage"
+ },
+ {
+  "fr": "Thésée Dragonneau",
+  "en": "Theseus Scamander",
+  "t": "personnage"
+ },
+ {
+  "fr": "Kreattur",
+  "en": "Kreacher",
+  "t": "personnage"
+ },
+ {
+  "fr": "Gripsec",
+  "en": "Griphook",
+  "t": "personnage"
+ },
+ {
+  "fr": "Graup",
+  "en": "Grawp",
+  "t": "personnage"
+ },
+ {
+  "fr": "Fridluva",
+  "en": "Fridwulfa",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mimi Geignarde",
+  "en": "Moaning Myrtle",
+  "t": "personnage"
+ },
+ {
+  "fr": "Nick Quasi-Sans-Tête",
+  "en": "Nearly Headless Nick",
+  "t": "personnage"
+ },
+ {
+  "fr": "Moine Gras",
+  "en": "Fat Friar",
+  "t": "personnage"
+ },
+ {
+  "fr": "Baron Sanglant",
+  "en": "Bloody Baron",
+  "t": "personnage"
+ },
+ {
+  "fr": "Dame Grise",
+  "en": "Grey Lady",
+  "t": "personnage"
+ },
+ {
+  "fr": "Grosse Dame",
+  "en": "Fat Lady",
+  "t": "personnage"
+ },
+ {
+  "fr": "Chevalier du Catogan",
+  "en": "Sir Cadogan",
+  "t": "personnage"
+ },
+ {
+  "fr": "Sorcière borgne",
+  "en": "One-Eyed Witch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Moroz",
+  "en": "Bode",
+  "t": "personnage"
+ },
+ {
+  "fr": "Broderick Moroz",
+  "en": "Broderick Bode",
+  "t": "personnage"
+ },
+ {
+  "fr": "Funestar",
+  "en": "Croaker",
+  "t": "personnage"
+ },
+ {
+  "fr": "Saul Funestar",
+  "en": "Saul Croaker",
+  "t": "personnage"
+ },
+ {
+  "fr": "Faussecreth",
+  "en": "Mockridge",
+  "t": "personnage"
+ },
+ {
+  "fr": "Cubert Faussecreth",
+  "en": "Cuthbert Mockridge",
+  "t": "personnage"
+ },
+ {
+  "fr": "Tycross",
+  "en": "Twycross",
+  "t": "personnage"
+ },
+ {
+  "fr": "Wilkie Tycross",
+  "en": "Wilkie Twycross",
+  "t": "personnage"
+ },
+ {
+  "fr": "Picott",
+  "en": "Pringle",
+  "t": "personnage"
+ },
+ {
+  "fr": "Apollon Picott",
+  "en": "Apollyon Pringle",
+  "t": "personnage"
+ },
+ {
+  "fr": "Jentremble",
+  "en": "Trimble",
+  "t": "personnage"
+ },
+ {
+  "fr": "Quentin Jentremble",
+  "en": "Quentin Trimble",
+  "t": "personnage"
+ },
+ {
+  "fr": "Fripemine",
+  "en": "Wimple",
+  "t": "personnage"
+ },
+ {
+  "fr": "Gilbert Fripemine",
+  "en": "Gilbert Wimple",
+  "t": "personnage"
+ },
+ {
+  "fr": "Hopkrik",
+  "en": "Hopkirk",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mafalda Hopkrik",
+  "en": "Mafalda Hopkirk",
+  "t": "personnage"
+ },
+ {
+  "fr": "Moldubec",
+  "en": "Warbeck",
+  "t": "personnage"
+ },
+ {
+  "fr": "Celestina Moldubec",
+  "en": "Celestina Warbeck",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mr Barjow",
+  "en": "Mr Borgin",
+  "t": "personnage"
+ },
+ {
+  "fr": "Barjow",
+  "en": "Borgin",
+  "t": "personnage"
+ },
+ {
+  "fr": "Caractacus Beurk",
+  "en": "Caractacus Burke",
+  "t": "personnage"
+ },
+ {
+  "fr": "Lavande Brown",
+  "en": "Lavender Brown",
+  "t": "personnage"
+ },
+ {
+  "fr": "Bulbille",
+  "en": "Garlick",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mirabelle Bulbille",
+  "en": "Mirabel Garlick",
+  "t": "personnage"
+ },
+ {
+  "fr": "Antioche Peverell",
+  "en": "Antioch Peverell",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pernelle Flamel",
+  "en": "Perenelle Flamel",
+  "t": "personnage"
+ },
+ {
+  "fr": "Godric Gryffondor",
+  "en": "Godric Gryffindor",
+  "t": "personnage"
+ },
+ {
+  "fr": "Rowena Serdaigle",
+  "en": "Rowena Ravenclaw",
+  "t": "personnage"
+ },
+ {
+  "fr": "Helga Poufsouffle",
+  "en": "Helga Hufflepuff",
+  "t": "personnage"
+ },
+ {
+  "fr": "Salazar Serpentard",
+  "en": "Salazar Slytherin",
+  "t": "personnage"
+ },
+ {
+  "fr": "Bertie Crochue",
+  "en": "Bertie Bott",
+  "t": "personnage"
+ },
+ {
+  "fr": "Fauconnette",
+  "en": "Goshawk",
+  "t": "personnage"
+ },
+ {
+  "fr": "Miranda Fauconnette",
+  "en": "Miranda Goshawk",
+  "t": "personnage"
+ },
+ {
+  "fr": "Eskivdur",
+  "en": "Slinkhard",
+  "t": "personnage"
+ },
+ {
+  "fr": "Wilbert Eskivdur",
+  "en": "Wilbert Slinkhard",
+  "t": "personnage"
+ },
+ {
+  "fr": "Phyllida Augirolle",
+  "en": "Phyllida Spore",
+  "t": "personnage"
+ },
+ {
+  "fr": "Arsenius Beaulitron",
+  "en": "Arsenius Jigger",
+  "t": "personnage"
+ },
+ {
+  "fr": "Adalbert Lasornette",
+  "en": "Adalbert Waffling",
+  "t": "personnage"
+ },
+ {
+  "fr": "Emeric G. Changé",
+  "en": "Emeric Switch",
+  "t": "personnage"
+ },
+ {
+  "fr": "Barnabas le Follet",
+  "en": "Barnabas the Barmy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Ulric le Follingue",
+  "en": "Uric the Oddball",
+  "t": "personnage"
+ },
+ {
+  "fr": "Gwendoline la Fantasque",
+  "en": "Wendelin the Weird",
+  "t": "personnage"
+ },
+ {
+  "fr": "Beedle le Barde",
+  "en": "Beedle the Bard",
+  "t": "personnage"
+ },
+ {
+  "fr": "Colonel Courtepatt",
+  "en": "Colonel Fubster",
+  "t": "personnage"
+ },
+ {
+  "fr": "Courtepatt",
+  "en": "Fubster",
+  "t": "personnage"
+ },
+ {
+  "fr": "Roland Tonneau",
+  "en": "Roland Kegg",
+  "t": "personnage"
+ },
+ {
+  "fr": "Fiertalon",
+  "en": "Proudfoot",
+  "t": "personnage"
+ },
+ {
+  "fr": "Reine Maëva",
+  "en": "Queen Maeve",
+  "t": "personnage"
+ },
+ {
+  "fr": "Willy Larebrouss",
+  "en": "Willy Widdershins",
+  "t": "personnage"
+ },
+ {
+  "fr": "Zacharias Loreyon",
+  "en": "Zacharias Mumps",
+  "t": "personnage"
+ },
+ {
+  "fr": "Wilfrid le Mélancolique",
+  "en": "Wilfred the Wistful",
+  "t": "personnage"
+ },
+ {
+  "fr": "Veuve pleureuse",
+  "en": "Wailing Widow",
+  "t": "personnage"
+ },
+ {
+  "fr": "Dorcas Bienaimée",
+  "en": "Dorcas Wellbeloved",
+  "t": "personnage"
+ },
+ {
+  "fr": "Ug le Pafiable",
+  "en": "Ug the Unreliable",
+  "t": "personnage"
+ },
+ {
+  "fr": "Eûrk le Crasseux",
+  "en": "Urg the Unclean",
+  "t": "personnage"
+ },
+ {
+  "fr": "Gobelbabil",
+  "en": "Gobbledegook",
+  "t": "autre"
+ },
+ {
+  "fr": "Fourchelang",
+  "en": "Parseltongue",
+  "t": "autre"
+ },
+ {
+  "fr": "Croûtard",
+  "en": "Scabbers",
+  "t": "personnage"
+ },
+ {
+  "fr": "Pattenrond",
+  "en": "Crookshanks",
+  "t": "personnage"
+ },
+ {
+  "fr": "Coquecigrue",
+  "en": "Pigwidgeon",
+  "t": "personnage"
+ },
+ {
+  "fr": "Crockdur",
+  "en": "Fang",
+  "t": "personnage"
+ },
+ {
+  "fr": "Touffu",
+  "en": "Fluffy",
+  "t": "personnage"
+ },
+ {
+  "fr": "Buck",
+  "en": "Buckbeak",
+  "t": "personnage"
+ },
+ {
+  "fr": "Ventdebout",
+  "en": "Witherwings",
+  "t": "personnage"
+ },
+ {
+  "fr": "Fumseck",
+  "en": "Fawkes",
+  "t": "personnage"
+ },
+ {
+  "fr": "Hedwige",
+  "en": "Hedwig",
+  "t": "personnage"
+ },
+ {
+  "fr": "Miss Teigne",
+  "en": "Mrs Norris",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mignonnette",
+  "en": "Tufty",
+  "t": "personnage"
+ },
+ {
+  "fr": "Mistigri",
+  "en": "Mr. Paws",
+  "t": "personnage"
+ },
+ {
+  "fr": "Poudlard",
+  "en": "Hogwarts",
+  "t": "lieu"
+ },
+ {
+  "fr": "Gryffondor",
+  "en": "Gryffindor",
+  "t": "institution"
+ },
+ {
+  "fr": "Serdaigle",
+  "en": "Ravenclaw",
+  "t": "institution"
+ },
+ {
+  "fr": "Poufsouffle",
+  "en": "Hufflepuff",
+  "t": "institution"
+ },
+ {
+  "fr": "Serpentard",
+  "en": "Slytherin",
+  "t": "institution"
+ },
+ {
+  "fr": "Pré-au-Lard",
+  "en": "Hogsmeade",
+  "t": "lieu"
+ },
+ {
+  "fr": "Loutry Ste Chaspoule",
+  "en": "Ottery St Catchpole",
+  "t": "lieu"
+ },
+ {
+  "fr": "Le Terrier",
+  "en": "The Burrow",
+  "t": "lieu"
+ },
+ {
+  "fr": "Chaumière aux Coquillages",
+  "en": "Shell Cottage",
+  "t": "lieu"
+ },
+ {
+  "fr": "Cabane hurlante",
+  "en": "Shrieking Shack",
+  "t": "lieu"
+ },
+ {
+  "fr": "Carbone-les-Mines",
+  "en": "Cokeworth",
+  "t": "lieu"
+ },
+ {
+  "fr": "Terre-en-Lande",
+  "en": "Mould-on-the-Wold",
+  "t": "lieu"
+ },
+ {
+  "fr": "Budly Babberton",
+  "en": "Budleigh Babberton",
+  "t": "lieu"
+ },
+ {
+  "fr": "Colline de Têtafouine",
+  "en": "Stoatshead Hill",
+  "t": "lieu"
+ },
+ {
+  "fr": "Chemin de Traverse",
+  "en": "Diagon Alley",
+  "t": "lieu"
+ },
+ {
+  "fr": "Allée des Embrumes",
+  "en": "Knockturn Alley",
+  "t": "lieu"
+ },
+ {
+  "fr": "Impasse du Tisseur",
+  "en": "Spinner's End",
+  "t": "lieu"
+ },
+ {
+  "fr": "Square Grimmaurd",
+  "en": "Grimmauld Place",
+  "t": "lieu"
+ },
+ {
+  "fr": "Forêt interdite",
+  "en": "Forbidden Forest",
+  "t": "lieu"
+ },
+ {
+  "fr": "Salle sur Demande",
+  "en": "Room of Requirement",
+  "t": "lieu"
+ },
+ {
+  "fr": "Pièce Va-et-Vient",
+  "en": "Come and Go Room",
+  "t": "lieu"
+ },
+ {
+  "fr": "Salle des Objets Cachés",
+  "en": "Room of Hidden Things",
+  "t": "lieu"
+ },
+ {
+  "fr": "Grande Salle",
+  "en": "Great Hall",
+  "t": "lieu"
+ },
+ {
+  "fr": "Volière",
+  "en": "Owlery",
+  "t": "lieu"
+ },
+ {
+  "fr": "Chambre des Secrets",
+  "en": "Chamber of Secrets",
+  "t": "lieu"
+ },
+ {
+  "fr": "Salle de bains des préfets",
+  "en": "Prefects' bathroom",
+  "t": "lieu"
+ },
+ {
+  "fr": "Salle des trophées",
+  "en": "Trophy Room",
+  "t": "lieu"
+ },
+ {
+  "fr": "Voie 9 ¾",
+  "en": "Platform Nine and Three-Quarters",
+  "t": "lieu"
+ },
+ {
+  "fr": "Ste Mangouste",
+  "en": "St Mungo's",
+  "t": "lieu"
+ },
+ {
+  "fr": "Chaudron Baveur",
+  "en": "Leaky Cauldron",
+  "t": "lieu"
+ },
+ {
+  "fr": "Tête de Sanglier",
+  "en": "Hog's Head",
+  "t": "lieu"
+ },
+ {
+  "fr": "Trois Balais",
+  "en": "Three Broomsticks",
+  "t": "lieu"
+ },
+ {
+  "fr": "Gaichiffon",
+  "en": "Gladrags Wizardwear",
+  "t": "lieu"
+ },
+ {
+  "fr": "Scribenpenne",
+  "en": "Scrivenshaft's",
+  "t": "lieu"
+ },
+ {
+  "fr": "Au Royaume du Hibou",
+  "en": "Eeylops Owl Emporium",
+  "t": "lieu"
+ },
+ {
+  "fr": "Ménagerie magique",
+  "en": "Magical Menagerie",
+  "t": "lieu"
+ },
+ {
+  "fr": "Magasin d'Accessoires de Quidditch",
+  "en": "Quality Quidditch Supplies",
+  "t": "lieu"
+ },
+ {
+  "fr": "Weasley, Farces pour sorciers facétieux",
+  "en": "Weasleys' Wizard Wheezes",
+  "t": "lieu"
+ },
+ {
+  "fr": "Tissard et Brodette",
+  "en": "Twilfitt and Tatting's",
+  "t": "lieu"
+ },
+ {
+  "fr": "Derviche et Bang",
+  "en": "Dervish and Banges",
+  "t": "lieu"
+ },
+ {
+  "fr": "Pirouette et Badin",
+  "en": "Gambol and Japes",
+  "t": "lieu"
+ },
+ {
+  "fr": "Fleury et Bott",
+  "en": "Flourish and Blotts",
+  "t": "lieu"
+ },
+ {
+  "fr": "Barjow et Beurk",
+  "en": "Borgin and Burkes",
+  "t": "lieu"
+ },
+ {
+  "fr": "Purge & Pionce Ltd",
+  "en": "Purge and Dowse Ltd",
+  "t": "lieu"
+ },
+ {
+  "fr": "Manoir des Malefoy",
+  "en": "Malfoy Manor",
+  "t": "lieu"
+ },
+ {
+  "fr": "Maison des Gaunt",
+  "en": "Gaunt Shack",
+  "t": "lieu"
+ },
+ {
+  "fr": "Cabane au sommet du rocher",
+  "en": "Hut-on-the-Rock",
+  "t": "lieu"
+ },
+ {
+  "fr": "Smelting",
+  "en": "Smeltings",
+  "t": "lieu"
+ },
+ {
+  "fr": "Centre d'éducation des jeunes délinquants récidivistes de St Brutus",
+  "en": "St Brutus's Secure Centre for Incurably Criminal Boys",
+  "t": "lieu"
+ },
+ {
+  "fr": "Fontaine de la Fraternité magique",
+  "en": "Fountain of Magical Brethren",
+  "t": "lieu"
+ },
+ {
+  "fr": "Choixpeau",
+  "en": "Sorting Hat",
+  "t": "objet"
+ },
+ {
+  "fr": "Choixpeau magique",
+  "en": "Sorting Hat",
+  "t": "objet"
+ },
+ {
+  "fr": "Carte du Maraudeur",
+  "en": "Marauder's Map",
+  "t": "objet"
+ },
+ {
+  "fr": "Cape d'invisibilité",
+  "en": "Invisibility Cloak",
+  "t": "objet"
+ },
+ {
+  "fr": "Baguette de Sureau",
+  "en": "Elder Wand",
+  "t": "objet"
+ },
+ {
+  "fr": "Pierre de Résurrection",
+  "en": "Resurrection Stone",
+  "t": "objet"
+ },
+ {
+  "fr": "Reliques de la Mort",
+  "en": "Deathly Hallows",
+  "t": "objet"
+ },
+ {
+  "fr": "Pierre philosophale",
+  "en": "Philosopher's Stone",
+  "t": "objet"
+ },
+ {
+  "fr": "Horcruxe",
+  "en": "Horcrux",
+  "t": "objet"
+ },
+ {
+  "fr": "Retourneur de Temps",
+  "en": "Time-Turner",
+  "t": "objet"
+ },
+ {
+  "fr": "Portoloin",
+  "en": "Portkey",
+  "t": "objet"
+ },
+ {
+  "fr": "Poudre de cheminette",
+  "en": "Floo powder",
+  "t": "objet"
+ },
+ {
+  "fr": "Réseau des cheminées",
+  "en": "Floo Network",
+  "t": "institution"
+ },
+ {
+  "fr": "Pensine",
+  "en": "Pensieve",
+  "t": "objet"
+ },
+ {
+  "fr": "Miroir du Riséd",
+  "en": "Mirror of Erised",
+  "t": "objet"
+ },
+ {
+  "fr": "Rapeltout",
+  "en": "Remembrall",
+  "t": "objet"
+ },
+ {
+  "fr": "Scrutoscope",
+  "en": "Sneakoscope",
+  "t": "objet"
+ },
+ {
+  "fr": "Glace à l'Ennemi",
+  "en": "Foe-Glass",
+  "t": "objet"
+ },
+ {
+  "fr": "Capteur de Dissimulation",
+  "en": "Secrecy Sensor",
+  "t": "objet"
+ },
+ {
+  "fr": "Sonde de Sincérité",
+  "en": "Probity Probe",
+  "t": "objet"
+ },
+ {
+  "fr": "Déluminateur",
+  "en": "Deluminator",
+  "t": "objet"
+ },
+ {
+  "fr": "Beuglante",
+  "en": "Howler",
+  "t": "objet"
+ },
+ {
+  "fr": "Multiplettes",
+  "en": "Omnioculars",
+  "t": "objet"
+ },
+ {
+  "fr": "Oreilles à rallonge",
+  "en": "Extendable Ears",
+  "t": "objet"
+ },
+ {
+  "fr": "Lorgnospectres",
+  "en": "Spectrespecs",
+  "t": "objet"
+ },
+ {
+  "fr": "Armoire à disparaître",
+  "en": "Vanishing Cabinet",
+  "t": "objet"
+ },
+ {
+  "fr": "Coupe de Feu",
+  "en": "Goblet of Fire",
+  "t": "objet"
+ },
+ {
+  "fr": "Épée de Gryffondor",
+  "en": "Sword of Gryffindor",
+  "t": "objet"
+ },
+ {
+  "fr": "Main de la Gloire",
+  "en": "Hand of Glory",
+  "t": "objet"
+ },
+ {
+  "fr": "Plume à Papote",
+  "en": "Quick-Quotes Quill",
+  "t": "objet"
+ },
+ {
+  "fr": "Plume à Réponses Intégrées",
+  "en": "Auto-Answer Quill",
+  "t": "objet"
+ },
+ {
+  "fr": "Manchette Copieuse",
+  "en": "Detachable Cribbing Cuff",
+  "t": "objet"
+ },
+ {
+  "fr": "Pousse-Rikiki",
+  "en": "U-No-Poo",
+  "t": "objet"
+ },
+ {
+  "fr": "Sorcier Collant",
+  "en": "Spello-tape",
+  "t": "objet"
+ },
+ {
+  "fr": "Poudre d'Obscurité Instantanée du Pérou",
+  "en": "Peruvian Instant Darkness Powder",
+  "t": "objet"
+ },
+ {
+  "fr": "Bézoard",
+  "en": "Bezoar",
+  "t": "objet"
+ },
+ {
+  "fr": "Magicobus",
+  "en": "Knight Bus",
+  "t": "objet"
+ },
+ {
+  "fr": "Poudlard Express",
+  "en": "Hogwarts Express",
+  "t": "objet"
+ },
+ {
+  "fr": "Éclair de Feu",
+  "en": "Firebolt",
+  "t": "objet"
+ },
+ {
+  "fr": "Brossdur",
+  "en": "Cleansweep",
+  "t": "objet"
+ },
+ {
+  "fr": "Étoile filante",
+  "en": "Shooting Star",
+  "t": "objet"
+ },
+ {
+  "fr": "Bombe bleue",
+  "en": "Bluebottle",
+  "t": "objet"
+ },
+ {
+  "fr": "Le Monstrueux Livre des Monstres",
+  "en": "The Monster Book of Monsters",
+  "t": "objet"
+ },
+ {
+  "fr": "Sang-de-Bourbe",
+  "en": "Mudblood",
+  "t": "autre"
+ },
+ {
+  "fr": "Cracmol",
+  "en": "Squib",
+  "t": "autre"
+ },
+ {
+  "fr": "Moldu",
+  "en": "Muggle",
+  "t": "autre"
+ },
+ {
+  "fr": "Moldus",
+  "en": "Muggles",
+  "t": "autre"
+ },
+ {
+  "fr": "Né-Moldu",
+  "en": "Muggle-born",
+  "t": "autre"
+ },
+ {
+  "fr": "Sang-Mêlé",
+  "en": "Half-blood",
+  "t": "autre"
+ },
+ {
+  "fr": "Sang-Pur",
+  "en": "Pure-blood",
+  "t": "autre"
+ },
+ {
+  "fr": "Métamorphomage",
+  "en": "Metamorphmagus",
+  "t": "autre"
+ },
+ {
+  "fr": "Transplanage",
+  "en": "Apparition",
+  "t": "autre"
+ },
+ {
+  "fr": "Transplaner",
+  "en": "Apparate",
+  "t": "autre"
+ },
+ {
+  "fr": "Gallion",
+  "en": "Galleon",
+  "t": "autre"
+ },
+ {
+  "fr": "Mornille",
+  "en": "Sickle",
+  "t": "autre"
+ },
+ {
+  "fr": "Bièraubeurre",
+  "en": "Butterbeer",
+  "t": "friandise"
+ },
+ {
+  "fr": "Whisky Pur Feu",
+  "en": "Firewhisky",
+  "t": "friandise"
+ },
+ {
+  "fr": "Potterveille",
+  "en": "Potterwatch",
+  "t": "autre"
+ },
+ {
+  "fr": "Vitmagic",
+  "en": "Kwikspell",
+  "t": "autre"
+ },
+ {
+  "fr": "Dragoncelle",
+  "en": "Dragon pox",
+  "t": "autre"
+ },
+ {
+  "fr": "Éclabouille",
+  "en": "Spattergroit",
+  "t": "autre"
+ },
+ {
+  "fr": "Oreillongoules",
+  "en": "Mumblemumps",
+  "t": "autre"
+ },
+ {
+  "fr": "Gardien du Secret",
+  "en": "Secret-Keeper",
+  "t": "autre"
+ },
+ {
+  "fr": "Bal de Noël",
+  "en": "Yule Ball",
+  "t": "autre"
+ },
+ {
+  "fr": "Anniversaire de mort",
+  "en": "Deathday Party",
+  "t": "autre"
+ },
+ {
+  "fr": "Tournoi des Trois Sorciers",
+  "en": "Triwizard Tournament",
+  "t": "autre"
+ },
+ {
+  "fr": "Préfet-en-chef",
+  "en": "Head Boy",
+  "t": "autre"
+ },
+ {
+  "fr": "BUSE",
+  "en": "O.W.L.",
+  "t": "institution"
+ },
+ {
+  "fr": "ASPIC",
+  "en": "N.E.W.T.",
+  "t": "institution"
+ },
+ {
+  "fr": "EMEU",
+  "en": "W.O.M.B.A.T.",
+  "t": "institution"
+ },
+ {
+  "fr": "Effort exceptionnel",
+  "en": "Exceeds Expectations",
+  "t": "institution"
+ },
+ {
+  "fr": "Bavboules",
+  "en": "Gobstones",
+  "t": "autre"
+ },
+ {
+  "fr": "Bataille explosive",
+  "en": "Exploding Snap",
+  "t": "autre"
+ },
+ {
+  "fr": "Sautebuisson",
+  "en": "Swivenhodge",
+  "t": "autre"
+ },
+ {
+  "fr": "Virenvol",
+  "en": "Shuntbumps",
+  "t": "autre"
+ },
+ {
+  "fr": "Ministère de la Magie",
+  "en": "Ministry of Magic",
+  "t": "institution"
+ },
+ {
+  "fr": "Magenmagot",
+  "en": "Wizengamot",
+  "t": "institution"
+ },
+ {
+  "fr": "Langue-de-plomb",
+  "en": "Unspeakable",
+  "t": "institution"
+ },
+ {
+  "fr": "Langues-de-plomb",
+  "en": "Unspeakables",
+  "t": "institution"
+ },
+ {
+  "fr": "Oubliator",
+  "en": "Obliviator",
+  "t": "institution"
+ },
+ {
+  "fr": "Département des mystères",
+  "en": "Department of Mysteries",
+  "t": "institution"
+ },
+ {
+  "fr": "Département de la justice magique",
+  "en": "Department of Magical Law Enforcement",
+  "t": "institution"
+ },
+ {
+  "fr": "Département des jeux et sports magiques",
+  "en": "Department of Magical Games and Sports",
+  "t": "institution"
+ },
+ {
+  "fr": "Département de la coopération magique internationale",
+  "en": "Department of International Magical Cooperation",
+  "t": "institution"
+ },
+ {
+  "fr": "Département de contrôle et de régulation des créatures magiques",
+  "en": "Department for the Regulation and Control of Magical Creatures",
+  "t": "institution"
+ },
+ {
+  "fr": "Département des transports magiques",
+  "en": "Department of Magical Transportation",
+  "t": "institution"
+ },
+ {
+  "fr": "Département des accidents et catastrophes magiques",
+  "en": "Department of Magical Accidents and Catastrophes",
+  "t": "institution"
+ },
+ {
+  "fr": "Bureau des Aurors",
+  "en": "Auror Office",
+  "t": "institution"
+ },
+ {
+  "fr": "Brigade de police magique",
+  "en": "Magical Law Enforcement Squad",
+  "t": "institution"
+ },
+ {
+  "fr": "Service des usages abusifs de la magie",
+  "en": "Improper Use of Magic Office",
+  "t": "institution"
+ },
+ {
+  "fr": "Service des détournements de l'artisanat moldu",
+  "en": "Misuse of Muggle Artefacts Office",
+  "t": "institution"
+ },
+ {
+  "fr": "Commission d'enregistrement des nés-Moldus",
+  "en": "Muggle-Born Registration Commission",
+  "t": "institution"
+ },
+ {
+  "fr": "Ordre du Phénix",
+  "en": "Order of the Phoenix",
+  "t": "institution"
+ },
+ {
+  "fr": "Armée de Dumbledore",
+  "en": "Dumbledore's Army",
+  "t": "institution"
+ },
+ {
+  "fr": "Mangemort",
+  "en": "Death Eater",
+  "t": "institution"
+ },
+ {
+  "fr": "Mangemorts",
+  "en": "Death Eaters",
+  "t": "institution"
+ },
+ {
+  "fr": "Rafleurs",
+  "en": "Snatchers",
+  "t": "institution"
+ },
+ {
+  "fr": "Brigade inquisitoriale",
+  "en": "Inquisitorial Squad",
+  "t": "institution"
+ },
+ {
+  "fr": "Grand Inquisiteur",
+  "en": "High Inquisitor",
+  "t": "institution"
+ },
+ {
+  "fr": "Club de Slug",
+  "en": "Slug Club",
+  "t": "institution"
+ },
+ {
+  "fr": "Club de duel",
+  "en": "Duelling Club",
+  "t": "institution"
+ },
+ {
+  "fr": "Société d'Aide à la Libération des Elfes",
+  "en": "Society for the Promotion of Elfish Welfare",
+  "t": "institution"
+ },
+ {
+  "fr": "S.A.L.E.",
+  "en": "S.P.E.W.",
+  "t": "institution"
+ },
+ {
+  "fr": "Confédération internationale des sorciers",
+  "en": "International Confederation of Wizards",
+  "t": "institution"
+ },
+ {
+  "fr": "Code international du secret magique",
+  "en": "International Statute of Wizarding Secrecy",
+  "t": "institution"
+ },
+ {
+  "fr": "Gazette du sorcier",
+  "en": "Daily Prophet",
+  "t": "institution"
+ },
+ {
+  "fr": "Le Chicaneur",
+  "en": "The Quibbler",
+  "t": "institution"
+ },
+ {
+  "fr": "Sorcière-Hebdo",
+  "en": "Witch Weekly",
+  "t": "institution"
+ },
+ {
+  "fr": "Balai-Magazine",
+  "en": "Which Broomstick",
+  "t": "institution"
+ },
+ {
+  "fr": "Le Mensuel de la métamorphose",
+  "en": "Transfiguration Today",
+  "t": "institution"
+ },
+ {
+  "fr": "Bizarr' Sisters",
+  "en": "Weird Sisters",
+  "t": "institution"
+ },
+ {
+  "fr": "Les Contes de Beedle le Barde",
+  "en": "The Tales of Beedle the Bard",
+  "t": "autre"
+ },
+ {
+  "fr": "Le Conte des trois frères",
+  "en": "The Tale of the Three Brothers",
+  "t": "autre"
+ },
+ {
+  "fr": "Babbitty Lapina et la souche qui gloussait",
+  "en": "Babbitty Rabbitty and her Cackling Stump",
+  "t": "autre"
+ },
+ {
+  "fr": "Le Quidditch à travers les âges",
+  "en": "Quidditch Through the Ages",
+  "t": "autre"
+ },
+ {
+  "fr": "Vie et habitat des animaux fantastiques",
+  "en": "Fantastic Beasts and Where to Find Them",
+  "t": "autre"
+ },
+ {
+  "fr": "Manuel avancé de préparation des potions",
+  "en": "Advanced Potion-Making",
+  "t": "autre"
+ },
+ {
+  "fr": "Mille herbes et champignons magiques",
+  "en": "One Thousand Magical Herbs and Fungi",
+  "t": "autre"
+ },
+ {
+  "fr": "Vie et mensonges d'Albus Dumbledore",
+  "en": "The Life and Lies of Albus Dumbledore",
+  "t": "autre"
+ },
+ {
+  "fr": "Attrapeur",
+  "en": "Seeker",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Poursuiveur",
+  "en": "Chaser",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Cognard",
+  "en": "Bludger",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Souafle",
+  "en": "Quaffle",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Vif d'or",
+  "en": "Golden Snitch",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Vivet doré",
+  "en": "Golden Snidget",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Feinte de Wronski",
+  "en": "Wronski Feint",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Feinte de Porskoff",
+  "en": "Porskoff Ploy",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Attaque en faucon",
+  "en": "Hawkshead Attacking Formation",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Tacle transylvanien",
+  "en": "Transylvanian Tackle",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Roulade du paresseux",
+  "en": "Sloth Grip Roll",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Revers de Cognard",
+  "en": "Bludger Backbeat",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Canons de Chudley",
+  "en": "Chudley Cannons",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Club de Flaquemare",
+  "en": "Puddlemere United",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Harpies de Holyhead",
+  "en": "Holyhead Harpies",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Chauves-Souris de Fichucastel",
+  "en": "Ballycastle Bats",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Frelons de Wimbourne",
+  "en": "Wimbourne Wasps",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Pies de Montrose",
+  "en": "Montrose Magpies",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Faucons de Falmouth",
+  "en": "Falmouth Falcons",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Tornades de Tutshill",
+  "en": "Tutshill Tornados",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Orgueil de Portree",
+  "en": "Pride of Portree",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Flèches d'Appleby",
+  "en": "Appleby Arrows",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Catapultes de Caerphilly",
+  "en": "Caerphilly Catapults",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Vagabonds de Wigtown",
+  "en": "Wigtown Wanderers",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Tapesouafles de Quiberon",
+  "en": "Quiberon Quafflepunchers",
+  "t": "Quidditch"
+ },
+ {
+  "fr": "Sombral",
+  "en": "Thestral",
+  "t": "créature"
+ },
+ {
+  "fr": "Sombrals",
+  "en": "Thestrals",
+  "t": "créature"
+ },
+ {
+  "fr": "Strangulot",
+  "en": "Grindylow",
+  "t": "créature"
+ },
+ {
+  "fr": "Épouvantard",
+  "en": "Boggart",
+  "t": "créature"
+ },
+ {
+  "fr": "Détraqueur",
+  "en": "Dementor",
+  "t": "créature"
+ },
+ {
+  "fr": "Détraqueurs",
+  "en": "Dementors",
+  "t": "créature"
+ },
+ {
+  "fr": "Scroutt à pétard",
+  "en": "Blast-Ended Skrewt",
+  "t": "créature"
+ },
+ {
+  "fr": "Niffleur",
+  "en": "Niffler",
+  "t": "créature"
+ },
+ {
+  "fr": "Botruc",
+  "en": "Bowtruckle",
+  "t": "créature"
+ },
+ {
+  "fr": "Pitiponk",
+  "en": "Hinkypunk",
+  "t": "créature"
+ },
+ {
+  "fr": "Fléreur",
+  "en": "Kneazle",
+  "t": "créature"
+ },
+ {
+  "fr": "Croup",
+  "en": "Crup",
+  "t": "créature"
+ },
+ {
+  "fr": "Lutin de Cornouailles",
+  "en": "Cornish Pixie",
+  "t": "créature"
+ },
+ {
+  "fr": "Goule",
+  "en": "Ghoul",
+  "t": "créature"
+ },
+ {
+  "fr": "Veracrasse",
+  "en": "Flobberworm",
+  "t": "créature"
+ },
+ {
+  "fr": "Ronflak Cornu",
+  "en": "Crumple-Horned Snorkack",
+  "t": "créature"
+ },
+ {
+  "fr": "Joncheruine",
+  "en": "Wrackspurt",
+  "t": "créature"
+ },
+ {
+  "fr": "Nargole",
+  "en": "Nargle",
+  "t": "créature"
+ },
+ {
+  "fr": "Sinistros",
+  "en": "Grim",
+  "t": "créature"
+ },
+ {
+  "fr": "Acromentule",
+  "en": "Acromantula",
+  "t": "créature"
+ },
+ {
+  "fr": "Magyar à pointes",
+  "en": "Hungarian Horntail",
+  "t": "créature"
+ },
+ {
+  "fr": "Norvégien à crête",
+  "en": "Norwegian Ridgeback",
+  "t": "créature"
+ },
+ {
+  "fr": "Vert gallois",
+  "en": "Common Welsh Green",
+  "t": "créature"
+ },
+ {
+  "fr": "Boutefeu chinois",
+  "en": "Chinese Fireball",
+  "t": "créature"
+ },
+ {
+  "fr": "Suédois à museau court",
+  "en": "Swedish Short-Snout",
+  "t": "créature"
+ },
+ {
+  "fr": "Pansedefer ukrainien",
+  "en": "Ukrainian Ironbelly",
+  "t": "créature"
+ },
+ {
+  "fr": "Opalœil des antipodes",
+  "en": "Antipodean Opaleye",
+  "t": "créature"
+ },
+ {
+  "fr": "Noir des Hébrides",
+  "en": "Hebridean Black",
+  "t": "créature"
+ },
+ {
+  "fr": "Cornelongue roumain",
+  "en": "Romanian Longhorn",
+  "t": "créature"
+ },
+ {
+  "fr": "Dent-de-vipère du Pérou",
+  "en": "Peruvian Vipertooth",
+  "t": "créature"
+ },
+ {
+  "fr": "Hippogriffe",
+  "en": "Hippogriff",
+  "t": "créature"
+ },
+ {
+  "fr": "Elfe de maison",
+  "en": "House-elf",
+  "t": "créature"
+ },
+ {
+  "fr": "Vélane",
+  "en": "Veela",
+  "t": "créature"
+ },
+ {
+  "fr": "Vélanes",
+  "en": "Veela",
+  "t": "créature"
+ },
+ {
+  "fr": "Moremplis",
+  "en": "Lethifold",
+  "t": "créature"
+ },
+ {
+  "fr": "Éruptif",
+  "en": "Erumpent",
+  "t": "créature"
+ },
+ {
+  "fr": "Grapcorne",
+  "en": "Graphorn",
+  "t": "créature"
+ },
+ {
+  "fr": "Focifère",
+  "en": "Fwooper",
+  "t": "créature"
+ },
+ {
+  "fr": "Grinchebourdon",
+  "en": "Glumbumble",
+  "t": "créature"
+ },
+ {
+  "fr": "Jobarbille",
+  "en": "Jobberknoll",
+  "t": "créature"
+ },
+ {
+  "fr": "Murlap",
+  "en": "Murtlap",
+  "t": "créature"
+ },
+ {
+  "fr": "Boursouf",
+  "en": "Puffskein",
+  "t": "créature"
+ },
+ {
+  "fr": "Boursouflet",
+  "en": "Pygmy Puff",
+  "t": "créature"
+ },
+ {
+  "fr": "Veaudelune",
+  "en": "Mooncalf",
+  "t": "créature"
+ },
+ {
+  "fr": "Horglup",
+  "en": "Horklump",
+  "t": "créature"
+ },
+ {
+  "fr": "Chartier",
+  "en": "Jarvey",
+  "t": "créature"
+ },
+ {
+  "fr": "Musard",
+  "en": "Streeler",
+  "t": "créature"
+ },
+ {
+  "fr": "Serpencendre",
+  "en": "Ashwinder",
+  "t": "créature"
+ },
+ {
+  "fr": "Licheur",
+  "en": "Nogtail",
+  "t": "créature"
+ },
+ {
+  "fr": "Malagrif tacheté",
+  "en": "Mackled Malaclaw",
+  "t": "créature"
+ },
+ {
+  "fr": "Noueux",
+  "en": "Knarl",
+  "t": "créature"
+ },
+ {
+  "fr": "Povrebine",
+  "en": "Pogrebin",
+  "t": "créature"
+ },
+ {
+  "fr": "Ciseburine",
+  "en": "Chizpurfle",
+  "t": "créature"
+ },
+ {
+  "fr": "Dirico",
+  "en": "Diricawl",
+  "t": "créature"
+ },
+ {
+  "fr": "Bandimon",
+  "en": "Bundimun",
+  "t": "créature"
+ },
+ {
+  "fr": "Fangieux",
+  "en": "Dugbog",
+  "t": "créature"
+ },
+ {
+  "fr": "Démonzémerveille",
+  "en": "Swooping Evil",
+  "t": "créature"
+ },
+ {
+  "fr": "Oiseau-Tonnerre",
+  "en": "Thunderbird",
+  "t": "créature"
+ },
+ {
+  "fr": "Serpent cornu",
+  "en": "Horned Serpent",
+  "t": "créature"
+ },
+ {
+  "fr": "Womatou",
+  "en": "Wampus cat",
+  "t": "créature"
+ },
+ {
+  "fr": "Farfadet",
+  "en": "Leprechaun",
+  "t": "créature"
+ },
+ {
+  "fr": "Chaporouge",
+  "en": "Red Cap",
+  "t": "créature"
+ },
+ {
+  "fr": "Êtres de l'eau",
+  "en": "Merpeople",
+  "t": "créature"
+ },
+ {
+  "fr": "Spectre de la mort",
+  "en": "Banshee",
+  "t": "créature"
+ },
+ {
+  "fr": "Énormus à Babille",
+  "en": "Blibbering Humdinger",
+  "t": "créature"
+ },
+ {
+  "fr": "Poulaintêtard",
+  "en": "Tadfoal",
+  "t": "créature"
+ },
+ {
+  "fr": "Verlieu",
+  "en": "Lobalug",
+  "t": "créature"
+ },
+ {
+  "fr": "Sharak",
+  "en": "Shrake",
+  "t": "créature"
+ },
+ {
+  "fr": "Boullu",
+  "en": "Plimpy",
+  "t": "créature"
+ },
+ {
+  "fr": "Esprit frappeur",
+  "en": "Poltergeist",
+  "t": "créature"
+ },
+ {
+  "fr": "Gobelin",
+  "en": "Goblin",
+  "t": "créature"
+ },
+ {
+  "fr": "Mandragore",
+  "en": "Mandrake",
+  "t": "autre"
+ },
+ {
+  "fr": "Filet du Diable",
+  "en": "Devil's Snare",
+  "t": "autre"
+ },
+ {
+  "fr": "Tentacula vénéneuse",
+  "en": "Venomous Tentacula",
+  "t": "autre"
+ },
+ {
+  "fr": "Branchiflore",
+  "en": "Gillyweed",
+  "t": "autre"
+ },
+ {
+  "fr": "Bubobulb",
+  "en": "Bubotuber",
+  "t": "autre"
+ },
+ {
+  "fr": "Snargalouf",
+  "en": "Snargaluff",
+  "t": "autre"
+ },
+ {
+  "fr": "Saule cogneur",
+  "en": "Whomping Willow",
+  "t": "autre"
+ },
+ {
+  "fr": "Prune Dirigeable",
+  "en": "Dirigible Plum",
+  "t": "autre"
+ },
+ {
+  "fr": "Sisymbre",
+  "en": "Fluxweed",
+  "t": "autre"
+ },
+ {
+  "fr": "Empestine",
+  "en": "Stinksap",
+  "t": "autre"
+ },
+ {
+  "fr": "Polynectar",
+  "en": "Polyjuice Potion",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Philtre de Mort Vivante",
+  "en": "Draught of Living Death",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Poussoss",
+  "en": "Skele-Gro",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Pimentine",
+  "en": "Pepperup Potion",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Potion Tue-loup",
+  "en": "Wolfsbane Potion",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Philtre de Paix",
+  "en": "Draught of Peace",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Potion d'Aiguise-Méninges",
+  "en": "Wit-Sharpening Potion",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Essence de Murlap",
+  "en": "Murtlap Essence",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Essence de dictame",
+  "en": "Essence of Dittany",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Philtre régénérateur à la mandragore",
+  "en": "Mandrake Restorative Draught",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Potion de Ratatinage",
+  "en": "Shrinking Solution",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Potion d'Enflure",
+  "en": "Swelling Solution",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Potion de Vieillissement",
+  "en": "Ageing Potion",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Potion d'Amnésie",
+  "en": "Forgetfulness Potion",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Philtre Calmant",
+  "en": "Calming Draught",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Potion de Régénération sanguine",
+  "en": "Blood-Replenishing Potion",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Endoloris",
+  "en": "Crucio",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Impero",
+  "en": "Imperio",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Spero Patronum",
+  "en": "Expecto Patronum",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Oubliettes",
+  "en": "Obliviate",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Assurdiato",
+  "en": "Muffliato",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Stupéfix",
+  "en": "Stupefy",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Repello Moldum",
+  "en": "Repello Muggletum",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Enervatum",
+  "en": "Ennervate",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Collaporta",
+  "en": "Colloportus",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Amplificatum",
+  "en": "Engorgio",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Destructum",
+  "en": "Deletrius",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Furunculus",
+  "en": "Furnunculus",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Incarcerem",
+  "en": "Incarcerous",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Bloclang",
+  "en": "Langlock",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Lashlabask",
+  "en": "Relashio",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Récurvite",
+  "en": "Scourgify",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sourdinam",
+  "en": "Quietus",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Dentesaugmento",
+  "en": "Densaugeo",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Mutinlutin Malinpesti",
+  "en": "Peskipiksi Pesternomi",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Pointe au nord",
+  "en": "Point Me",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Prior Incanto",
+  "en": "Prior Incantato",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Failamalle",
+  "en": "Pack",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège Doloris",
+  "en": "Cruciatus Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de l'Imperium",
+  "en": "Imperius Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de la Mort",
+  "en": "Killing Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilèges Impardonnables",
+  "en": "Unforgivable Curses",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège du Patronus",
+  "en": "Patronus Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège d'Amnésie",
+  "en": "Memory Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Stupéfixion",
+  "en": "Stunning Spell",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège Repousse-Moldu",
+  "en": "Muggle-Repelling Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Charme du Bouclier",
+  "en": "Shield Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice du Saucisson",
+  "en": "Full Body-Bind Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège d'Attraction",
+  "en": "Summoning Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Désarmement",
+  "en": "Disarming Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Fidelitas",
+  "en": "Fidelius Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice de Jambencoton",
+  "en": "Jelly-Legs Jinx",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Têtenbulle",
+  "en": "Bubble-Head Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Serment Inviolable",
+  "en": "Unbreakable Vow",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Désillusion",
+  "en": "Disillusionment Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice d'Entrave",
+  "en": "Impediment Jinx",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Confusion",
+  "en": "Confundus Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Chatouillis",
+  "en": "Tickling Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice de Chauve-Furie",
+  "en": "Bat-Bogey Hex",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice du Bloque-jambes",
+  "en": "Leg-Locker Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice du Croche-Pied",
+  "en": "Trip Jinx",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Charme du Cridurut",
+  "en": "Caterwauling Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Feudeymon",
+  "en": "Fiendfyre",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice de Gemino",
+  "en": "Gemino Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Maléfice de Flagrance",
+  "en": "Flagrante Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège d'Extension indétectable",
+  "en": "Undetectable Extension Charm",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Sortilège de Langue de plomb",
+  "en": "Tongue-Tying Curse",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Enchantement des Quatre-Points",
+  "en": "Four-Point Spell",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Révélasort de Scarpin",
+  "en": "Scarpin's Revelaspell",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Cascade des Voleurs",
+  "en": "Thief's Downfall",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Limite d'Âge",
+  "en": "Age Line",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Marque des Ténèbres",
+  "en": "Dark Mark",
+  "t": "sortilège/potion"
+ },
+ {
+  "fr": "Dragées surprises de Bertie Crochue",
+  "en": "Bertie Bott's Every Flavour Beans",
+  "t": "friandise"
+ },
+ {
+  "fr": "Chocogrenouille",
+  "en": "Chocolate Frog",
+  "t": "friandise"
+ },
+ {
+  "fr": "Chocogrenouilles",
+  "en": "Chocolate Frogs",
+  "t": "friandise"
+ },
+ {
+  "fr": "Patacitrouille",
+  "en": "Pumpkin Pasty",
+  "t": "friandise"
+ },
+ {
+  "fr": "Patacitrouilles",
+  "en": "Pumpkin Pasties",
+  "t": "friandise"
+ },
+ {
+  "fr": "Fondants du Chaudron",
+  "en": "Cauldron Cakes",
+  "t": "friandise"
+ },
+ {
+  "fr": "Plumes en sucre",
+  "en": "Sugar Quills",
+  "t": "friandise"
+ },
+ {
+  "fr": "Gommes de Limaces",
+  "en": "Jelly Slugs",
+  "t": "friandise"
+ },
+ {
+  "fr": "Nids de Cafards",
+  "en": "Cockroach Clusters",
+  "t": "friandise"
+ },
+ {
+  "fr": "Suçacide",
+  "en": "Acid Pop",
+  "t": "friandise"
+ },
+ {
+  "fr": "Suçacides",
+  "en": "Acid Pops",
+  "t": "friandise"
+ },
+ {
+  "fr": "Souris glacées",
+  "en": "Ice Mice",
+  "t": "friandise"
+ },
+ {
+  "fr": "Fizwizbiz",
+  "en": "Fizzing Whizzbees",
+  "t": "friandise"
+ },
+ {
+  "fr": "Ballongommes du Bullard",
+  "en": "Drooble's Best Blowing Gum",
+  "t": "friandise"
+ },
+ {
+  "fr": "Crèmes Canari",
+  "en": "Canary Creams",
+  "t": "friandise"
+ },
+ {
+  "fr": "Pralines Longue Langue",
+  "en": "Ton-Tongue Toffee",
+  "t": "friandise"
+ },
+ {
+  "fr": "Gnomes au poivre",
+  "en": "Pepper Imps",
+  "t": "friandise"
+ },
+ {
+  "fr": "Couinesouris en sucre",
+  "en": "Squeaking sugar mice",
+  "t": "friandise"
+ },
+ {
+  "fr": "Fils dentaires à la menthe",
+  "en": "Toothflossing Stringmints",
+  "t": "friandise"
+ },
+ {
+  "fr": "Crapauds à la menthe",
+  "en": "Peppermint Toads",
+  "t": "friandise"
+ },
+ {
+  "fr": "Boîtes à Flemme",
+  "en": "Skiving Snackboxes",
+  "t": "friandise"
+ },
+ {
+  "fr": "Pastilles de Gerbe",
+  "en": "Puking Pastilles",
+  "t": "friandise"
+ },
+ {
+  "fr": "Nougats Néansang",
+  "en": "Nosebleed Nougat",
+  "t": "friandise"
+ },
+ {
+  "fr": "Berlingots de Fièvre",
+  "en": "Fever Fudge",
+  "t": "friandise"
+ },
+ {
+  "fr": "Petits-fours Tourndelœil",
+  "en": "Fainting Fancies",
+  "t": "friandise"
+ },
+ {
+  "fr": "Sorbet citron",
+  "en": "Sherbet lemon",
+  "t": "friandise"
+ },
+ {
+  "fr": "Malice Réglisse",
+  "en": "Licorice Snaps",
+  "t": "friandise"
+ },
+ {
+  "fr": "Friandises magiques Bonbec",
+  "en": "Sugarplum's Sweets Shop",
+  "t": "lieu"
+ }
+]
