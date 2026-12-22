@@ -21,7 +21,7 @@ export const defaultState = () => ({
   ach: {},            // succès débloqués : id → horodatage
   daily: {},          // défi quotidien : jour → {score, ok, n, t}
   settings: defaultSettings(),
-  sound: {mus: true, musV: 35, sfx: true, sfxV: 70},
+  sound: {mus: true, musV: 35, sfx: true, sfxV: 70, tts: false, ttsOpts: true, ttsFb: true, ttsRate: 1, ttsVoice: ''},
   multi: {mode: 'meme', rounds: 10, speed: true, neg: false, jok: true, elim: false, team: false, pl: [{n: '', tm: 0}, {n: '', tm: 1}]},
   reports: [],
   updated: 0

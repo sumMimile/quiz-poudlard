@@ -15,9 +15,11 @@ export function createSound(getPrefs) {
       S.gains(0);
       return true;
     },
+    ducked: false,
+    duck(on) { S.ducked = !!on; S.gains(.15); },
     gains(t = .2) {
       if (!S.ctx) return; const p = getPrefs(), n = S.ctx.currentTime;
-      S.mg.gain.setTargetAtTime(p.mus ? (p.musV / 100) ** 1.5 * .55 : 0, n, t || .01);
+      S.mg.gain.setTargetAtTime(p.mus ? (p.musV / 100) ** 1.5 * .55 * (S.ducked ? .25 : 1) : 0, n, t || .01);
       S.sg.gain.setTargetAtTime(p.sfx ? (p.sfxV / 100) ** 1.5 * .9 : 0, n, .02);
     },
     unlock() {

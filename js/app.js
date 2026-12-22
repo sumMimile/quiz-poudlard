@@ -4,6 +4,7 @@ import {createStore, defaultSettings, MAX_GAMES, migrateV1} from './store.js';
 import {createSound} from './sound.js';
 import {getRooms, getCloud, getSample, STANDALONE} from './net.js';
 import {initMulti} from './multi.js';
+import {createVoice} from './voice.js';
 
 /* ---------- utilitaires ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -31,6 +32,11 @@ const MODE_LABEL = {...Object.fromEntries(Object.entries(MODES).map(([k, v]) => 
 const store = createStore();
 const S = () => store.state;
 const snd = createSound(() => S().sound);
+const voice = createVoice(() => S().sound, on => snd.duck(on));
+let speechNow = '';
+/** Lecture automatique d'une question si l'option est activée ; mémorise le texte pour le bouton « Écouter ». */
+function autoRead(q, opts) { speechNow = voice.questionText(q, opts); if (S().sound.tts) voice.speak(speechNow); }
+const listenBtn = () => voice.ok ? `<button class="listen" type="button" data-act="listen" aria-label="Écouter la question">${ic('i-sound')}<span>Écouter</span></button>` : '';
 let BANK = [], BYID = new Map(), CATS = [], GLO = [], DUP = null;
 let cloud = null, sample = null, roomsP = null;
 const rooms = () => roomsP || (roomsP = getRooms());
@@ -63,7 +69,7 @@ function qBlock(q, o) {
     const hid = !o.done && o.hide?.includes(i);
     return `<button type="button" class="ans ${c}${hid ? ' gone' : ''}" data-i="${i}" ${o.done || hid || o.lock ? 'disabled' : ''} aria-label="Réponse ${'ABCD'[i]} : ${esc(t)}${st ? ' — ' + st.replace(/<[^>]+>/g, '') : ''}"><span class="k">${'ABCD'[i]}</span><span class="t">${esc(t)}</span>${st ? `<span class="st">${st}</span>` : ''}</button>`;
   }).join('');
-  return (o.head || '') + tagsHTML(q) + `<p class="qtext" id="qtext">${esc(q.q)}</p><div class="answers" role="group" aria-labelledby="qtext">${ans}</div>` + (o.jok || '');
+  return (o.head || '') + tagsHTML(q) + `<div class="qrow"><p class="qtext" id="qtext">${esc(q.q)}</p>${o.done ? '' : listenBtn()}</div><div class="answers" role="group" aria-labelledby="qtext">${ans}</div>` + (o.jok || '');
 }
 function srcLine(q) {
   const link = /^https:\/\//.test(q.url || '') ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">Consulter la source</a>` : '';
@@ -180,7 +186,7 @@ async function nextQuestion() {
   renderGame();
   startTimer(g.chrono, () => answer(-2));
   $('#card .ans:not(:disabled)')?.focus({preventScroll: true});
-  say(`Question ${g.idx}. ${q.q}`);
+  if (S().sound.tts) autoRead(q, g.opts); else { speechNow = voice.questionText(q, g.opts); say(`Question ${g.idx}. ${q.q}`); }
 }
 function hudHTML() {
   const g = GS, n = g.total;
@@ -230,7 +236,9 @@ function answer(i) {
     });
   }
   snd.fx(ok ? 'ok' : 'ko');
-  say(ok ? 'Bonne réponse.' : `Mauvaise réponse. La bonne réponse était : ${q.a}.`);
+  voice.stop();
+  const verdict = ok ? 'Exact !' : `${i === -2 ? 'Temps écoulé.' : 'Raté.'} La bonne réponse était : ${q.a}.`;
+  if (S().sound.tts && S().sound.ttsFb) setTimeout(() => voice.speak(verdict), 350); else say(verdict);
   renderGame();
   $('#nx')?.focus({preventScroll: true});
   if (sample && !g.ids && g.D.ai !== 'off' && aiQ.length < 2 && !aiBusy) fetchAI(g.D);
@@ -417,6 +425,7 @@ function vSetup() {
        <select id="sChrono" ${['learning', 'expert'].includes(D.mode) ? 'disabled' : ''}>${[0, 10, 20, 30, 60].map(v => `<option value="${v}" ${D.chrono === v ? 'selected' : ''}>${v ? v + ' secondes' : 'Désactivé'}</option>`).join('')}</select></div>
       <details class="adv"><summary>${ic('i-sliders')}Options avancées</summary>
        <div class="ctl"><label for="sConfirm">Validation manuelle<small>Choisir, puis confirmer sa réponse</small></label><input type="checkbox" class="sw" id="sConfirm" ${D.confirm ? 'checked' : ''}></div>
+       ${voice.ok ? `<div class="ctl"><label for="sTtsQuick">Lecture vocale des questions<small>Vitesse et voix dans Profil › Son</small></label><input type="checkbox" class="sw" id="sTtsQuick" ${S().sound.tts ? 'checked' : ''}></div>` : ''}
        ${sample ? `<div class="ctl"><label for="sAi">Questions générées par IA<small>Signalées « non vérifiée », contrôlées automatiquement</small></label><select id="sAi"><option value="after" ${D.ai === 'after' ? 'selected' : ''}>Quand la sélection est épuisée</option><option value="mix" ${D.ai === 'mix' ? 'selected' : ''}>Mêlées (1 sur 5)</option><option value="off" ${D.ai === 'off' ? 'selected' : ''}>Jamais</option></select></div>` : ''}
       </details>
      </fieldset>
@@ -609,6 +618,7 @@ function vMulti() {
   <div class="grid g2">
    <button class="entry main" type="button" data-act="multi-local"><span class="em">${ic('i-users')}</span><span><b>Sur le même écran</b><span>2 à 8 joueurs. Même question pour tous (réponses cachées) ou chacun son tour.</span></span></button>
    <button class="entry" type="button" data-act="multi-online"><span class="em">${ic('i-share')}</span><span><b>Duel en ligne</b><span>Chacun sur son appareil, dans un salon privé ouvert avec un code à 4 lettres.</span></span></button>
+   <button class="entry" type="button" data-act="multi-tv" style="grid-column:1/-1"><span class="em">${ic('i-expand')}</span><span><b>Salon télé</b><span>La télé affiche les questions et les scores (Chromecast, Android TV, recopie d\u2019écran) ; chacun répond sur son téléphone.</span></span></button>
   </div>
   <div class="card" style="margin-top:16px"><h2>Historique des duels</h2>${hist.length ? `<ol class="lb">${hist.map((g, i) => `<li><em>${g.rank || '–'}</em><span></span><span>${esc(g.label || 'Partie')}<small>${dfmt(g.t)} · ${g.players} joueurs${g.rank ? ` · ${g.rank === 1 ? 'victoire' : g.rank + 'e place'}` : ''}</small></span><strong>${nf(g.score)}</strong></li>`).join('')}</ol>` : '<p class="empty">Vos parties à plusieurs apparaîtront ici.</p>'}</div>`;
 }
@@ -648,7 +658,7 @@ document.addEventListener('submit', async e => {
 
 /* ---------- multijoueur ---------- */
 const multi = initMulti({
-  $, $$, esc, shuffle, pick, ic, av, nf, toast, say, snd, store, S, E, rooms,
+  $, $$, esc, shuffle, pick, ic, av, nf, toast, say, snd, store, S, E, rooms, standalone: STANDALONE, autoRead, voice,
   drawQuestion, roundLevel, markSeen, qBlock, fbBlock, revealBlock, startTimer, stopTimer, paintTimer,
   getTLeft: () => tLeft, setTLeft: v => { tLeft = v; },
   go, onExit: () => go('multijoueur'),
@@ -681,6 +691,8 @@ function replay() {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const a = t.dataset.act;
+  if (a === 'listen') { if (speechNow) voice.speak(speechNow); return; }
+  if (a === 'tts-test') { voice.speak('Bienvenue au grand quiz de Poudlard. Quel est le nom du hibou de Harry ?'); return; }
   if (a === 'quick') return startGame({mode: 'classic', settings: quickSettings()});
   if (a === 'play-last') { const D = S().settings; return D.mode === 'review' ? startReview(Object.entries(S().qs).filter(([id, x]) => E.isDue(x, Date.now()) && BYID.has(id)).map(([id]) => id)) : startGame({mode: D.mode, settings: D}); }
   if (a === 'daily') return startDaily();
@@ -703,6 +715,7 @@ document.addEventListener('click', e => {
   if (a === 'rev-cat') return startReview(Object.entries(S().qs).filter(([id, x]) => E.isToReview(x) && BYID.get(id)?.cat === revFilter.cat).map(([id]) => id));
   if (a === 'multi-local') { if (GS && !GS.done) finishGame(false, true); multi.setupLocal(); return go('partie'); }
   if (a === 'multi-online') { if (GS && !GS.done) finishGame(false, true); multi.setupOnline(); return go('partie'); }
+  if (a === 'multi-tv') { if (GS && !GS.done) finishGame(false, true); multi.setupTV(); return go('partie'); }
   if (a === 'report') { const slot = t.nextElementSibling; if (slot) reportForm(slot, t.dataset.id); return; }
   if (a === 'report-cancel') { t.closest('form').remove(); return; }
   if (a === 'report-copy') return copy(t.dataset.txt).then(ok => toast(ok ? 'Signalement copié.' : 'Copie impossible.'));
@@ -744,14 +757,28 @@ function soundCard() {
    <div class="ctl"><label for="sMus">Musique de fond<small>Valse originale au célesta</small></label><input type="checkbox" class="sw" id="sMus" ${s.mus ? 'checked' : ''}></div>
    <div class="ctl"><label for="sMusV">Volume de la musique</label><input type="range" id="sMusV" min="0" max="100" value="${s.musV}"></div>
    <div class="ctl"><label for="sSfx">Bruitages<small>Réponses, chrono, succès</small></label><input type="checkbox" class="sw" id="sSfx" ${s.sfx ? 'checked' : ''}></div>
-   <div class="ctl"><label for="sSfxV">Volume des bruitages</label><input type="range" id="sSfxV" min="0" max="100" value="${s.sfxV}"></div></div>`;
+   <div class="ctl"><label for="sSfxV">Volume des bruitages</label><input type="range" id="sSfxV" min="0" max="100" value="${s.sfxV}"></div>
+   <h3 style="margin-top:18px">Lecture vocale</h3>
+   ${voice.ok ? `<div class="ctl"><label for="sTts">Lire les questions à voix haute<small>Synthèse vocale de votre appareil ; le bouton « Écouter » reste disponible sur chaque question</small></label><input type="checkbox" class="sw" id="sTts" ${s.tts ? 'checked' : ''}></div>
+   <div class="ctl"><label for="sTtsOpts">Lire aussi les quatre propositions</label><input type="checkbox" class="sw" id="sTtsOpts" ${s.ttsOpts ? 'checked' : ''}></div>
+   <div class="ctl"><label for="sTtsFb">Annoncer le résultat<small>« Exact ! » ou la bonne réponse</small></label><input type="checkbox" class="sw" id="sTtsFb" ${s.ttsFb ? 'checked' : ''}></div>
+   <div class="ctl"><label for="sTtsRate">Vitesse de lecture : <b class="gold" id="sTtsRateV">${String(s.ttsRate).replace('.', ',')}</b></label><input type="range" id="sTtsRate" min="0.6" max="1.6" step="0.1" value="${s.ttsRate}"></div>
+   <div class="ctl"><label for="sTtsVoice">Voix<small>${voice.voices().length ? plural(voice.voices().length, 'voix française') : 'Aucune voix française détectée : la voix par défaut sera utilisée'}</small></label><select id="sTtsVoice"><option value="">Automatique</option>${voice.voices().map(v => `<option ${v.name === s.ttsVoice ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></div>
+   <button class="btn ghost sm" type="button" data-act="tts-test">${ic('i-sound')}Tester la voix</button>` : '<p class="small mute">La synthèse vocale n\u2019est pas disponible dans ce navigateur.</p>'}</div>`;
 }
 document.addEventListener('change', e => {
-  const id = e.target.id; if (!['sMus', 'sSfx', 'sMusV', 'sSfxV'].includes(id)) return;
+  const id = e.target.id;
+  if (['sTts', 'sTtsOpts', 'sTtsFb', 'sTtsRate', 'sTtsVoice', 'sTtsQuick'].includes(id)) {
+    store.update(s => { const o = s.sound; if (id === 'sTts' || id === 'sTtsQuick') o.tts = e.target.checked; if (id === 'sTtsOpts') o.ttsOpts = e.target.checked; if (id === 'sTtsFb') o.ttsFb = e.target.checked; if (id === 'sTtsRate') o.ttsRate = +e.target.value; if (id === 'sTtsVoice') o.ttsVoice = e.target.value; });
+    if (id === 'sTts' || id === 'sTtsQuick') { if (e.target.checked) voice.speak('Lecture vocale activée.'); else voice.stop(); }
+    if (id === 'sTtsRate' || id === 'sTtsVoice') voice.speak('Voici la nouvelle voix.');
+    return;
+  }
+  if (!['sMus', 'sSfx', 'sMusV', 'sSfxV'].includes(id)) return;
   store.update(s => { const o = s.sound; if (id === 'sMus') o.mus = e.target.checked; if (id === 'sSfx') o.sfx = e.target.checked; if (id === 'sMusV') o.musV = +e.target.value; if (id === 'sSfxV') o.sfxV = +e.target.value; });
   snd.unlock(); snd.gains(); if (id === 'sSfx' || id === 'sSfxV') snd.fx('tap');
 });
-document.addEventListener('input', e => { if (e.target.id === 'sMusV' || e.target.id === 'sSfxV') { store.state.sound[e.target.id === 'sMusV' ? 'musV' : 'sfxV'] = +e.target.value; snd.gains(.05); } });
+document.addEventListener('input', e => { if (e.target.id === 'sTtsRate') $('#sTtsRateV').textContent = e.target.value.replace('.', ','); if (e.target.id === 'sMusV' || e.target.id === 'sSfxV') { store.state.sound[e.target.id === 'sMusV' ? 'musV' : 'sfxV'] = +e.target.value; snd.gains(.05); } });
 
 /* ---------- routeur ---------- */
 const VIEWS = {accueil: vHome, jouer: vSetup, partie: null, resultats: vResults, revisions: vReview, statistiques: vStats, profil: vProfile, multijoueur: vMulti, regles: vRules};
@@ -759,6 +786,8 @@ let current = '';
 function go(v, silent) { if (location.hash.slice(1) === v) route(); else { if (silent) history.replaceState(null, '', '#' + v); location.hash = v; } }
 function route() {
   let v = location.hash.slice(1) || 'accueil';
+  const inv = /^salon-([a-z]{4})$/.exec(v);
+  if (inv) { if (!BANK.length) return; if (GS && !GS.done) finishGame(false, true); multi.setupOnline(inv[1]); history.replaceState(null, '', '#partie'); v = 'partie'; }
   if (!(v in VIEWS)) v = 'accueil';
   if (v === 'partie' && !inGame() && !multi.open()) v = 'accueil';
   if (v === 'resultats' && !LAST) v = 'accueil';
@@ -767,6 +796,7 @@ function route() {
     if (multi.open()) multi.quit(true);
   }
   current = v;
+  voice.stop();
   $$('section[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === v));
   $$('.nav a, .tabs a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.body.classList.toggle('playing', v === 'partie');
@@ -791,6 +821,8 @@ async function boot() {
   // paramètres explicites : listes vides d'anciennes versions = tout sélectionné
   store.update(s => { const D = s.settings; if (!D.cat.length) D.cat = [...CATS]; if (!D.tome.length) D.tome = ALLV.tome(); if (!D.film.length) D.film = ALLV.film(); D.cat = D.cat.filter(c => CATS.includes(c)); if (!D.cat.length) D.cat = [...CATS]; });
   route();
+  const tvq = STANDALONE && new URLSearchParams(location.search).get('tv') === '1' && new URLSearchParams(location.search).get('c');
+  if (tvq) { try { const cfg = JSON.parse(decodeURIComponent(escape(atob(tvq)))); multi.receiveCast(cfg); history.replaceState(null, '', location.pathname + '#partie'); route(); } catch (e) { toast('Paramètres de diffusion illisibles.'); } }
   fetch('glossary.json').then(r => r.json()).then(g => {
     const rx = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     GLO = g.filter(x => x && x.fr && x.en && x.fr !== x.en).sort((a, b) => b.fr.length - a.fr.length)

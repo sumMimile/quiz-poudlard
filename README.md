@@ -17,6 +17,8 @@ Site : https://summimile.github.io/quiz-poudlard/ (installable comme application
 | Révision | Carnet des erreurs avec réponse donnée, bonne réponse, tentatives ; répétition espacée (1, 3, 7, 16, 35 jours) ; par thème, difficiles, report |
 | Défi du jour | 10 questions identiques pour tous (jour UTC), première tentative classée, série de jours, partage |
 | Multijoueur | Même écran (même question pour tous ou chacun son tour) et duel en ligne (code d'invitation, pseudo, avatar, classement en direct, résultats par manche, revanche, équipes, jokers, élimination, historique) |
+| Salon télé | La télé affiche le code, un QR code, les questions, le chrono, les résultats et le podium ; chacun répond sur son téléphone. Diffusion Chromecast / Android TV depuis Chrome sur ordinateur (l'onglet devient télécommande), recopie d'écran, ou navigateur de la télé ; enchaînement automatique ; lien d'invitation `#salon-code` |
+| Lecture vocale | Lecture des questions et des propositions, annonce du résultat, bouton « Écouter », vitesse et voix réglables (synthèse vocale de l'appareil), musique atténuée pendant la lecture |
 | Confort | Musique et bruitages réglables, plein écran, hors ligne, clavier (1–4, Entrée), `prefers-reduced-motion` |
 
 ## Architecture
@@ -33,6 +35,7 @@ Aucune étape de compilation : des modules ES servis tels quels, compatibles ave
 | `js/multi.js` | Multijoueur (même écran et duel en ligne) |
 | `js/net.js` | Services : salons (Claude ou PeerJS), Firebase (classements, défi, signalements), IA dans Claude |
 | `js/sound.js` | Musique synthétisée et bruitages |
+| `js/voice.js` | Lecture vocale (Web Speech API) |
 | `questions.json`, `glossary.json` | Banque de questions et correspondances VF / VO |
 | `sw.js`, `manifest.webmanifest` | Application installable et hors ligne |
 | `tests/engine.test.mjs` | Tests (scoring, validation, XP, succès, statistiques, révision, défi, sauvegarde, migration) |
@@ -80,6 +83,8 @@ Le fichier `firestore.rules` doit être publié dans la console Firebase (Firest
 - Coupe des maisons : calculée à partir des 500 meilleurs scores en Survie, sans serveur d'agrégation.
 - Duel sur le site : certains réseaux très filtrés bloquent la connexion pair à pair ; le jeu sur le même écran reste possible.
 - Questions illustrées et reconnaissance d'objets : non disponibles, faute d'images libres de droits.
+- Diffusion Chromecast : passe par l'API de présentation de Chrome sur ordinateur (rendu par l'ordinateur, envoyé à la télé). Sur téléphone, utiliser la recopie d'écran du système. Aucune application Cast n'est enregistrée auprès de Google.
+- Lecture vocale : la qualité et la disponibilité des voix dépendent de l'appareil.
 - Quelques noms VF rares viennent de sources de fans ; le bouton de signalement sert à les corriger.
 
 ## Déploiement

@@ -2,6 +2,7 @@
 // Règles et scoring inchangés par rapport à la version précédente.
 export function initMulti(C) {
   const {$, esc, shuffle, pick, ic, av, nf, toast, snd, store, S, E} = C;
+  const plural = (n, w) => `${nf(n)} ${n > 1 ? w + 's' : w}`;
   const HN = E.HOUSES.map(h => h.name);
   let mm = null;   // 'local' | 'online' | null
   let open = false; // un écran multijoueur est affiché (configuration ou partie)
@@ -69,6 +70,7 @@ export function initMulti(C) {
       if (M.ph === 'turn') { M.q = C.drawQuestion(M.lvl); if (!M.q) return noQ(); C.markSeen(M.q.id); M.opts = shuffle([M.q.a, ...M.q.w.slice(0, 3)]); }
       M.ph = 'q'; M.t0 = Date.now(); C.setTLeft(S().settings.chrono);
       L.drawQ();
+      C.autoRead(M.q, M.opts);
       C.startTimer(S().settings.chrono, () => L.answer(-2));
       card().querySelector('.ans:not(:disabled)')?.focus({preventScroll: true});
     },
@@ -86,7 +88,7 @@ export function initMulti(C) {
     },
     answer(i) {
       if (!M || M.ph !== 'q') return;
-      C.stopTimer();
+      C.stopTimer(); C.voice.stop();
       const pi = M.act[M.k], p = M.p[pi];
       const a = {i, ms: Date.now() - M.t0, ok: i >= 0 && E.isCorrect(M.q, M.opts[i]), dbl: armed, skip: i === -3};
       p.cnt++; if (a.ok) p.ok++;
@@ -165,28 +167,32 @@ export function initMulti(C) {
       <label class="l" for="oCode">Ou rejoindre avec un code d\u2019invitation</label><div class="row"><input class="inp" id="oCode" maxlength="8" placeholder="Code à 4 lettres" autocomplete="off" style="max-width:12em;text-transform:uppercase"><button class="btn ghost" type="submit">Rejoindre</button></div>
       <div class="row" style="margin-top:12px"><button class="btn quiet" type="button" id="mExit">Retour</button></div></form>`;
     },
-    async enter(code, host) {
-      const nm = ($('#oNm')?.value || S().profile.name).trim().slice(0, 24), tm = $('#oTm') ? +$('#oTm').value : myTeam();
-      if (!nm) { toast('Choisissez d\u2019abord un pseudo.'); $('#oNm')?.focus(); return; }
+    async enter(code, host, display) {
+      if (!OL.R) { OL.R = await C.rooms(); if (!OL.R) { toast('Service de salons injoignable.'); return OL.setup(); } }
+      if (!display) {
+        const nm = ($('#oNm')?.value || S().profile.name).trim().slice(0, 24), tm = $('#oTm') ? +$('#oTm').value : myTeam();
+        if (!nm) { toast('Choisissez d\u2019abord un pseudo.'); $('#oNm')?.focus(); return; }
+        store.update(s => { s.profile.name = nm; s.multi.tm = tm; });
+      }
       if (!/^[a-z]{4}$/.test(code)) { toast('Le code est fait de 4 lettres.'); return; }
-      store.update(s => { s.profile.name = nm; s.multi.tm = tm; });
       card().innerHTML = '<div class="load"><span class="dot"></span>Connexion au salon…</div>';
       let R;
       try { R = await OL.R.join('duel-' + code, host); }
       catch (e) { toast({not_permitted: 'Les salons ne sont pas ouverts pour vous sur cette page.', nohost: 'Salon introuvable : vérifiez le code, ou que l\u2019organisateur a bien le salon ouvert.', taken: 'Ce code est déjà pris, recréez un salon.'}[e?.code] || 'Connexion impossible, réessayez.'); O = null; return OL.setup(); }
       const MC = S().multi;
-      O = {R, code, host, st: null, sec: null, lastR: 0, t0: 0, my: null, jk: {ff: 1, skip: 1, dbl: 1}, armed: false, hide: [], key: '', tmo: null, snd: '', recorded: ''};
+      O = {R, code, host, display: !!display, st: null, sec: null, lastR: 0, t0: 0, my: null, jk: {ff: 1, skip: 1, dbl: 1}, armed: false, hide: [], key: '', tmo: null, snd: '', recorded: ''};
       R.onPeers(() => OL.tick(), () => {});
-      if (host) O.st = {ph: 'lobby', code, cfg: {rounds: MC.rounds, speed: MC.speed, neg: MC.neg, jok: MC.jok, elim: MC.elim, team: MC.team}, sc: {}, r: 0};
+      if (host) O.st = {ph: 'lobby', code, disp: display ? 1 : 0, cfg: {rounds: MC.rounds, speed: MC.speed, neg: MC.neg, jok: MC.jok, elim: MC.elim, team: MC.team, auto: MC.auto !== false}, sc: {}, r: 0};
+      document.body.classList.toggle('tv', !!display);
       await OL.me(); OL.tick();
     },
-    create() { const a = 'abcdefghjkmnpqrstuvwxyz'; OL.enter(Array.from({length: 4}, () => pick([...a])).join(''), true); },
+    create(display) { const a = 'abcdefghjkmnpqrstuvwxyz'; return OL.enter(Array.from({length: 4}, () => pick([...a])).join(''), true, display); },
     join() { OL.enter(($('#oCode')?.value || '').trim().toLowerCase(), false); },
-    me() { if (!O) return; const p = {nm: S().profile.name || 'Sorcier', tm: myTeam(), av: S().profile.avatar | 0}; if (O.host) { p.host = O.code; p.st = O.st; } return O.R.presence(p).catch(() => {}); },
+    me() { if (!O) return; const p = O.display ? {disp: 1} : {nm: S().profile.name || 'Sorcier', tm: myTeam(), av: S().profile.avatar | 0}; if (O.host) { p.host = O.code; p.st = O.st; } return O.R.presence(p).catch(() => {}); },
     myPeer() { return O.R.peers().find(p => p.sameTab)?.peer; },
     hostSt() { if (O.host) return O.st; const h = O.R.peers().find(p => p.presence?.host === O.code && p.presence?.st && !p.sameTab); return h ? h.presence.st : null; },
     players() { return O.R.peers().filter(p => p.presence && typeof p.presence.nm === 'string'); },
-    async leave() { C.stopTimer(); clearTimeout(O?.tmo); try { await O?.R.leave(); } catch (e) {} O = null; },
+    async leave() { C.stopTimer(); clearTimeout(O?.tmo); clearTimeout(O?.auto); document.body.classList.remove('tv'); try { await O?.R.leave(); } catch (e) {} O = null; TV.notify(); },
     cfgChange() {
       if (!O?.host || O.st.ph !== 'lobby') return;
       const c = O.st.cfg; c.rounds = +$('#oRounds').value;
@@ -209,7 +215,7 @@ export function initMulti(C) {
     },
     hostStart() {
       if (!O?.host) return;
-      if (Object.keys(O.st.sc).length < 2) return toast('Il faut au moins deux joueurs dans le salon.');
+      if (Object.keys(O.st.sc).length < (O.display ? 1 : 2)) return toast(O.display ? 'Attendez qu\u2019au moins un joueur rejoigne le salon.' : 'Il faut au moins deux joueurs dans le salon.');
       for (const k in O.st.sc) Object.assign(O.st.sc[k], {s: 0, ok: 0, cnt: 0, out: false});
       O.st.r = 0; O.st.end = false; OL.hostQ();
     },
@@ -247,14 +253,15 @@ export function initMulti(C) {
       st.end = st.r >= Cf.rounds || (Cf.elim && left <= 1);
       st.ph = 'rev';
       st.rev = {a, x: String(q.x).slice(0, 500), src: String(q.src || '').slice(0, 120), ans: q.a, res: Object.fromEntries(Object.entries(res).map(([k, v]) => [k, {i: v.i, ok: v.ok ? 1 : 0, pts: v.pts, f: v.fast ? 1 : 0, d: v.dbl ? 1 : 0, sk: v.skip ? 1 : 0}])), elim};
+      if (O.display && Cf.auto) { clearTimeout(O.auto); O.autoAt = Date.now() + 10000; O.auto = setTimeout(OL.hostNext, 10000); }
       O.R.presence({st}).catch(() => {}); OL.tick();
     },
-    hostNext() { if (!O?.host) return; if (O.st.ph === 'rev') { if (O.st.end) { O.st.ph = 'end'; O.R.presence({st: O.st}).catch(() => {}); OL.tick(); } else OL.hostQ(); } },
+    hostNext() { if (!O?.host) return; clearTimeout(O.auto); O.autoAt = 0; if (O.st.ph === 'rev') { if (O.st.end) { O.st.ph = 'end'; O.R.presence({st: O.st}).catch(() => {}); OL.tick(); } else OL.hostQ(); } },
     hostLobby() { if (!O?.host) return; O.st.ph = 'lobby'; O.st.r = 0; O.st.sc = {}; O.st.end = false; OL.hostSync(); O.R.presence({st: O.st}).catch(() => {}); OL.tick(); },
     answer(i) {
       const hs = OL.hostSt(); if (!hs || hs.ph !== 'q' || O.my) return;
       C.stopTimer();
-      O.my = {r: hs.r, i, ms: Date.now() - O.t0, dbl: O.armed, skip: i === -3};
+      O.my = {r: hs.r, i, ms: Date.now() - O.t0, dbl: O.armed, skip: i === -3}; C.voice.stop();
       O.R.presence({ans: O.my}).catch(() => {}); snd.fx('tap');
       O.key = ''; OL.tick();
     },
@@ -273,7 +280,8 @@ export function initMulti(C) {
       if (hs && hs.ph === 'q' && hs.r !== O.lastR) {
         O.lastR = hs.r; O.t0 = Date.now(); O.my = null; O.armed = false; O.hide = []; C.setTLeft(hs.dur);
         if (hs.r === 1) O.jk = {ff: 1, skip: 1, dbl: 1};
-        C.startTimer(hs.dur, () => OL.answer(-2));
+        setTimeout(() => C.autoRead({q: hs.q.q}, hs.q.o), 150);
+        C.startTimer(hs.dur, () => { if (!O?.display) OL.answer(-2); });
       }
       const ps = OL.players();
       const answered = hs?.ph === 'q' ? ps.filter(p => p.presence?.ans?.r === hs.r).length : 0;
@@ -285,6 +293,7 @@ export function initMulti(C) {
     draw(hs, ps, answered) {
       if (!O) return OL.setup();
       hs = hs ?? OL.hostSt(); ps = ps ?? OL.players();
+      if (O.display) { TV.notify(hs); return TV.draw(hs, ps, answered); }
       const me = OL.myPeer(), el = card();
       const leave = '<button class="btn quiet" type="button" id="oLeave">Quitter le salon</button>';
       if (!hs) { el.innerHTML = `<div class="setupf"><p class="kick">Salon ${esc(O.code.toUpperCase())}</p><h2>En attente de l\u2019organisateur…</h2><p class="mute">Vérifiez le code s\u2019il n\u2019apparaît pas d\u2019ici quelques secondes, ou si l\u2019organisateur a quitté le salon.</p><div class="row">${leave}</div></div>`; return; }
@@ -333,11 +342,125 @@ export function initMulti(C) {
       return h + rankHTML(r);
     },
     hud() {
-      if (!O) { hud().innerHTML = ''; return; }
+      if (!O || O.display) { hud().innerHTML = ''; return; }
       const hs = OL.hostSt(), sc = hs?.sc || {}, me = OL.myPeer();
       const ps = Object.entries(sc).map(([k, p]) => ({...p, k})).sort((a, b) => b.s - a.s);
       const t = teamsOf(ps, hs?.cfg?.team);
       hud().innerHTML = `<div class="pls">${hs && hs.ph !== 'lobby' ? hudTeams(t) : ''}${ps.map(p => `<div class="${p.k === me ? 'on' : ''}${p.out ? ' out' : ''}">${av(p.av, 'sm')}<span>${esc(p.n)}</span>${hs.ph === 'lobby' ? '' : `<strong>${nf(p.s)}</strong>`}</div>`).join('')}<div style="border:0;background:none"><span class="small mute">Salon ${esc(O.code.toUpperCase())}${O.host ? ' · vous organisez' : ''}</span></div></div>`;
+    }
+  };
+
+  /* ================= salon télé ================= */
+  const joinUrl = code => C.standalone ? `${location.origin}${location.pathname}#salon-${code}` : '';
+  let qrLib = null;
+  const loadQR = () => qrLib || (qrLib = new Promise((ok, ko) => { if (globalThis.qrcode) return ok(globalThis.qrcode); const x = document.createElement('script'); x.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'; x.onload = () => ok(globalThis.qrcode); x.onerror = ko; document.head.appendChild(x); }));
+  const TV = {
+    listeners: new Set(),
+    notify(hs) { const st = hs || (O && O.st); const msg = O ? {code: O.code, ph: st?.ph, r: st?.r, rounds: st?.cfg?.rounds, players: Object.keys(st?.sc || {}).length, auto: !!st?.cfg?.auto, end: !!st?.end} : {closed: true}; TV.listeners.forEach(f => f(msg)); },
+    setup() {
+      C.stopTimer(); mm = 'online'; open = true; hud().innerHTML = '';
+      if (O) return OL.draw();
+      const MC = S().multi, cast = C.standalone && 'PresentationRequest' in globalThis;
+      const ck = (id, l, s) => `<div class="ctl"><label for="t_${id}">${l}${s ? `<small>${s}</small>` : ''}</label><input type="checkbox" class="sw" id="t_${id}" ${(id === 'auto' ? MC.auto !== false : MC[id]) ? 'checked' : ''}></div>`;
+      card().innerHTML = `<form class="setupf" id="tForm"><p class="kick">Salon télé</p><h2>Le quiz sur grand écran</h2>
+       <p class="mute">La télé affiche le code, les questions, le chrono et les scores ; chaque joueur répond sur son téléphone, depuis ce site, avec le code du salon.</p>
+       <div class="ctl"><label for="tRounds">Nombre de questions : <b class="gold rv">${MC.rounds}</b></label><input type="range" id="tRounds" min="5" max="100" step="1" value="${MC.rounds}"></div>
+       ${ck('auto', 'Enchaînement automatique', 'Question suivante 10 secondes après les résultats : pratique avec une télécommande')}${ck('team', 'Équipes par maison', '')}${ck('speed', 'Bonus de rapidité', '')}${ck('neg', 'Points négatifs', '')}${ck('jok', 'Jokers', '')}${ck('elim', 'Élimination à chaque question', '')}
+       <p class="small mute">Les sources, thèmes, difficultés et le chrono de la page « Jouer » s\u2019appliquent (30 secondes si le chrono est désactivé).</p>
+       <div class="row" style="margin-top:12px">${cast ? `<button class="btn" type="button" id="tCast">${ic('i-expand')}Diffuser sur la télé (Chromecast, Android TV)</button>` : ''}<button class="btn ${cast ? 'ghost' : ''}" type="submit">Ouvrir le salon sur cet écran</button><button class="btn quiet" type="button" id="mExit">Retour</button></div>
+       <details class="adv" style="margin-top:14px"><summary>${ic('i-book')}Comment afficher le quiz sur la télé ?</summary>
+        <div class="list" style="margin-top:8px">
+         ${cast ? '<div class="item"><h4>Avec Chrome sur ordinateur</h4><p class="small mute" style="margin:0">« Diffuser sur la télé » envoie le grand écran vers votre Chromecast ou Android TV ; cet onglet devient la télécommande (lancer, question suivante, revanche).</p></div>' : ''}
+         <div class="item"><h4>Avec un téléphone Android</h4><p class="small mute" style="margin:0">Ouvrez le salon sur ce téléphone, puis tirez le volet des réglages rapides et touchez « Caster l\u2019écran » (ou « Smart View », selon la marque) pour choisir la télé. Les autres joueurs rejoignent depuis leur propre téléphone.</p></div>
+         <div class="item"><h4>Avec un ordinateur ou une tablette</h4><p class="small mute" style="margin:0">Dans Chrome : menu ⋮ puis « Caster… », choisissez la télé, puis ouvrez le salon dans cet onglet. Sur iPhone ou Mac, utilisez la recopie AirPlay vers une Apple TV ou une télé compatible.</p></div>
+         <div class="item"><h4>Directement sur la télé</h4><p class="small mute" style="margin:0">Si la télé a un navigateur, ouvrez ce site, puis « Multijoueur » et « Salon télé ». Tout se pilote avec les flèches et la touche OK de la télécommande.</p></div>
+        </div></details></form>`;
+    },
+    read() {
+      if (!$('#tForm')) return S().multi;
+      saveMC(MC => { MC.rounds = +$('#tRounds').value; MC.auto = $('#t_auto').checked; for (const k of ['team', 'speed', 'neg', 'jok', 'elim']) MC[k] = $('#t_' + k).checked; });
+      return S().multi;
+    },
+    async open() { mm = 'online'; open = true; card().innerHTML = '<div class="load"><span class="dot"></span>Ouverture du salon…</div>'; OL.R = await C.rooms(); if (!OL.R) { toast('Service de salons injoignable.'); return TV.setup(); } await OL.create(true); },
+    /* Chromecast / Android TV : l'onglet présente la page télé (rendue par Chrome) et sert de télécommande. */
+    async cast() {
+      const MC = TV.read(), so = S().sound, cfg = {v: {tts: so.tts, ttsOpts: so.ttsOpts, ttsRate: so.ttsRate, mus: so.mus, sfx: so.sfx}, s: S().settings, m: {rounds: MC.rounds, auto: MC.auto !== false, team: MC.team, speed: MC.speed, neg: MC.neg, jok: MC.jok, elim: MC.elim}};
+      const url = `${location.origin}${location.pathname}?tv=1&c=${encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))))}`;
+      let conn;
+      try { conn = await new PresentationRequest([url]).start(); }
+      catch (e) { if (e?.name !== 'AbortError') toast('Diffusion impossible depuis ce navigateur : utilisez « Caster l\u2019écran » ou « Caster l\u2019onglet ».'); return; }
+      TV.remote(conn);
+    },
+    remote(conn) {
+      mm = 'online'; open = true;
+      let last = {};
+      const send = cmd => { try { conn.send(JSON.stringify({cmd})); } catch (e) {} };
+      const draw = () => {
+        const m = last;
+        const status = m.closed ? 'Salon fermé.' : !m.code ? 'Connexion à la télé…' : m.ph === 'lobby' ? `${plural(m.players, 'joueur')} dans le salon` : m.ph === 'end' ? 'Partie terminée' : `Question ${m.r}/${m.rounds} · ${m.ph === 'q' ? 'les joueurs répondent' : 'résultats'}`;
+        card().innerHTML = `<div class="setupf" id="tRemote"><p class="kick">Diffusion sur la télé</p><h2>Télécommande</h2>${m.code ? `<p class="code">${esc(m.code.toUpperCase())}</p><p class="small mute">Les joueurs rejoignent depuis leur téléphone : « Multijoueur », « Duel en ligne », puis ce code (ou le QR code affiché à l\u2019écran).</p>` : ''}
+          <p class="gold">${esc(status)}</p>
+          <div class="row" style="margin-top:12px">${m.ph === 'lobby' ? `<button class="btn" type="button" data-tv="start" ${m.players ? '' : 'disabled'}>Lancer la partie</button>` : ''}${m.ph === 'rev' ? `<button class="btn" type="button" data-tv="next">${m.end ? 'Voir le classement' : 'Question suivante'}</button>` : ''}${m.ph === 'end' ? '<button class="btn" type="button" data-tv="again">Revanche</button>' : ''}<button class="btn quiet" type="button" data-tv="stop">Arrêter la diffusion</button></div></div>`;
+      };
+      conn.onmessage = e => { try { last = JSON.parse(e.data); } catch (x) { return; } draw(); };
+      conn.onclose = () => { last = {closed: true}; draw(); };
+      conn.onterminate = () => { last = {closed: true}; draw(); };
+      TV.conn = conn; TV.send = send; draw();
+    },
+    /* Côté télé (page présentée) : obéir à la télécommande. */
+    async receive(cfg) {
+      store.update(s => { if (cfg.s) Object.assign(s.settings, cfg.s); if (cfg.m) Object.assign(s.multi, cfg.m); if (cfg.v) Object.assign(s.sound, cfg.v); });
+      await TV.open();
+      const attach = c => {
+        TV.listeners.add(m => { try { c.send(JSON.stringify(m)); } catch (e) {} });
+        c.onmessage = e => { let d; try { d = JSON.parse(e.data); } catch (x) { return; }
+          if (d.cmd === 'start') OL.hostStart(); if (d.cmd === 'next') OL.hostNext(); if (d.cmd === 'again') OL.hostLobby(); if (d.cmd === 'stop') { OL.leave(); try { c.terminate(); } catch (x) {} } };
+        TV.notify();
+      };
+      const rcv = navigator.presentation?.receiver;
+      if (rcv) { const list = await rcv.connectionList; list.connections.forEach(attach); list.onconnectionavailable = e => attach(e.connection); }
+    },
+    draw(hs, ps, answered) {
+      const el = card(), sc = hs?.sc || {}, Cf = hs?.cfg || {};
+      const players = Object.entries(sc).map(([k, p]) => ({...p, k}));
+      const board = (n = 6) => { const r = players.slice().sort((a, b) => b.s - a.s).slice(0, n); return `<ol class="lb tvlb">${r.map((p, i) => `<li><em>${i + 1}</em>${av(p.av, 'sm')}<span>${esc(p.n)}${p.out ? '<small>éliminé·e</small>' : Cf.team ? `<small>${esc(HN[p.tm] || '')}</small>` : ''}</span><strong>${nf(p.s)}</strong></li>`).join('')}</ol>`; };
+      const close = `<button class="btn quiet" type="button" id="oLeave">Fermer le salon</button>`;
+      if (!hs || hs.ph === 'lobby') {
+        const url = joinUrl(O.code);
+        el.innerHTML = `<div class="tvwrap"><div class="tvjoin"><p class="kick">Salon télé · rejoignez avec votre téléphone</p><p class="tvcode">${esc(O.code.toUpperCase())}</p>
+          <p class="tvhint">${url ? `Scannez le QR code, ou ouvrez <b>${esc(location.host + location.pathname)}</b> puis « Multijoueur » › « Duel en ligne » et saisissez ce code.` : '« Multijoueur » › « Duel en ligne », puis saisissez ce code.'}</p>
+          <div id="tvqr" class="tvqr" aria-hidden="true"></div></div>
+          <div class="tvside"><h2>Joueurs (${players.length})</h2>${players.length ? `<div class="tvplayers">${players.map(p => `<div>${av(p.av)}<b>${esc(p.n)}</b>${Cf.team ? `<span>${esc(HN[p.tm] || '')}</span>` : ''}</div>`).join('')}</div>` : '<p class="mute">En attente des joueurs…</p>'}
+          <p class="small mute">${Cf.rounds} questions${Cf.auto ? ' · enchaînement automatique' : ''}</p>
+          <div class="row"><button class="btn" type="button" id="oGo" ${players.length ? '' : 'disabled'}>Lancer la partie</button>${close}</div></div></div>`;
+        if (url) loadQR().then(q => { const box = $('#tvqr'); if (!box || !q) return; const qr = q(0, 'M'); qr.addData(url); qr.make(); box.innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true}); }).catch(() => {});
+        return;
+      }
+      if (hs.ph === 'q') {
+        const n = players.filter(p => !p.out).length;
+        const done = new Set(ps.filter(p => p.presence?.ans?.r === hs.r).map(p => p.peer));
+        el.innerHTML = `<div class="tvq"><p class="turn">Question ${hs.r}/${Cf.rounds} · ${esc(E.LVL[hs.q.lvl] || '')} · ${esc(hs.q.cat)}</p>${'<div class="prog" data-timer style="margin:0 0 20px"><i style="width:100%"></i></div>'}
+          <p class="tvtext">${esc(hs.q.q)}</p>
+          <div class="tvans">${hs.q.o.map((t, i) => `<div class="tvopt"><span class="k">${'ABCD'[i]}</span><span>${esc(t)}</span></div>`).join('')}</div>
+          <div class="tvstatus"><span>${answered}/${n} ont répondu</span><span class="tvdots">${players.filter(p => !p.out).map(p => `<span class="${done.has(p.k) ? 'on' : ''}" title="${esc(p.n)}">${av(p.av, 'sm')}</span>`).join('')}</span></div></div>`;
+        C.paintTimer(); return;
+      }
+      if (hs.ph === 'rev') {
+        const rv = hs.rev, rows = Object.entries(rv.res).sort((a, b) => b[1].pts - a[1].pts);
+        const left = O.autoAt ? Math.max(0, Math.round((O.autoAt - Date.now()) / 1000)) : 0;
+        el.innerHTML = `<div class="tvq"><p class="turn">Question ${hs.r}/${Cf.rounds} · résultats</p><p class="tvtext small2">${esc(hs.q.q)}</p>
+          <div class="tvans">${hs.q.o.map((t, i) => `<div class="tvopt ${i === rv.a ? 'ok' : 'dim'}"><span class="k">${i === rv.a ? ic('i-check') : 'ABCD'[i]}</span><span>${esc(t)}</span></div>`).join('')}</div>
+          <p class="tvx">${esc(rv.x)}</p>
+          <div class="tvcols"><ul class="res">${rows.slice(0, 8).map(([k, a]) => `<li class="${a.ok ? 'good' : 'bad'}"><span class="mk">${ic(a.ok ? 'i-check' : 'i-x')}</span><b>${esc(sc[k]?.n || '?')}</b><span>${a.sk ? 'a passé' : a.i === -2 ? 'pas de réponse' : 'réponse ' + 'ABCD'[a.i]}${a.f ? ' · le plus rapide' : ''}</span><strong>${a.pts > 0 ? '+' : ''}${a.pts}</strong></li>`).join('')}</ul>${board(6)}</div>
+          <div class="row" style="margin-top:14px"><button class="btn" id="nx" type="button">${hs.end ? 'Voir le classement' : 'Question suivante'}</button>${Cf.auto ? `<span class="mute" id="tvauto">Suite automatique dans ${left} s</span>` : ''}${close}</div></div>`;
+        if (Cf.auto) { clearInterval(TV.cd); TV.cd = setInterval(() => { const x = $('#tvauto'); if (!x || !O?.autoAt) return clearInterval(TV.cd); x.textContent = `Suite automatique dans ${Math.max(0, Math.round((O.autoAt - Date.now()) / 1000))} s`; }, 500); }
+        $('#nx')?.focus({preventScroll: true});
+        return;
+      }
+      const r = players.slice().sort((a, b) => b.s - a.s);
+      el.innerHTML = `<div class="tvq">${OL.board(hs, null)}<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" type="button" id="oAgain">Revanche</button>${close}</div></div>`;
+      $('#oAgain')?.focus({preventScroll: true});
+      if (O.snd !== 'end' + hs.r) { O.snd = 'end' + hs.r; snd.fx('win'); }
     }
   };
 
@@ -351,16 +474,20 @@ export function initMulti(C) {
   $('#card').addEventListener('submit', e => {
     if (e.target.id === 'mForm') { e.preventDefault(); L.read(); L.start(); }
     if (e.target.id === 'oForm') { e.preventDefault(); OL.join(); }
+    if (e.target.id === 'tForm') { e.preventDefault(); TV.read(); TV.open(); }
   });
   $('#hud').addEventListener('click', e => { if (e.target.closest('#mQuit')) exit(); });
   return {
     active: () => !!mm && (mm === 'local' ? !!M && M.ph !== 'end' : !!O),
     open: () => open,
     setupLocal: () => { if (O) OL.leave(); L.setup(); },
-    setupOnline: () => { M = null; OL.setup(); },
-    quit(silent) { if (O) OL.leave(); C.stopTimer(); mm = null; M = null; open = false; },
+    setupOnline: (code) => { M = null; OL.setup().then(() => { if (code && $('#oCode')) { $('#oCode').value = code; if (S().profile.name) OL.join(); else $('#oNm')?.focus(); } }); },
+    setupTV: () => { M = null; TV.setup(); },
+    receiveCast: cfg => { M = null; TV.receive(cfg); },
+    quit(silent) { if (TV.conn) { try { TV.send('stop'); } catch (e) {} TV.conn = null; } if (O) OL.leave(); C.stopTimer(); mm = null; M = null; open = false; },
     onClick(e) {
       const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.tv) { if (t.dataset.tv === 'stop') { TV.send('stop'); try { TV.conn.terminate(); } catch (x) {} TV.conn = null; return exit(); } return TV.send(t.dataset.tv); }
       if (t.classList.contains('ans') && !t.disabled) { const i = +t.dataset.i; return mm === 'local' ? L.answer(i) : OL.answer(i); }
       if (t.dataset.jk) return mm === 'local' ? L.joker(t.dataset.jk) : OL.joker(t.dataset.jk);
       switch (t.id) {
@@ -373,8 +500,9 @@ export function initMulti(C) {
         case 'mEdit': return L.setup();
         case 'oCreate': return OL.create();
         case 'oGo': return OL.hostStart();
-        case 'oLeave': OL.leave(); return OL.setup();
+        case 'oLeave': { const tv = O?.display; OL.leave(); return tv ? TV.setup() : OL.setup(); }
         case 'oAgain': return OL.hostLobby();
+        case 'tCast': return TV.cast();
       }
     }
   };
