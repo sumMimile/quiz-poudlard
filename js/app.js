@@ -101,9 +101,11 @@ function startTimer(dur, onEnd) {
   stopTimer(); tDur = dur; tLeft = dur; paintTimer(); if (!dur) return;
   timer = setInterval(() => {
     const was = Math.ceil(tLeft); tLeft = Math.max(0, tLeft - .25);
-    if (Math.ceil(tLeft) < was && was <= 5 && tLeft > 0) snd.fx('tick');
+    // dernières secondes : tic-tac qui monte et s'accélère, puis gong
+    if (tLeft > 0 && Math.ceil(tLeft) < was && was <= 5) snd.fx('hurry', Math.ceil(tLeft));
+    else if (tLeft > 0 && tLeft <= 3 && tLeft % 1 === .5) snd.fx('hurry2');
     paintTimer();
-    if (tLeft <= 0) { stopTimer(); onEnd(); }
+    if (tLeft <= 0) { stopTimer(); snd.fx('timeup'); onEnd(); }
   }, 250);
 }
 function stopTimer() { clearInterval(timer); timer = null; }
@@ -527,7 +529,7 @@ function vStats() {
   <div class="kpis" style="margin-bottom:16px;grid-template-columns:repeat(4,minmax(0,1fr))">${kpi(T.games, 'parties terminées')}${kpi(nf(T.n), 'questions répondues')}${kpi(E.pct(T.ok, T.n) + ' %', 'taux de réussite')}${kpi(nf(T.bestScore), 'meilleur score')}${kpi(sec(T.msN ? T.ms / T.msN : 0), 'temps moyen')}${kpi(T.bestStreak, 'meilleure série')}${kpi('Niv. ' + info.level, nf(st.xp) + ' XP')}${kpi(Object.keys(st.ach).length + '/' + E.ACHIEVEMENTS.length, 'succès')}</div>
   <div class="grid g2">
    <div class="card"><h2>Score des dernières parties</h2>${lineChart(series)}</div>
-   <div class="card"><h2>Par difficulté</h2><div class="bars">${[1, 2, 3].map(l => barHTML(E.LVL[l], T.lvls[l]?.[0] || 0, T.lvls[l]?.[1] || 0)).join('')}</div>
+   <div class="card"><h2>Par difficulté</h2><div class="bars">${E.LEVELS.map(l => barHTML(E.LVL[l], T.lvls[l]?.[0] || 0, T.lvls[l]?.[1] || 0)).join('')}</div>
     <h2 style="margin-top:20px">Par source</h2><div class="bars">${Object.entries(E.ORIG).map(([k, l]) => barHTML(l, T.origs[k]?.[0] || 0, T.origs[k]?.[1] || 0)).join('')}</div></div>
    <div class="card"><h2>Par thème</h2>${cats.length ? `<div class="bars">${cats.map(([c, [o, n]]) => barHTML(c, o, n)).join('')}</div>` : '<p class="empty">Aucune réponse enregistrée pour l\u2019instant.</p>'}</div>
    <div class="card"><h2>Classements</h2><div id="topBoard"><p class="small mute">${cloud ? 'Chargement…' : cloudReady ? 'Classement indisponible : pas de connexion au service partagé.' : 'Connexion…'}</p></div><div id="cupBoard" style="margin-top:16px"></div><div id="dailyBoard2" style="margin-top:16px"></div></div>
@@ -626,14 +628,15 @@ function vRules() {
   $('[data-view="regles"]').innerHTML = `
   <div class="head"><div><p class="kick">Mode d\u2019emploi</p><h1 id="h-rules">Règles et fonctionnalités</h1></div></div>
   <div class="grid g2">
-   <div class="card"><h2>Les modes</h2><div class="list">${Object.values(MODES).map(m => `<div class="item"><h4>${ic(m.icon)} ${m.name}</h4><p class="small mute" style="margin:0">${m.desc}</p></div>`).join('')}<div class="item"><h4>${ic('i-calendar')} Défi du jour</h4><p class="small mute" style="margin:0">10 questions identiques pour tous les joueurs (3 Difficiles, 4 Expertes, 3 Légendaires), 30 secondes chacune. Seule la première tentative de la journée (UTC) est classée ; les suivantes servent d\u2019entraînement.</p></div></div></div>
-   <div class="card"><h2>Le score</h2><p>Chaque bonne réponse rapporte <b>10 points par niveau</b> de difficulté (10, 20 ou 30). Avec le chrono, un bonus de rapidité ajoute jusqu\u2019à 10 points. Chaque bonne réponse d\u2019une série ajoute 1 point de plus, jusqu\u2019à 10.</p>
-    <h2 style="margin-top:18px">L\u2019expérience</h2><p>10 XP par niveau de difficulté pour chaque bonne réponse, 2 XP par tentative, 20 XP pour une partie terminée et 50 XP pour un sans-faute (10 questions minimum). Le défi du jour rapporte 50 % de plus. Les niveaux deviennent progressivement plus longs à atteindre, de Première année à Directeur de Poudlard.</p>
+   <div class="card"><h2>Les modes</h2><div class="list">${Object.values(MODES).map(m => `<div class="item"><h4>${ic(m.icon)} ${m.name}</h4><p class="small mute" style="margin:0">${m.desc}</p></div>`).join('')}<div class="item"><h4>${ic('i-calendar')} Défi du jour</h4><p class="small mute" style="margin:0">10 questions identiques pour tous les joueurs (2 Moyennes, 3 Difficiles, 3 Expertes, 2 Légendaires), 30 secondes chacune. Seule la première tentative de la journée (UTC) est classée ; les suivantes servent d\u2019entraînement.</p></div></div></div>
+   <div class="card"><h2>Le score</h2><p>Chaque bonne réponse rapporte <b>5 points</b> au niveau Moyen, puis <b>10 points par niveau</b> de difficulté (10, 20 ou 30). Avec le chrono, un bonus de rapidité ajoute jusqu\u2019à 10 points. Chaque bonne réponse d\u2019une série ajoute 1 point de plus, jusqu\u2019à 10.</p>
+    <h2 style="margin-top:18px">L\u2019expérience</h2><p>5 XP par bonne réponse Moyenne, 10 XP par niveau de difficulté au-delà, 2 XP par tentative, 20 XP pour une partie terminée et 50 XP pour un sans-faute (10 questions minimum). Le défi du jour rapporte 50 % de plus. Les niveaux deviennent progressivement plus longs à atteindre, de Première année à Directeur de Poudlard.</p>
     <h2 style="margin-top:18px">La révision</h2><p>Une question ratée entre dans votre carnet. Réussie en révision, elle passe dans la boîte suivante et revient après 1, 3, 7, 16 puis 35 jours, jusqu\u2019à être maîtrisée.</p></div>
    <div class="card"><h2>Les succès</h2><div class="list">${E.ACHIEVEMENTS.map(a => `<div class="item"><h4>${esc(a.name)}</h4><p class="small mute" style="margin:0">${esc(a.desc)}</p></div>`).join('')}</div></div>
    <div class="card"><h2>Questions et sources</h2><p>Les ${nf(BANK.length)} questions de la banque ont été rédigées à partir des romans (traduction de Jean-François Ménard), des films et de sources publiques (Encyclopédie Harry Potter, HP-Lexicon, Wikipédia), puis dédoublonnées et contrôlées automatiquement : une seule bonne réponse, propositions distinctes. Après chaque réponse, l\u2019explication indique la source et, quand elle existe, un lien vers la page consultée.</p>
     <p>Une erreur ? Le bouton <b>Signaler un problème</b> sous chaque explication l\u2019enregistre${STANDALONE ? ' et l\u2019envoie au service du site quand il est joignable' : ' et l\u2019envoie à l\u2019auteur de la page quand c\u2019est possible'}.</p>
     ${!STANDALONE ? '<p>Les questions générées par IA (dans Claude seulement) sont marquées « non vérifiée » et passent un contrôle automatique : réponse unique, propositions distinctes, pas de doublon avec la banque.</p>' : ''}
+    <h2 style="margin-top:18px">Musique</h2><p>« Valse du château », composition originale pour ce quiz. Instruments : banque de sons FluidR3_GM de Frank Wen, licence Creative Commons Attribution 3.0, via le projet midi-js-soundfonts de Benjamin Gleitzman.</p>
     <h2 style="margin-top:18px">Raccourcis clavier</h2><p>Touches 1 à 4 (ou A à D) pour répondre, Entrée pour valider ou continuer.</p></div>
   </div>`;
 }
@@ -700,7 +703,7 @@ document.addEventListener('click', e => {
   if (a === 'setup-reset') { store.update(s => { s.settings = {...defaultSettings(), cat: [...CATS], tome: ALLV.tome(), film: ALLV.film()}; }); toast('Paramètres réinitialisés.'); return vSetup(); }
   if (a === 'setup-random') {
     const sub = (arr, min) => { const s = shuffle(arr); return s.slice(0, Math.max(min, Math.ceil(Math.random() * s.length))); };
-    store.update(s => { const D = s.settings; D.mode = pick(['classic', 'classic', 'survival', 'expert', 'learning']); D.orig = sub(Object.keys(E.ORIG), 1); D.cat = sub(CATS, 4); D.lvl = sub([1, 2, 3], 1).sort(); D.n = pick([10, 15, 20, 30]); D.chrono = pick([0, 20, 30]); D.tome = ALLV.tome(); D.film = ALLV.film(); });
+    store.update(s => { const D = s.settings; D.mode = pick(['classic', 'classic', 'survival', 'expert', 'learning']); D.orig = sub(Object.keys(E.ORIG), 1); D.cat = sub(CATS, 4); D.lvl = sub([0, 1, 2, 3], 1).sort(); D.n = pick([10, 15, 20, 30]); D.chrono = pick([0, 20, 30]); D.tome = ALLV.tome(); D.film = ALLV.film(); });
     if (!poolFor(S().settings).length) store.update(s => { s.settings.cat = [...CATS]; s.settings.orig = Object.keys(E.ORIG); });
     toast('Paramètres tirés au sort.'); return vSetup();
   }
@@ -754,7 +757,7 @@ store.subscribe(() => header());
 function soundCard() {
   const s = S().sound;
   return `<div class="card" style="margin-top:16px" id="soundCard"><h2>Son</h2>
-   <div class="ctl"><label for="sMus">Musique de fond<small>Valse originale au célesta</small></label><input type="checkbox" class="sw" id="sMus" ${s.mus ? 'checked' : ''}></div>
+   <div class="ctl"><label for="sMus">Musique de fond<small>Valse originale pour orchestre (cordes, cuivres, chœur, célesta) ; échantillons FluidR3, licence CC BY 3.0</small></label><input type="checkbox" class="sw" id="sMus" ${s.mus ? 'checked' : ''}></div>
    <div class="ctl"><label for="sMusV">Volume de la musique</label><input type="range" id="sMusV" min="0" max="100" value="${s.musV}"></div>
    <div class="ctl"><label for="sSfx">Bruitages<small>Réponses, chrono, succès</small></label><input type="checkbox" class="sw" id="sSfx" ${s.sfx ? 'checked' : ''}></div>
    <div class="ctl"><label for="sSfxV">Volume des bruitages</label><input type="range" id="sSfxV" min="0" max="100" value="${s.sfxV}"></div>
@@ -819,7 +822,7 @@ async function boot() {
   } catch (e) { $('[data-view="accueil"]').innerHTML = '<p class="empty">Impossible de charger les questions. Vérifiez la connexion puis rechargez la page.</p>'; return; }
   BYID = new Map(BANK.map(q => [q.id, q])); CATS = [...new Set(BANK.map(q => q.cat))].sort((a, b) => a.localeCompare(b, 'fr'));
   // paramètres explicites : listes vides d'anciennes versions = tout sélectionné
-  store.update(s => { const D = s.settings; if (!D.cat.length) D.cat = [...CATS]; if (!D.tome.length) D.tome = ALLV.tome(); if (!D.film.length) D.film = ALLV.film(); D.cat = D.cat.filter(c => CATS.includes(c)); if (!D.cat.length) D.cat = [...CATS]; });
+  store.update(s => { const D = s.settings; if (!D._m0) { D._m0 = 1; if ([1, 2, 3].every(l => D.lvl.includes(l)) && !D.lvl.includes(0)) D.lvl = [0, ...D.lvl]; } if (!D.cat.length) D.cat = [...CATS]; if (!D.tome.length) D.tome = ALLV.tome(); if (!D.film.length) D.film = ALLV.film(); D.cat = D.cat.filter(c => CATS.includes(c)); if (!D.cat.length) D.cat = [...CATS]; });
   route();
   const tvq = STANDALONE && new URLSearchParams(location.search).get('tv') === '1' && new URLSearchParams(location.search).get('c');
   if (tvq) { try { const cfg = JSON.parse(decodeURIComponent(escape(atob(tvq)))); multi.receiveCast(cfg); history.replaceState(null, '', location.pathname + '#partie'); route(); } catch (e) { toast('Paramètres de diffusion illisibles.'); } }

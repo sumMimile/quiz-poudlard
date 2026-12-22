@@ -1,6 +1,6 @@
 // Mise en cache pour jouer hors ligne (solo, même écran, révisions).
-const CACHE = 'hpquiz-v5';
-const CORE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/engine.js', 'js/store.js', 'js/sound.js', 'js/net.js', 'js/multi.js', 'js/voice.js',
+const CACHE = 'hpquiz-v6';
+const CORE = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/engine.js', 'js/store.js', 'js/sound.js', 'js/net.js', 'js/multi.js', 'js/voice.js', 'js/orchestra.js',
   'questions.json', 'glossary.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'firebase-config.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

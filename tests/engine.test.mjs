@@ -34,6 +34,13 @@ test('score solo : règles d\u2019origine', () => {
   assert.equal(E.speedBonus(15000, 30), 5);
   assert.equal(E.speedBonus(40000, 30), 0);
 });
+test('niveau Moyen : 5 points, pénalité 3, XP 5', () => {
+  assert.equal(E.validateQuestion(q({lvl: 0})).ok, true);
+  assert.equal(E.soloPoints(q({lvl: 0}), {ok: true, streak: 1}), 5);
+  assert.equal(E.multiPoints(q({lvl: 0}), {ok: false}, {neg: true}, 30), -3);
+  const s = E.summarize([ans(true, {lvl: 0}), ans(false, {lvl: 0})], {completed: false, mode: 'classic'});
+  assert.equal(E.xpForGame(s), 5 + 2);
+});
 test('score multijoueur : double, négatifs, passer', () => {
   const R = {speed: false, neg: true};
   assert.equal(E.multiPoints(q({lvl: 2}), {ok: true, dbl: true}, R, 30), 40);
@@ -94,7 +101,9 @@ test('défi quotidien : identique pour une même date, différent un autre jour'
   const a = E.dailyQuestions(bank, '2026-12-21'), b = E.dailyQuestions([...bank].reverse(), '2026-12-21'), c = E.dailyQuestions(bank, '2026-12-22');
   assert.equal(a.length, 10); assert.deepEqual(a.map(x => x.id), b.map(x => x.id)); assert.notDeepEqual(a.map(x => x.id), c.map(x => x.id));
   assert.deepEqual(E.dailyOptions(a[0], '2026-12-21'), E.dailyOptions(a[0], '2026-12-21'));
-  assert.deepEqual(a.map(x => x.lvl), [1, 1, 1, 2, 2, 2, 2, 3, 3, 3]);
+  assert.deepEqual(a.map(x => x.lvl), [1, 1, 1, 1, 1, 2, 2, 2, 3, 3]); // sans question Moyenne dans la banque de test : repli sur Difficile
+  const bank2 = bank.concat(Array.from({length: 30}, (_, i) => q({id: 'm' + i, lvl: 0, a: 'M' + i, w: ['N' + i, 'O' + i, 'P' + i]})));
+  assert.deepEqual(E.dailyQuestions(bank2, '2026-12-21').map(x => x.lvl), [0, 0, 1, 1, 1, 2, 2, 2, 3, 3]);
 });
 test('série de défis quotidiens', () => {
   assert.equal(E.dailyStreak({'2026-12-19': 1, '2026-12-20': 1, '2026-12-21': 1}, '2026-12-21'), 3);

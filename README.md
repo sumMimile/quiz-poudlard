@@ -1,6 +1,6 @@
 # Le grand quiz de Poudlard
 
-Quiz QCM sur l'univers de Harry Potter : plus de 6 000 questions pointues sur les romans (traduction de Jean-François Ménard), les films, l'univers étendu, les coulisses et les noms VF / VO.
+Quiz QCM sur l'univers de Harry Potter : plus de 7 400 questions, du niveau Moyen au niveau Légendaire, sur les romans (traduction de Jean-François Ménard), les films, l'univers étendu, les coulisses et les noms VF / VO.
 
 Site : https://summimile.github.io/quiz-poudlard/ (installable comme application depuis le navigateur du téléphone).
 
@@ -19,6 +19,7 @@ Site : https://summimile.github.io/quiz-poudlard/ (installable comme application
 | Multijoueur | Même écran (même question pour tous ou chacun son tour) et duel en ligne (code d'invitation, pseudo, avatar, classement en direct, résultats par manche, revanche, équipes, jokers, élimination, historique) |
 | Salon télé | La télé affiche le code, un QR code, les questions, le chrono, les résultats et le podium ; chacun répond sur son téléphone. Diffusion Chromecast / Android TV depuis Chrome sur ordinateur (l'onglet devient télécommande), recopie d'écran, ou navigateur de la télé ; enchaînement automatique ; lien d'invitation `#salon-code` |
 | Lecture vocale | Lecture des questions et des propositions, annonce du résultat, bouton « Écouter », vitesse et voix réglables (synthèse vocale de l'appareil), musique atténuée pendant la lecture |
+| Musique | « Valse du château », composition originale pour orchestre échantillonné (cordes, cuivres, chœur, harpe, timbales, célesta), quatre sections en boucle ; compte à rebours sonore des 5 dernières secondes et gong de fin |
 | Confort | Musique et bruitages réglables, plein écran, hors ligne, clavier (1–4, Entrée), `prefers-reduced-motion` |
 
 ## Architecture
@@ -36,6 +37,7 @@ Aucune étape de compilation : des modules ES servis tels quels, compatibles ave
 | `js/net.js` | Services : salons (Claude ou PeerJS), Firebase (classements, défi, signalements), IA dans Claude |
 | `js/sound.js` | Musique synthétisée et bruitages |
 | `js/voice.js` | Lecture vocale (Web Speech API) |
+| `js/orchestra.js`, `audio/` | Partition originale et orchestre échantillonné (125 notes, 2,7 Mo, chargées seulement si la musique est active) |
 | `questions.json`, `glossary.json` | Banque de questions et correspondances VF / VO |
 | `sw.js`, `manifest.webmanifest` | Application installable et hors ligne |
 | `tests/engine.test.mjs` | Tests (scoring, validation, XP, succès, statistiques, révision, défi, sauvegarde, migration) |
@@ -48,7 +50,7 @@ Tests : `node --test tests/engine.test.mjs` (Node 20 ou plus).
 {"id":"bt3-12","q":"…","a":"bonne réponse","w":["leurre","leurre","leurre"],"x":"explication","src":"Tome 3, ch. 5 « Le Détraqueur »","cat":"Personnages","lvl":2,"orig":"livres","url":"https://…"}
 ```
 
-`T` (tome), `F` (film) et `ch` (chapitre) sont déduits de `src` au chargement. Toute question invalide (réponse parmi les leurres, propositions en double, difficulté hors 1–3) est écartée.
+Niveaux : `0` Moyen (5 points), `1` Difficile (10), `2` Expert (20), `3` Légendaire (30). Les leurres ont été réécrits pour avoir la même longueur et le même niveau de détail que la bonne réponse (la bonne réponse n'est la plus longue que dans 28 % des questions, contre 25 % au hasard). `T` (tome), `F` (film) et `ch` (chapitre) sont déduits de `src` au chargement. Toute question invalide (réponse parmi les leurres, propositions en double, difficulté hors 1–3) est écartée.
 
 ## Données et migration
 
@@ -92,5 +94,10 @@ Le fichier `firestore.rules` doit être publié dans la console Firebase (Firest
 1. Pousser sur la branche `main` (GitHub Pages, dossier racine).
 2. Publier `firestore.rules` dans la console Firebase après chaque modification des règles.
 3. Le service worker récupère les nouveaux fichiers au lancement suivant (réseau d'abord, cache hors ligne).
+
+## Crédits
+
+- Instruments : banque de sons FluidR3_GM (Frank Wen), licence Creative Commons Attribution 3.0, via le projet midi-js-soundfonts de Benjamin Gleitzman.
+- Musique : « Valse du château », composition originale pour ce quiz.
 
 Projet de fans, sans lien avec Warner Bros. Entertainment ni J.K. Rowling.

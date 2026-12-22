@@ -325,3 +325,9 @@ body.tv .score-hero .lb li{font-size:clamp(18px,1.8vw,28px)}
 .listen:hover{border-color:var(--gold)}
 @media(max-width:560px){.listen span{display:none}}
 body.tv .listen{display:none}
+
+/* urgence des dernières secondes */
+.ring.low{animation:beat .5s ease-in-out infinite}
+.prog[data-timer].low i{background:var(--ko)}
+.prog[data-timer].low{animation:beat .5s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.06)}}

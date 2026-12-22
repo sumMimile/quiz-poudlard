@@ -1,6 +1,9 @@
 // Logique métier pure : aucune dépendance au DOM ni au stockage. Testée par tests/engine.test.mjs.
 
-export const LVL = {1: 'Difficile', 2: 'Expert', 3: 'Légendaire'};
+export const LVL = {0: 'Moyen', 1: 'Difficile', 2: 'Expert', 3: 'Légendaire'};
+export const LEVELS = [0, 1, 2, 3];
+/** Points de base d'une bonne réponse : 5 (Moyen), 10, 20 ou 30. */
+export const basePts = l => l > 0 ? l * 10 : 5;
 export const ORIG = {livres: 'Romans', films: 'Films', etendu: 'Univers étendu', coulisses: 'Coulisses & édition'};
 export const HOUSES = [
   {id: 'gryffondor', name: 'Gryffondor', en: 'Gryffindor', color: '#8e1b22', ink: '#f5d27a', trait: 'courage'},
@@ -24,7 +27,7 @@ export function validateQuestion(q) {
     if (new Set(opts).size !== 4) e.push('propositions en double ou réponse parmi les leurres');
     if (opts.some(o => !o)) e.push('proposition vide');
   }
-  if (![1, 2, 3].includes(q.lvl)) e.push('difficulté invalide');
+  if (!LEVELS.includes(q.lvl)) e.push('difficulté invalide');
   if (typeof q.q === 'string' && q.q.length > 400) e.push('énoncé trop long');
   return {ok: !e.length, errors: e};
 }
@@ -74,14 +77,14 @@ export const isCorrect = (q, choice) => typeof choice === 'string' && choice ===
 /** Points en solo : niveau × 10, + bonus de rapidité si chrono, + bonus de série (série courante − 1, plafonné à 10). */
 export function soloPoints(q, {ok, ms = 0, chrono = 0, streak = 1}) {
   if (!ok) return 0;
-  return q.lvl * 10 + (chrono ? speedBonus(ms, chrono) : 0) + Math.min(Math.max(streak - 1, 0), 10);
+  return basePts(q.lvl) + (chrono ? speedBonus(ms, chrono) : 0) + Math.min(Math.max(streak - 1, 0), 10);
 }
 /** Points en multijoueur (une réponse) : rapidité, double, points négatifs selon les règles R. */
 export function multiPoints(q, a, R, dur) {
   if (!a || a.skip) return 0;
   const m = a.dbl ? 2 : 1;
-  if (a.ok) return (q.lvl * 10 + (R.speed ? speedBonus(a.ms, dur) : 0)) * m;
-  return R.neg ? -q.lvl * 5 * m : 0;
+  if (a.ok) return (basePts(q.lvl) + (R.speed ? speedBonus(a.ms, dur) : 0)) * m;
+  return R.neg ? -Math.ceil(basePts(q.lvl) / 2) * m : 0;
 }
 
 /* ---------- résumé d'une partie ---------- */
@@ -105,7 +108,7 @@ export function summarize(answers, extra = {}) {
 export function xpForGame(s) {
   if (!s || !s.n) return 0;
   let xp = 0;
-  for (const l of [1, 2, 3]) { const v = s.lvls?.[l]; if (v) xp += v[0] * l * 10 + (v[1] - v[0]) * 2; }
+  for (const l of LEVELS) { const v = s.lvls?.[l]; if (v) xp += v[0] * basePts(l) + (v[1] - v[0]) * 2; }
   if (s.completed) xp += 20;
   if (s.completed && s.n >= 10 && s.ok === s.n) xp += 50;
   if (s.mode === 'daily') xp = Math.round(xp * 1.5);
@@ -187,13 +190,14 @@ export const isDue = (e, now) => isToReview(e) && e.due <= now;
 export const dayKey = (d = new Date()) => d.toISOString().slice(0, 10); // jour UTC : identique pour tous les joueurs
 function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 export function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-/** 10 questions identiques pour tous les joueurs un même jour : 3 Difficiles, 4 Expertes, 3 Légendaires, tirées de la banque vérifiée triée par identifiant. */
+/** 10 questions identiques pour tous les joueurs un même jour : 2 Moyennes, 3 Difficiles, 3 Expertes, 2 Légendaires, tirées de la banque vérifiée triée par identifiant. */
 export function dailyQuestions(bank, key, n = 10) {
   const r = rng(hash('poudlard-' + key));
   const pool = bank.filter(q => !q.ai).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-  const plan = [1, 1, 1, 2, 2, 2, 2, 3, 3, 3].slice(0, n), out = [], used = new Set();
+  const plan = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3].slice(0, n), out = [], used = new Set();
   for (const l of plan) {
-    const c = pool.filter(q => q.lvl === l && !used.has(q.id));
+    let c = pool.filter(q => q.lvl === l && !used.has(q.id));
+    if (!c.length) c = pool.filter(q => q.lvl === Math.max(1, l) && !used.has(q.id));
     if (!c.length) continue;
     const q = c[Math.floor(r() * c.length)]; used.add(q.id); out.push(q);
   }

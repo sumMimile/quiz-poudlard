@@ -7,7 +7,7 @@ const OLD = 'hpquiz-v1';
 export const MAX_GAMES = 200;
 
 export const defaultSettings = () => ({
-  orig: ['livres', 'films', 'etendu', 'coulisses'], lvl: [1, 2, 3], cat: [], tome: [], film: [],
+  orig: ['livres', 'films', 'etendu', 'coulisses'], lvl: [0, 1, 2, 3], cat: [], tome: [], film: [],
   mode: 'classic', n: 20, chrono: 0, confirm: false, ai: 'after'
 });
 export const defaultState = () => ({
